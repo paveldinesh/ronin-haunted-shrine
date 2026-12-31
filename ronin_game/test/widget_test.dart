@@ -1,10 +1,12 @@
 import 'package:flame/components.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ronin_game/components/effects/rain_system.dart';
 import 'package:ronin_game/components/effects/slice_arc.dart';
 import 'package:ronin_game/components/enemies/shrine_boss.dart';
 import 'package:ronin_game/components/pickups/pickup.dart';
+import 'package:ronin_game/components/player/joystick_pad.dart';
 import 'package:ronin_game/components/player/ronin_player.dart';
 import 'package:ronin_game/components/sprites/directional_sheet.dart';
 import 'package:ronin_game/components/weapons/bullet_pool.dart';
@@ -13,6 +15,7 @@ import 'package:ronin_game/components/weapons/m4_rifle.dart';
 import 'package:ronin_game/config/game_config.dart';
 import 'package:ronin_game/game/camera_controller.dart';
 import 'package:ronin_game/game/ronin_game.dart';
+import 'package:ronin_game/ui/hud_overlay.dart';
 import 'package:ronin_game/ui/level_up_menu.dart';
 import 'package:ronin_game/world/flow_field.dart';
 
@@ -306,5 +309,36 @@ void main() {
     cam.update(0.25, Vector2(330, 80));
     expect(cam.isSliding, isFalse);
     expect(cam.logicalPos.x, 480);
+  });
+
+  testWidgets('HudOverlay renders joystick and controls without ParentData errors',
+      (tester) async {
+    final game = RoninGame();
+    game.m4Rifle = M4Rifle(bulletPool: BulletPool(poolSize: 4));
+    game.katana = Katana(slicePool: SliceArcPool(poolSize: 2));
+    game.player = RoninPlayer(
+      position: Vector2(320, 320),
+      m4: game.m4Rifle,
+      katana: game.katana,
+      flowField: FlowField(cols: 20, rows: 20, tileSize: 32),
+    );
+    game.shrineBoss = ShrineBoss(
+      flowField: FlowField(cols: 20, rows: 20, tileSize: 32),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 800,
+            height: 400,
+            child: HudOverlay(game: game),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.byType(JoystickPad), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }
