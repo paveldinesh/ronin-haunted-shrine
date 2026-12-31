@@ -302,6 +302,21 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
     position.y = position.y.clamp(half, GameConfig.worldHeight - half);
   }
 
+  static final Paint _shadowPaint = Paint()..color = const Color(0x77040D10);
+
+  @override
+  void render(Canvas canvas) {
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(size.x * 0.5, size.y * 0.84),
+        width: size.x * 0.56,
+        height: size.y * 0.18,
+      ),
+      _shadowPaint,
+    );
+    super.render(canvas);
+  }
+
   Vector2 _snap8Way(Vector2 v) {
     if (v.length2 == 0) return Vector2.zero();
     const step = math.pi / 4.0;

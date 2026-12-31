@@ -62,6 +62,9 @@ class RoninGame extends FlameGame {
   bool isFocusActive = false;
   double focusRemaining = 0;
 
+  double viewportWidth = GameConfig.viewportWidth;
+  double viewportHeight = GameConfig.viewportHeight;
+
   bool get isFocusReady =>
       !isFocusActive && focusCharge >= GameConfig.focusKillsRequired;
   double get focusChargeProgress =>
@@ -72,15 +75,26 @@ class RoninGame extends FlameGame {
   double _hudSyncTimer = 0;
 
   @override
+  void onGameResize(Vector2 size) {
+    super.onGameResize(size);
+    if (size.y > 0 && size.x > 0) {
+      viewportHeight = GameConfig.viewportHeight;
+      viewportWidth = (viewportHeight * (size.x / size.y))
+          .roundToDouble()
+          .clamp(GameConfig.viewportWidth, 760.0);
+      camera.viewport = FixedResolutionViewport(
+        resolution: Vector2(viewportWidth, viewportHeight),
+      );
+    }
+  }
+
+  @override
   Future<void> onLoad() async {
     images.prefix = 'assets/';
     FlameAudio.audioCache.prefix = 'assets/audio/';
 
     camera.viewport = FixedResolutionViewport(
-      resolution: Vector2(
-        GameConfig.viewportWidth,
-        GameConfig.viewportHeight,
-      ),
+      resolution: Vector2(viewportWidth, viewportHeight),
     );
 
     flowField = FlowField();
@@ -167,8 +181,8 @@ class RoninGame extends FlameGame {
     final t = (GameConfig.cameraFollowLerp * dt).clamp(0.0, 1.0);
     camPos.lerp(target, t);
 
-    final halfW = GameConfig.viewportWidth * 0.5;
-    final halfH = GameConfig.viewportHeight * 0.5;
+    final halfW = viewportWidth * 0.5;
+    final halfH = viewportHeight * 0.5;
     camPos.x = camPos.x.clamp(halfW, GameConfig.worldWidth - halfW);
     camPos.y = camPos.y.clamp(halfH, GameConfig.worldHeight - halfH);
 
@@ -176,7 +190,12 @@ class RoninGame extends FlameGame {
     bulletPool.stepBullets(worldDt);
     sliceArcPool.stepArcs(worldDt);
     lanternGlowLayer.step(worldDt);
-    rainSystem.stepRain(worldDt, camPos);
+    rainSystem.stepRain(
+      worldDt,
+      camPos,
+      vpWidth: viewportWidth,
+      vpHeight: viewportHeight,
+    );
 
     flowField.updateGoal(player.position);
     zombieSpawner.updateSpawner(

@@ -4,8 +4,8 @@ import 'dart:ui';
 import 'package:flame/components.dart';
 import '../../config/game_config.dart';
 
-/// Renders pulsing lantern glows using `sprites/effects/lantern_glow.png`
-/// and subtle drifting mist using `sprites/effects/mist.png`.
+/// Renders pulsing warm-amber lantern glows (`sprites/effects/lantern_glow.png`)
+/// and subtle layered drifting mist (`sprites/effects/mist.png`).
 class LanternGlowLayer extends Component {
   LanternGlowLayer({required this.lanternPositions})
       : super(priority: 900000);
@@ -18,9 +18,12 @@ class LanternGlowLayer extends Component {
   static final Paint _glowPaint = Paint()
     ..filterQuality = FilterQuality.none
     ..blendMode = BlendMode.plus;
-  static final Paint _mistPaint = Paint()
+  static final Paint _mistFarPaint = Paint()
     ..filterQuality = FilterQuality.none
-    ..color = const Color(0x28FFFFFF);
+    ..color = const Color(0x1C80CBC4);
+  static final Paint _mistNearPaint = Paint()
+    ..filterQuality = FilterQuality.none
+    ..color = const Color(0x24B2DFDB);
   static final Paint _fallbackGlow = Paint()
     ..color = const Color(0x2EFFB74D)
     ..blendMode = BlendMode.plus;
@@ -56,7 +59,7 @@ class LanternGlowLayer extends Component {
       final pos = lanternPositions[i];
       if (frames != null && frames.isNotEmpty) {
         final idx = ((_time / 0.12).floor() + i) % frames.length;
-        final pulse = 56.0 + 4.0 * math.sin(_time * 3.8 + i * 1.4);
+        final pulse = 52.0 + 4.0 * math.sin(_time * 3.8 + i * 1.4);
         frames[idx].render(
           canvas,
           position: Vector2(pos.x - pulse * 0.5, pos.y - pulse * 0.5),
@@ -70,12 +73,19 @@ class LanternGlowLayer extends Component {
 
     final mist = _mistSprite;
     if (mist != null) {
-      final driftX = math.sin(_time * 0.35) * 36.0;
+      final drift1 = math.sin(_time * 0.28) * 42.0;
+      final drift2 = math.cos(_time * 0.22) * 36.0;
       mist.render(
         canvas,
-        position: Vector2(GameConfig.worldWidth * 0.25 + driftX, GameConfig.worldHeight * 0.45),
-        size: Vector2(180, 64),
-        overridePaint: _mistPaint,
+        position: Vector2(GameConfig.worldWidth * 0.22 + drift1, GameConfig.worldHeight * 0.36),
+        size: Vector2(220, 68),
+        overridePaint: _mistFarPaint,
+      );
+      mist.render(
+        canvas,
+        position: Vector2(GameConfig.worldWidth * 0.58 + drift2, GameConfig.worldHeight * 0.64),
+        size: Vector2(200, 60),
+        overridePaint: _mistNearPaint,
       );
     }
   }

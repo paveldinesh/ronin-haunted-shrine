@@ -65,8 +65,8 @@ class GameConfig {
   static const double zombieBaseDamage = 12.0;
   static const double zombieAttackCooldown = 0.9;
   static const double zombieAttackRange = 18.0;
-  static const double zombieSeparationRadius = 16.0;
-  static const double zombieSeparationForce = 60.0;
+  static const double zombieSeparationRadius = 22.0;
+  static const double zombieSeparationForce = 95.0;
   static const int maxActiveZombies = 100;
 
   // --- Drops & Pickups ---
@@ -94,6 +94,6 @@ class GameConfig {
   static const double bossBaseHealth = 1200.0;
 
   // --- Rain ---
-  static const int maxRainParticles = 110;
+  static const int maxRainParticles = 85;
   static const double rainRampDuration = 180.0;
 }

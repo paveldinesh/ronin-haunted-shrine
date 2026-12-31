@@ -6,8 +6,7 @@ import 'package:flame/components.dart';
 import '../../config/game_config.dart';
 
 /// Zero-allocation pooled rain particle system.
-/// Starts gently and ramps up over [GameConfig.rainRampDuration].
-/// Can be toggled off in settings for performance.
+/// Subtle, non-intrusive streaks that ramp gently and support full-screen width.
 class RainSystem extends Component {
   RainSystem({this.maxParticles = GameConfig.maxRainParticles})
       : _x = Float32List(maxParticles),
@@ -25,19 +24,21 @@ class RainSystem extends Component {
 
   bool enabled = true;
   double elapsed = 0;
-  Vector2 cameraTopLeft = Vector2.zero();
+  double viewportWidth = GameConfig.viewportWidth;
+  double viewportHeight = GameConfig.viewportHeight;
+  final Vector2 cameraTopLeft = Vector2.zero();
 
   static final Paint _rainPaint = Paint()
-    ..color = const Color(0x66B2DFDB)
-    ..strokeWidth = 1.0;
+    ..color = const Color(0x38B2DFDB)
+    ..strokeWidth = 0.8;
 
   @override
   Future<void> onLoad() async {
     for (int i = 0; i < maxParticles; i++) {
-      _x[i] = _rng.nextDouble() * GameConfig.viewportWidth;
-      _y[i] = _rng.nextDouble() * GameConfig.viewportHeight;
-      _speed[i] = 170.0 + _rng.nextDouble() * 80.0;
-      _len[i] = 5.0 + _rng.nextDouble() * 5.0;
+      _x[i] = _rng.nextDouble() * viewportWidth;
+      _y[i] = _rng.nextDouble() * viewportHeight;
+      _speed[i] = 165.0 + _rng.nextDouble() * 70.0;
+      _len[i] = 4.0 + _rng.nextDouble() * 4.0;
     }
   }
 
@@ -48,17 +49,25 @@ class RainSystem extends Component {
     return (maxParticles * (0.20 + 0.80 * t)).round();
   }
 
-  void stepRain(double dt, Vector2 camCenter) {
+  void stepRain(
+    double dt,
+    Vector2 camCenter, {
+    double? vpWidth,
+    double? vpHeight,
+  }) {
     if (!enabled) return;
+    if (vpWidth != null) viewportWidth = vpWidth;
+    if (vpHeight != null) viewportHeight = vpHeight;
+
     elapsed += dt;
     cameraTopLeft.setValues(
-      camCenter.x - GameConfig.viewportWidth * 0.5,
-      camCenter.y - GameConfig.viewportHeight * 0.5,
+      camCenter.x - viewportWidth * 0.5,
+      camCenter.y - viewportHeight * 0.5,
     );
 
     final count = activeCount;
-    const w = GameConfig.viewportWidth;
-    const h = GameConfig.viewportHeight;
+    final w = viewportWidth;
+    final h = viewportHeight;
 
     for (int i = 0; i < count; i++) {
       _x[i] -= _speed[i] * 0.22 * dt;

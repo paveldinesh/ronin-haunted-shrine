@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
@@ -101,6 +102,8 @@ class Zombie extends SpriteAnimationComponent with HasGameReference {
     _dyingTimer = 0;
     active = true;
     priority = position.y.toInt();
+    // Randomize animation starting frame so hordes don't step in lockstep
+    animationTicker?.update((id * 0.13 + math.Random().nextDouble() * 0.4));
   }
 
   void deactivate() {
@@ -224,9 +227,21 @@ class Zombie extends SpriteAnimationComponent with HasGameReference {
     }
   }
 
+  static final Paint _shadowPaint = Paint()..color = const Color(0x66040D10);
+
   @override
   void render(Canvas canvas) {
     if (!active) return;
+    if (!_isDying) {
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(size.x * 0.5, size.y * 0.84),
+          width: size.x * 0.54,
+          height: size.y * 0.18,
+        ),
+        _shadowPaint,
+      );
+    }
     super.render(canvas);
   }
 }

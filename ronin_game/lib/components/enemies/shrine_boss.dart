@@ -244,9 +244,19 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
     position.y = position.y.clamp(half, GameConfig.worldHeight - half);
   }
 
+  static final Paint _shadowPaint = Paint()..color = const Color(0x77040D10);
+
   @override
   void render(Canvas canvas) {
     if (!active) return;
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(size.x * 0.5, size.y * 0.84),
+        width: size.x * 0.62,
+        height: size.y * 0.18,
+      ),
+      _shadowPaint,
+    );
     canvas.drawCircle(Offset(size.x * 0.5, size.y * 0.75), 24, _auraPaint);
     super.render(canvas);
   }
