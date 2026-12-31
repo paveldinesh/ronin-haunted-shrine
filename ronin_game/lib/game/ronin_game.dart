@@ -1,0 +1,541 @@
+import 'dart:math' as math;
+import 'dart:ui';
+
+import 'package:flame/camera.dart';
+import 'package:flame/components.dart';
+import 'package:flame/game.dart';
+import 'package:flame_audio/flame_audio.dart';
+import 'package:flutter/foundation.dart';
+import '../components/effects/lantern_glow.dart';
+import '../components/effects/rain_system.dart';
+import '../components/effects/slice_arc.dart';
+import '../components/enemies/shrine_boss.dart';
+import '../components/enemies/zombie_spawner.dart';
+import '../components/pickups/pickup.dart';
+import '../components/player/ronin_player.dart';
+import '../components/weapons/bullet_pool.dart';
+import '../components/weapons/katana.dart';
+import '../components/weapons/m4_rifle.dart';
+import '../config/game_config.dart';
+import '../ui/level_up_menu.dart';
+import '../world/flow_field.dart';
+import '../world/shrine_world.dart';
+
+enum GameResult { playing, victory, defeat }
+
+/// Main FlameGame coordinator for the Ronin Zombie game.
+class RoninGame extends FlameGame {
+  late final FlowField flowField;
+  late final ShrineWorld shrineWorld;
+  late final BulletPool bulletPool;
+  late final SliceArcPool sliceArcPool;
+  late final PickupPool pickupPool;
+  late final M4Rifle m4Rifle;
+  late final Katana katana;
+  late final RoninPlayer player;
+  late final ZombieSpawner zombieSpawner;
+  late final ShrineBoss shrineBoss;
+  late final LanternGlowLayer lanternGlowLayer;
+  late final RainSystem rainSystem;
+
+  final math.Random _rng = math.Random();
+  int kills = 0;
+
+  // Progression & Boss state
+  bool isStarted = false;
+  bool isPaused = false;
+  bool rainEnabled = true;
+  int level = 1;
+  double xp = 0;
+  double xpToNextLevel = GameConfig.baseXpToLevel;
+  bool isLevelUpOpen = false;
+  List<UpgradeOption> levelUpChoices = const [];
+  bool bossSpawned = false;
+  bool bossDefeated = false;
+  bool hasShrineBlade = false;
+  GameResult gameResult = GameResult.playing;
+
+  double get xpProgress => (xp / xpToNextLevel).clamp(0.0, 1.0);
+
+  // Focus Mode state
+  int focusCharge = 0;
+  bool isFocusActive = false;
+  double focusRemaining = 0;
+
+  bool get isFocusReady =>
+      !isFocusActive && focusCharge >= GameConfig.focusKillsRequired;
+  double get focusChargeProgress =>
+      (focusCharge / GameConfig.focusKillsRequired).clamp(0.0, 1.0);
+
+  /// Notifies the Flutter HUD when state changes.
+  final ValueNotifier<int> hudTick = ValueNotifier<int>(0);
+  double _hudSyncTimer = 0;
+
+  @override
+  Future<void> onLoad() async {
+    images.prefix = 'assets/images/';
+    FlameAudio.audioCache.prefix = 'assets/audio/';
+
+    camera.viewport = FixedResolutionViewport(
+      resolution: Vector2(
+        GameConfig.viewportWidth,
+        GameConfig.viewportHeight,
+      ),
+    );
+
+    flowField = FlowField();
+    shrineWorld = ShrineWorld(flowField: flowField);
+    await world.add(shrineWorld);
+
+    pickupPool = PickupPool();
+    await world.add(pickupPool);
+
+    bulletPool = BulletPool();
+    await world.add(bulletPool);
+
+    sliceArcPool = SliceArcPool();
+    await world.add(sliceArcPool);
+
+    m4Rifle = M4Rifle(bulletPool: bulletPool);
+    await world.add(m4Rifle);
+
+    katana = Katana(slicePool: sliceArcPool);
+    await world.add(katana);
+
+    final startPos = Vector2(
+      GameConfig.worldWidth * 0.5,
+      GameConfig.worldHeight * 0.5,
+    );
+    player = RoninPlayer(
+      position: startPos,
+      m4: m4Rifle,
+      katana: katana,
+      flowField: flowField,
+    );
+    await world.add(player);
+
+    zombieSpawner = ZombieSpawner(flowField: flowField);
+    await world.add(zombieSpawner);
+
+    shrineBoss = ShrineBoss(flowField: flowField);
+    await world.add(shrineBoss);
+
+    flowField.updateGoal(startPos, force: true);
+
+    await world.add(_WeaponFxLayer(player: player, m4: m4Rifle, katana: katana));
+
+    lanternGlowLayer = LanternGlowLayer(
+      lanternPositions: shrineWorld.lanternPositions,
+    );
+    await world.add(lanternGlowLayer);
+
+    rainSystem = RainSystem();
+    rainSystem.enabled = rainEnabled;
+    await world.add(rainSystem);
+
+    camera.viewfinder.position = startPos;
+    camera.viewfinder.anchor = Anchor.center;
+  }
+
+  @override
+  void update(double dt) {
+    if (!isStarted || isPaused || isLevelUpOpen || gameResult != GameResult.playing) {
+      return;
+    }
+
+    // Update Focus Mode timer & player speed multiplier
+    if (isFocusActive) {
+      focusRemaining -= dt;
+      if (focusRemaining <= 0) {
+        isFocusActive = false;
+        focusRemaining = 0;
+        player.speedMultiplier = 1.0;
+        _playSfx('focus_end.wav');
+        hudTick.value++;
+      } else {
+        player.speedMultiplier = GameConfig.focusPlayerSpeedMultiplier;
+      }
+    } else {
+      player.speedMultiplier = 1.0;
+    }
+
+    // Player, camera, and HUD run at normal dt (player moves/dodges/reloads at 1.5x internally)
+    super.update(dt);
+
+    final worldDt = dt * (isFocusActive ? GameConfig.focusWorldTimeScale : 1.0);
+
+    // Smooth camera follow
+    final camPos = camera.viewfinder.position;
+    final target = player.position;
+    final t = (GameConfig.cameraFollowLerp * dt).clamp(0.0, 1.0);
+    camPos.lerp(target, t);
+
+    final halfW = GameConfig.viewportWidth * 0.5;
+    final halfH = GameConfig.viewportHeight * 0.5;
+    camPos.x = camPos.x.clamp(halfW, GameConfig.worldWidth - halfW);
+    camPos.y = camPos.y.clamp(halfH, GameConfig.worldHeight - halfH);
+
+    // World entities & effects run at worldDt (30% during Focus Mode)
+    bulletPool.stepBullets(worldDt);
+    sliceArcPool.stepArcs(worldDt);
+    lanternGlowLayer.step(worldDt);
+    rainSystem.stepRain(worldDt, camPos);
+
+    flowField.updateGoal(player.position);
+    zombieSpawner.updateSpawner(
+      worldDt,
+      cameraCenter: camPos,
+      playerPos: player.position,
+      onAttackPlayer: player.takeDamage,
+    );
+    shrineBoss.stepBoss(
+      worldDt,
+      playerPos: player.position,
+      onAttackPlayer: player.takeDamage,
+      onSummonMinions: (pos) => zombieSpawner.spawnNear(pos, count: 2),
+    );
+
+    pickupPool.stepPickups(
+      worldDt,
+      playerPos: player.position,
+      onCollect: _handlePickup,
+    );
+
+    _resolveCombatCollisions();
+
+    if (player.health <= 0 && gameResult == GameResult.playing) {
+      gameResult = GameResult.defeat;
+      m4Rifle.isFiring = false;
+      hudTick.value++;
+    }
+
+    _hudSyncTimer += dt;
+    if (_hudSyncTimer >= 0.05) {
+      _hudSyncTimer = 0;
+      hudTick.value++;
+    }
+  }
+
+  void _handlePickup(PickupType type, double amount) {
+    switch (type) {
+      case PickupType.ammo:
+        m4Rifle.reserveAmmo += amount.round();
+      case PickupType.xp:
+        gainXp(amount);
+      case PickupType.shrineBlade:
+        hasShrineBlade = true;
+        gameResult = GameResult.victory;
+        m4Rifle.isFiring = false;
+    }
+    hudTick.value++;
+  }
+
+  void gainXp(double amount) {
+    xp += amount;
+    if (xp >= xpToNextLevel) {
+      xp -= xpToNextLevel;
+      level++;
+      xpToNextLevel = (xpToNextLevel * GameConfig.xpPerLevelScale).roundToDouble();
+      final pool = List<UpgradeOption>.from(allUpgradeOptions)..shuffle(_rng);
+      levelUpChoices = pool.take(3).toList(growable: false);
+      isLevelUpOpen = true;
+      m4Rifle.isFiring = false;
+      player.moveInput.setZero();
+    }
+    hudTick.value++;
+  }
+
+  void applyUpgrade(WeaponUpgrade upgrade) {
+    switch (upgrade) {
+      case WeaponUpgrade.m4Scope:
+        m4Rifle.hasScope = true;
+        m4Rifle.bulletRange += GameConfig.upgradeScopeRangeBonus;
+      case WeaponUpgrade.m4Suppressor:
+        m4Rifle.hasSuppressor = true;
+        m4Rifle.bulletSpeed += GameConfig.upgradeSuppressorSpeedBonus;
+        m4Rifle.damage += 5;
+      case WeaponUpgrade.extendedMag:
+        m4Rifle.magSize += GameConfig.upgradeExtMagBonus;
+        m4Rifle.ammoInMag += GameConfig.upgradeExtMagBonus;
+      case WeaponUpgrade.damageBoost:
+        m4Rifle.damage *= GameConfig.upgradeDamageMultiplier;
+        katana.damage *= GameConfig.upgradeDamageMultiplier;
+      case WeaponUpgrade.katanaSliceDistance:
+        katana.sliceDistanceTiles += GameConfig.upgradeKatanaDistanceBonusTiles;
+    }
+    isLevelUpOpen = false;
+    levelUpChoices = const [];
+    if (level >= GameConfig.bossSpawnLevel && !bossSpawned) {
+      spawnBoss();
+    }
+    hudTick.value++;
+  }
+
+  void spawnBoss() {
+    bossSpawned = true;
+    final bx = (player.position.x + 120)
+        .clamp(GameConfig.tileSize * 2, GameConfig.worldWidth - GameConfig.tileSize * 2);
+    final by = (player.position.y - 60)
+        .clamp(GameConfig.tileSize * 2, GameConfig.worldHeight - GameConfig.tileSize * 2);
+    shrineBoss.spawn(Vector2(bx, by));
+    hudTick.value++;
+  }
+
+  void _onBossDefeated() {
+    bossDefeated = true;
+    pickupPool.spawn(
+      pos: shrineBoss.position.clone(),
+      type: PickupType.shrineBlade,
+      amount: 1,
+    );
+    hudTick.value++;
+  }
+
+  void _onZombieKilled(Vector2 pos) {
+    kills++;
+    if (!isFocusActive && focusCharge < GameConfig.focusKillsRequired) {
+      focusCharge++;
+    }
+    // Always drop an XP orb
+    pickupPool.spawn(pos: pos, type: PickupType.xp, amount: GameConfig.xpPerZombie);
+    // 40% chance to drop 5 rounds of ammo
+    if (_rng.nextDouble() <= GameConfig.zombieAmmoDropChance) {
+      pickupPool.spawn(
+        pos: Vector2(pos.x + 8, pos.y + 4),
+        type: PickupType.ammo,
+        amount: GameConfig.ammoDropAmount.toDouble(),
+      );
+    }
+  }
+
+  void _resolveCombatCollisions() {
+    final bullets = bulletPool.bullets;
+    final arcs = sliceArcPool.arcs;
+    final zombies = zombieSpawner.zombies;
+    const zombieHitR = 14.0;
+    const zombieHitR2 = zombieHitR * zombieHitR;
+
+    for (int bi = 0; bi < bullets.length; bi++) {
+      final b = bullets[bi];
+      if (!b.active) continue;
+      if (shrineBoss.active) {
+        final bdx = b.position.x - shrineBoss.position.x;
+        final bdy = b.position.y - shrineBoss.position.y;
+        if (bdx * bdx + bdy * bdy <= 28.0 * 28.0) {
+          b.deactivate();
+          if (shrineBoss.takeDamage(b.damage)) {
+            _onBossDefeated();
+          }
+          continue;
+        }
+      }
+      for (int zi = 0; zi < zombies.length; zi++) {
+        final z = zombies[zi];
+        if (!z.active) continue;
+        final dx = b.position.x - z.position.x;
+        final dy = b.position.y - z.position.y;
+        if (dx * dx + dy * dy <= zombieHitR2) {
+          b.deactivate();
+          if (z.takeDamage(b.damage)) {
+            _onZombieKilled(z.position);
+          }
+          break;
+        }
+      }
+    }
+
+    for (int ai = 0; ai < arcs.length; ai++) {
+      final arc = arcs[ai];
+      if (!arc.active) continue;
+      final hitR = arc.halfWidth + 10.0;
+      final hitR2 = hitR * hitR;
+      if (shrineBoss.active && !arc.hitIds.contains(-999)) {
+        final bdx = arc.position.x - shrineBoss.position.x;
+        final bdy = arc.position.y - shrineBoss.position.y;
+        final bossHitR = arc.halfWidth + 24.0;
+        if (bdx * bdx + bdy * bdy <= bossHitR * bossHitR) {
+          arc.hitIds.add(-999);
+          if (shrineBoss.takeDamage(arc.damage)) {
+            _onBossDefeated();
+          }
+        }
+      }
+      for (int zi = 0; zi < zombies.length; zi++) {
+        final z = zombies[zi];
+        if (!z.active || arc.hitIds.contains(z.id)) continue;
+        final dx = arc.position.x - z.position.x;
+        final dy = arc.position.y - z.position.y;
+        if (dx * dx + dy * dy <= hitR2) {
+          arc.hitIds.add(z.id);
+          if (z.takeDamage(arc.damage)) {
+            _onZombieKilled(z.position);
+          }
+        }
+      }
+    }
+  }
+
+  bool activateFocusMode() {
+    if (!isFocusReady) return false;
+    focusCharge = 0;
+    isFocusActive = true;
+    focusRemaining = GameConfig.focusDuration;
+    player.speedMultiplier = GameConfig.focusPlayerSpeedMultiplier;
+    _playSfx('focus_start.wav');
+    hudTick.value++;
+    return true;
+  }
+
+  void _playSfx(String file) {
+    try {
+      FlameAudio.play(file, volume: 0.7);
+    } catch (_) {
+      // Ignore audio errors in headless unit tests
+    }
+  }
+
+  void setMoveInput(Vector2 input) {
+    player.moveInput.setFrom(input);
+  }
+
+  void setFiring(bool firing) {
+    m4Rifle.isFiring = firing;
+  }
+
+  void triggerReload() {
+    m4Rifle.startReload();
+  }
+
+  void triggerRifleMelee() {
+    if (!m4Rifle.triggerMelee(player.position, player.facing)) return;
+    final dir = player.facing;
+    final zombies = zombieSpawner.zombies;
+    const range2 = GameConfig.m4MeleeRange * GameConfig.m4MeleeRange;
+    for (int i = 0; i < zombies.length; i++) {
+      final z = zombies[i];
+      if (!z.active) continue;
+      final dx = z.position.x - player.position.x;
+      final dy = z.position.y - player.position.y;
+      final d2 = dx * dx + dy * dy;
+      if (d2 <= range2 && (dx * dir.x + dy * dir.y) >= 0) {
+        if (z.takeDamage(GameConfig.m4MeleeDamage)) {
+          _onZombieKilled(z.position);
+        }
+      }
+    }
+  }
+
+  void triggerKatana() {
+    katana.swing(player.position, player.facing);
+  }
+
+  void triggerDodge() {
+    player.triggerDodgeTap();
+  }
+
+  void toggleRain() {
+    rainEnabled = !rainEnabled;
+    rainSystem.enabled = rainEnabled;
+    hudTick.value++;
+  }
+
+  void startRun() {
+    restartRun();
+    isStarted = true;
+    isPaused = false;
+    hudTick.value++;
+  }
+
+  void togglePause() {
+    if (!isStarted || isLevelUpOpen || gameResult != GameResult.playing) return;
+    isPaused = !isPaused;
+    if (isPaused) {
+      m4Rifle.isFiring = false;
+      player.moveInput.setZero();
+    }
+    hudTick.value++;
+  }
+
+  void returnToMainMenu() {
+    restartRun();
+    isStarted = false;
+    isPaused = false;
+    hudTick.value++;
+  }
+
+  void restartRun() {
+    kills = 0;
+    level = 1;
+    xp = 0;
+    xpToNextLevel = GameConfig.baseXpToLevel;
+    isLevelUpOpen = false;
+    levelUpChoices = const [];
+    bossSpawned = false;
+    bossDefeated = false;
+    hasShrineBlade = false;
+    gameResult = GameResult.playing;
+
+    focusCharge = 0;
+    isFocusActive = false;
+    focusRemaining = 0;
+
+    player.health = player.maxHealth;
+    player.position.setValues(
+      GameConfig.worldWidth * 0.5,
+      GameConfig.worldHeight * 0.5,
+    );
+    player.moveInput.setZero();
+
+    m4Rifle
+      ..magSize = GameConfig.m4MagSize
+      ..ammoInMag = GameConfig.m4MagSize
+      ..reserveAmmo = GameConfig.m4StartingReserveAmmo
+      ..damage = GameConfig.m4Damage
+      ..bulletRange = GameConfig.m4BulletRange
+      ..bulletSpeed = GameConfig.m4BulletSpeed
+      ..hasScope = false
+      ..hasSuppressor = false
+      ..isFiring = false
+      ..cancelReload();
+
+    katana
+      ..sliceDistanceTiles = GameConfig.katanaSliceDistanceTiles
+      ..damage = GameConfig.katanaSliceDamage;
+
+    for (final z in zombieSpawner.zombies) {
+      z.deactivate();
+    }
+    zombieSpawner.difficulty = GameConfig.baseDifficulty;
+    shrineBoss.deactivate();
+    for (final b in bulletPool.bullets) {
+      b.deactivate();
+    }
+    for (final a in sliceArcPool.arcs) {
+      a.deactivate();
+    }
+    for (final p in pickupPool.pickups) {
+      p.deactivate();
+    }
+
+    flowField.updateGoal(player.position, force: true);
+    hudTick.value++;
+  }
+}
+
+class _WeaponFxLayer extends Component {
+  _WeaponFxLayer({
+    required this.player,
+    required this.m4,
+    required this.katana,
+  }) : super(priority: 999999);
+
+  final RoninPlayer player;
+  final M4Rifle m4;
+  final Katana katana;
+
+  @override
+  void render(Canvas canvas) {
+    m4.renderWorldFx(canvas, player.position);
+    katana.renderSwingFx(canvas, player.position);
+  }
+}

@@ -1,0 +1,6 @@
+# Add this under the existing `flutter:` section of ronin_game/pubspec.yaml.
+# Run `flutter pub add flame` first; check the current Flame version when you do.
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/

@@ -1,0 +1,14 @@
+# Flutter / Dart build artifacts
+.dart_tool/
+.packages
+build/
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/ios/Flutter/.last_build_id
+*.iml
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
