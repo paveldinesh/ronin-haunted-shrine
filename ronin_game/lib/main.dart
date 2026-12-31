@@ -8,6 +8,7 @@ import 'ui/hud_overlay.dart';
 import 'ui/level_up_menu.dart';
 import 'ui/main_menu.dart';
 import 'ui/pause_menu.dart';
+import 'ui/splash_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,61 +18,83 @@ Future<void> main() async {
   ]);
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
 
-  final game = RoninGame();
-  runApp(
-    MaterialApp(
+  runApp(const _RoninApp());
+}
+
+class _RoninApp extends StatefulWidget {
+  const _RoninApp();
+
+  @override
+  State<_RoninApp> createState() => _RoninAppState();
+}
+
+class _RoninAppState extends State<_RoninApp> {
+  final RoninGame _game = RoninGame();
+  bool _splashDone = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         backgroundColor: Colors.black,
         body: Stack(
           children: [
-            GameWidget(game: game),
+            GameWidget(game: _game),
             ValueListenableBuilder<int>(
-              valueListenable: game.hudTick,
+              valueListenable: _game.hudTick,
               builder: (context, _, _) {
-                if (!game.isStarted) {
+                if (!_splashDone) {
+                  return SplashScreen(
+                    isReady: _game.isLoadedReady || _game.loadError != null,
+                    onFinished: () => setState(() => _splashDone = true),
+                  );
+                }
+                if (!_game.isStarted) {
                   return MainMenu(
-                    isReady: game.isLoadedReady,
-                    rainEnabled: game.rainEnabled,
-                    reduceFlashes: game.reduceFlashes,
-                    hasActiveRun: game.hasSavedRun && game.gameResult == GameResult.playing,
-                    onStart: game.startRun,
-                    onContinue: game.continueRun,
-                    onToggleRain: game.toggleRain,
-                    onToggleReduceFlashes: game.toggleReduceFlashes,
+                    isReady: _game.isLoadedReady,
+                    loadError: _game.loadError,
+                    rainEnabled: _game.rainEnabled,
+                    reduceFlashes: _game.reduceFlashes,
+                    hasActiveRun:
+                        _game.hasSavedRun && _game.gameResult == GameResult.playing,
+                    onStart: _game.startRun,
+                    onContinue: _game.continueRun,
+                    onToggleRain: _game.toggleRain,
+                    onToggleReduceFlashes: _game.toggleReduceFlashes,
                   );
                 }
                 return Stack(
                   children: [
                     FocusOverlay(
-                      focusActive: game.isFocusActive,
-                      damageFlashOpacity: game.damageFlashOpacity,
-                      reduceFlashes: game.reduceFlashes,
+                      focusActive: _game.isFocusActive,
+                      damageFlashOpacity: _game.damageFlashOpacity,
+                      reduceFlashes: _game.reduceFlashes,
                     ),
-                    HudOverlay(game: game),
-                    if (game.isPaused)
+                    HudOverlay(game: _game),
+                    if (_game.isPaused)
                       PauseMenu(
-                        rainEnabled: game.rainEnabled,
-                        reduceFlashes: game.reduceFlashes,
-                        onResume: game.togglePause,
-                        onToggleRain: game.toggleRain,
-                        onToggleReduceFlashes: game.toggleReduceFlashes,
-                        onRestart: game.startRun,
-                        onMainMenu: game.returnToMainMenu,
+                        rainEnabled: _game.rainEnabled,
+                        reduceFlashes: _game.reduceFlashes,
+                        onResume: _game.togglePause,
+                        onToggleRain: _game.toggleRain,
+                        onToggleReduceFlashes: _game.toggleReduceFlashes,
+                        onRestart: _game.startRun,
+                        onMainMenu: _game.returnToMainMenu,
                       ),
-                    if (game.isLevelUpOpen)
+                    if (_game.isLevelUpOpen)
                       LevelUpMenu(
-                        level: game.level,
-                        choices: game.levelUpChoices,
-                        onSelect: game.applyUpgrade,
+                        level: _game.level,
+                        choices: _game.levelUpChoices,
+                        onSelect: _game.applyUpgrade,
                       ),
-                    if (game.gameResult != GameResult.playing)
+                    if (_game.gameResult != GameResult.playing)
                       GameOverScreen(
-                        victory: game.gameResult == GameResult.victory,
-                        level: game.level,
-                        kills: game.kills,
-                        hasShrineBlade: game.hasShrineBlade,
-                        onRestart: game.startRun,
+                        victory: _game.gameResult == GameResult.victory,
+                        level: _game.level,
+                        kills: _game.kills,
+                        hasShrineBlade: _game.hasShrineBlade,
+                        onRestart: _game.startRun,
                       ),
                   ],
                 );
@@ -80,6 +103,6 @@ Future<void> main() async {
           ],
         ),
       ),
-    ),
-  );
+    );
+  }
 }

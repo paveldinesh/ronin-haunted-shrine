@@ -90,18 +90,12 @@ class ZombieSpawner extends Component {
     // Single difficulty scalar ramps smoothly over time
     difficulty += (GameConfig.difficultyRampPerMinute / 60.0) * dt;
 
-    // Spawn gradually outside the visible screen on all 4 sides
-    _spawnTimer -= dt;
-    final spawnInterval = (0.9 / difficulty).clamp(0.12, 0.9);
-    if (_spawnTimer <= 0 && activeCount < targetZombieCount) {
-      _spawnTimer = spawnInterval;
-      _spawnAroundViewport(cameraCenter);
-    }
-
-    // Update active zombies
+    // Update active zombies and count in a single pass
+    int live = 0;
     for (int i = 0; i < zombies.length; i++) {
       final z = zombies[i];
       if (!z.active) continue;
+      live++;
       z.stepZombie(
         dt,
         playerPos: playerPos,
@@ -109,6 +103,14 @@ class ZombieSpawner extends Component {
         allZombies: zombies,
         onAttackPlayer: onAttackPlayer,
       );
+    }
+
+    // Spawn gradually outside the visible screen on all 4 sides
+    _spawnTimer -= dt;
+    final spawnInterval = (0.9 / difficulty).clamp(0.12, 0.9);
+    if (_spawnTimer <= 0 && live < targetZombieCount) {
+      _spawnTimer = spawnInterval;
+      _spawnAroundViewport(cameraCenter);
     }
   }
 

@@ -9,6 +9,7 @@ class MainMenu extends StatefulWidget {
   const MainMenu({
     super.key,
     required this.isReady,
+    this.loadError,
     required this.rainEnabled,
     required this.reduceFlashes,
     required this.hasActiveRun,
@@ -19,6 +20,7 @@ class MainMenu extends StatefulWidget {
   });
 
   final bool isReady;
+  final String? loadError;
   final bool rainEnabled;
   final bool reduceFlashes;
   final bool hasActiveRun;
@@ -157,6 +159,20 @@ class _MainMenuState extends State<MainMenu> {
           ],
         ),
         const SizedBox(height: 16),
+        if (widget.loadError != null) ...[
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              'LOAD ERROR: ${widget.loadError}',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: Color(0xFFFF8A80),
+                fontSize: 10,
+                fontFamily: 'monospace',
+              ),
+            ),
+          ),
+        ],
         _PixelMenuButton(
           label: widget.isReady ? 'PLAY' : 'LOADING...',
           normalPath: 'assets/buttons/btn_play_normal.png',
