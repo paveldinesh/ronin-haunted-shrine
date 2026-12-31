@@ -47,6 +47,7 @@ class RoninGame extends FlameGame {
 
   // Progression & Boss state
   bool isLoadedReady = false;
+  String? loadError;
   bool isStarted = false;
   bool isPaused = false;
   bool hasSavedRun = false;
@@ -102,74 +103,80 @@ class RoninGame extends FlameGame {
 
   @override
   Future<void> onLoad() async {
-    images.prefix = 'assets/';
-    FlameAudio.audioCache.prefix = 'assets/audio/';
-    spriteManifest = await SpriteManifest.load();
-    await vfxSystem.loadManifest(this);
+    try {
+      images.prefix = 'assets/';
+      FlameAudio.audioCache.prefix = 'assets/audio/';
+      spriteManifest = await SpriteManifest.load();
+      await vfxSystem.loadManifest(this);
 
-    camera.viewport = FixedResolutionViewport(
-      resolution: Vector2(viewportWidth, viewportHeight),
-    );
+      camera.viewport = FixedResolutionViewport(
+        resolution: Vector2(viewportWidth, viewportHeight),
+      );
 
-    flowField = FlowField();
-    shrineWorld = ShrineWorld(flowField: flowField);
-    await world.add(shrineWorld);
+      flowField = FlowField();
+      shrineWorld = ShrineWorld(flowField: flowField);
+      await world.add(shrineWorld);
 
-    await world.add(vfxSystem);
+      await world.add(vfxSystem);
 
-    pickupPool = PickupPool(vfx: vfxSystem);
-    await world.add(pickupPool);
+      pickupPool = PickupPool(vfx: vfxSystem);
+      await world.add(pickupPool);
 
-    bulletPool = BulletPool();
-    await world.add(bulletPool);
+      bulletPool = BulletPool();
+      await world.add(bulletPool);
 
-    sliceArcPool = SliceArcPool(vfx: vfxSystem);
-    await world.add(sliceArcPool);
+      sliceArcPool = SliceArcPool(vfx: vfxSystem);
+      await world.add(sliceArcPool);
 
-    m4Rifle = M4Rifle(bulletPool: bulletPool, vfx: vfxSystem);
-    await world.add(m4Rifle);
+      m4Rifle = M4Rifle(bulletPool: bulletPool, vfx: vfxSystem);
+      await world.add(m4Rifle);
 
-    katana = Katana(slicePool: sliceArcPool, vfx: vfxSystem);
-    await world.add(katana);
+      katana = Katana(slicePool: sliceArcPool, vfx: vfxSystem);
+      await world.add(katana);
 
-    final startPos = shrineWorld.playerSpawn.clone();
-    player = RoninPlayer(
-      position: startPos,
-      m4: m4Rifle,
-      katana: katana,
-      flowField: flowField,
-      vfx: vfxSystem,
-      onDamaged: () {
-        damageFlashOpacity = 0.85;
-        hudTick.value++;
-      },
-      isRainEnabled: () => rainEnabled,
-    );
-    await world.add(player);
+      final startPos = shrineWorld.playerSpawn.clone();
+      player = RoninPlayer(
+        position: startPos,
+        m4: m4Rifle,
+        katana: katana,
+        flowField: flowField,
+        vfx: vfxSystem,
+        onDamaged: () {
+          damageFlashOpacity = 0.85;
+          hudTick.value++;
+        },
+        isRainEnabled: () => rainEnabled,
+      );
+      await world.add(player);
 
-    zombieSpawner = ZombieSpawner(flowField: flowField);
-    await world.add(zombieSpawner);
+      zombieSpawner = ZombieSpawner(flowField: flowField);
+      await world.add(zombieSpawner);
 
-    shrineBoss = ShrineBoss(flowField: flowField);
-    await world.add(shrineBoss);
+      shrineBoss = ShrineBoss(flowField: flowField);
+      await world.add(shrineBoss);
 
-    flowField.updateGoal(startPos, force: true);
+      flowField.updateGoal(startPos, force: true);
 
-    await world.add(_WeaponFxLayer(player: player, m4: m4Rifle, katana: katana));
+      await world.add(_WeaponFxLayer(player: player, m4: m4Rifle, katana: katana));
 
-    lanternGlowLayer = LanternGlowLayer(
-      lanternPositions: shrineWorld.lanternPositions,
-    );
-    await world.add(lanternGlowLayer);
+      lanternGlowLayer = LanternGlowLayer(
+        lanternPositions: shrineWorld.lanternPositions,
+      );
+      await world.add(lanternGlowLayer);
 
-    rainSystem = RainSystem();
-    rainSystem.enabled = rainEnabled;
-    await world.add(rainSystem);
+      rainSystem = RainSystem();
+      rainSystem.enabled = rainEnabled;
+      await world.add(rainSystem);
 
-    camera.viewfinder.position = startPos;
-    camera.viewfinder.anchor = Anchor.center;
-    isLoadedReady = true;
-    hudTick.value++;
+      camera.viewfinder.position = startPos;
+      camera.viewfinder.anchor = Anchor.center;
+      isLoadedReady = true;
+      hudTick.value++;
+    } catch (e, st) {
+      loadError = '$e';
+      debugPrint('RoninGame.onLoad failed: $e\n$st');
+      hudTick.value++;
+    }
   }
 
   @override

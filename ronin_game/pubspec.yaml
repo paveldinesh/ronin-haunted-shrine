@@ -61,6 +61,12 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/
+    - assets/sprite_manifest.json
+    - assets/vfx_manifest.json
+    - assets/vfx_event_rules.json
+    - assets/gameplay_config.json
+    - assets/menu_asset_manifest.json
     - assets/images/
     - assets/audio/
     - assets/maps/

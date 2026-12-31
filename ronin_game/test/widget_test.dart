@@ -1,10 +1,12 @@
 import 'package:flame/components.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ronin_game/components/effects/rain_system.dart';
 import 'package:ronin_game/components/effects/slice_arc.dart';
 import 'package:ronin_game/components/enemies/shrine_boss.dart';
 import 'package:ronin_game/components/pickups/pickup.dart';
 import 'package:ronin_game/components/player/ronin_player.dart';
+import 'package:ronin_game/components/sprites/directional_sheet.dart';
 import 'package:ronin_game/components/weapons/bullet_pool.dart';
 import 'package:ronin_game/components/weapons/katana.dart';
 import 'package:ronin_game/components/weapons/m4_rifle.dart';
@@ -212,5 +214,14 @@ void main() {
     // Remaining damage defeats boss
     expect(boss.takeDamage(GameConfig.bossBaseHealth * 0.5), isTrue);
     expect(boss.active, isFalse);
+  });
+
+  test('Bundled sprite_manifest.json and vfx_manifest.json load cleanly', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final sm = await SpriteManifest.load();
+    expect(sm['ronin/m4_idle'], isNotNull);
+    expect(sm['zombie/walk'], isNotNull);
+    final vfxRaw = await rootBundle.loadString('assets/vfx_manifest.json');
+    expect(vfxRaw, contains('m4/muzzle_flash'));
   });
 }
