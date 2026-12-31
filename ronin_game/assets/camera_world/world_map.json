@@ -1,0 +1,9605 @@
+{
+  "schemaVersion": 2,
+  "name": "Moonlit Shrine \u2014 Camera Safe World",
+  "renderMode": "ground_chunks_and_depth_sorted_props",
+  "worldWidth": 2560,
+  "worldHeight": 1600,
+  "width": 80,
+  "height": 50,
+  "tileSize": 32,
+  "chunkSize": 320,
+  "cameraBounds": [
+    0,
+    0,
+    2560,
+    1600
+  ],
+  "playableBoundsLTRB": [
+    288,
+    128,
+    2272,
+    1472
+  ],
+  "playablePadding": {
+    "left": 288,
+    "top": 128,
+    "right": 288,
+    "bottom": 128
+  },
+  "groundChunks": [
+    {
+      "path": "assets/camera_world/ground_chunks/ground_00_00.png",
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_01_00.png",
+      "x": 320,
+      "y": 0,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_02_00.png",
+      "x": 640,
+      "y": 0,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_03_00.png",
+      "x": 960,
+      "y": 0,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_04_00.png",
+      "x": 1280,
+      "y": 0,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_05_00.png",
+      "x": 1600,
+      "y": 0,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_06_00.png",
+      "x": 1920,
+      "y": 0,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_07_00.png",
+      "x": 2240,
+      "y": 0,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_00_01.png",
+      "x": 0,
+      "y": 320,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_01_01.png",
+      "x": 320,
+      "y": 320,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_02_01.png",
+      "x": 640,
+      "y": 320,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_03_01.png",
+      "x": 960,
+      "y": 320,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_04_01.png",
+      "x": 1280,
+      "y": 320,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_05_01.png",
+      "x": 1600,
+      "y": 320,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_06_01.png",
+      "x": 1920,
+      "y": 320,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_07_01.png",
+      "x": 2240,
+      "y": 320,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_00_02.png",
+      "x": 0,
+      "y": 640,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_01_02.png",
+      "x": 320,
+      "y": 640,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_02_02.png",
+      "x": 640,
+      "y": 640,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_03_02.png",
+      "x": 960,
+      "y": 640,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_04_02.png",
+      "x": 1280,
+      "y": 640,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_05_02.png",
+      "x": 1600,
+      "y": 640,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_06_02.png",
+      "x": 1920,
+      "y": 640,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_07_02.png",
+      "x": 2240,
+      "y": 640,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_00_03.png",
+      "x": 0,
+      "y": 960,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_01_03.png",
+      "x": 320,
+      "y": 960,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_02_03.png",
+      "x": 640,
+      "y": 960,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_03_03.png",
+      "x": 960,
+      "y": 960,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_04_03.png",
+      "x": 1280,
+      "y": 960,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_05_03.png",
+      "x": 1600,
+      "y": 960,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_06_03.png",
+      "x": 1920,
+      "y": 960,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_07_03.png",
+      "x": 2240,
+      "y": 960,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_00_04.png",
+      "x": 0,
+      "y": 1280,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_01_04.png",
+      "x": 320,
+      "y": 1280,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_02_04.png",
+      "x": 640,
+      "y": 1280,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_03_04.png",
+      "x": 960,
+      "y": 1280,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_04_04.png",
+      "x": 1280,
+      "y": 1280,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_05_04.png",
+      "x": 1600,
+      "y": 1280,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_06_04.png",
+      "x": 1920,
+      "y": 1280,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "path": "assets/camera_world/ground_chunks/ground_07_04.png",
+      "x": 2240,
+      "y": 1280,
+      "width": 320,
+      "height": 320
+    }
+  ],
+  "props": {
+    "shrine": {
+      "path": "assets/camera_world/props/shrine.png",
+      "width": 184,
+      "height": 158,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "collisionFootprint": [
+        150,
+        55
+      ],
+      "renderLayer": "depthSorted",
+      "lightAnchorNormalized": null
+    },
+    "torii": {
+      "path": "assets/camera_world/props/torii.png",
+      "width": 126,
+      "height": 142,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "collisionFootprint": null,
+      "renderLayer": "depthSorted",
+      "lightAnchorNormalized": null,
+      "postFootprints": [
+        [
+          -42,
+          -22,
+          17,
+          22
+        ],
+        [
+          29,
+          -22,
+          17,
+          22
+        ]
+      ]
+    },
+    "stone_lantern": {
+      "path": "assets/camera_world/props/stone_lantern.png",
+      "width": 42,
+      "height": 56,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "collisionFootprint": [
+        23,
+        17
+      ],
+      "renderLayer": "depthSorted",
+      "lightAnchorNormalized": [
+        0.5,
+        0.39
+      ]
+    },
+    "jizo_statues": {
+      "path": "assets/camera_world/props/jizo_statues.png",
+      "width": 104,
+      "height": 72,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "collisionFootprint": [
+        84,
+        26
+      ],
+      "renderLayer": "depthSorted",
+      "lightAnchorNormalized": null
+    },
+    "tree": {
+      "path": "assets/camera_world/props/tree.png",
+      "width": 142,
+      "height": 126,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "collisionFootprint": [
+        36,
+        26
+      ],
+      "renderLayer": "depthSorted",
+      "lightAnchorNormalized": null
+    },
+    "bush": {
+      "path": "assets/camera_world/props/bush.png",
+      "width": 65,
+      "height": 43,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "collisionFootprint": [
+        46,
+        21
+      ],
+      "renderLayer": "depthSorted",
+      "lightAnchorNormalized": null
+    },
+    "boulder": {
+      "path": "assets/camera_world/props/boulder.png",
+      "width": 62,
+      "height": 52,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "collisionFootprint": [
+        46,
+        29
+      ],
+      "renderLayer": "depthSorted",
+      "lightAnchorNormalized": null
+    },
+    "ruined_wall": {
+      "path": "assets/camera_world/props/ruined_wall.png",
+      "width": 120,
+      "height": 64,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "collisionFootprint": [
+        102,
+        32
+      ],
+      "renderLayer": "depthSorted",
+      "lightAnchorNormalized": null
+    },
+    "stone_steps": {
+      "path": "assets/camera_world/props/stone_steps.png",
+      "width": 92,
+      "height": 64,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "collisionFootprint": [
+        79,
+        43
+      ],
+      "renderLayer": "depthSorted",
+      "lightAnchorNormalized": null
+    },
+    "grass_flowers": {
+      "path": "assets/camera_world/props/grass_flowers.png",
+      "width": 55,
+      "height": 34,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "collisionFootprint": null,
+      "renderLayer": "ground",
+      "lightAnchorNormalized": null
+    },
+    "paper_lantern": {
+      "path": "assets/camera_world/props/paper_lantern.png",
+      "width": 64,
+      "height": 78,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "collisionFootprint": [
+        18,
+        16
+      ],
+      "renderLayer": "depthSorted",
+      "lightAnchorNormalized": [
+        0.68,
+        0.45
+      ]
+    },
+    "stone_altar": {
+      "path": "assets/camera_world/props/stone_altar.png",
+      "width": 70,
+      "height": 72,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "collisionFootprint": [
+        49,
+        29
+      ],
+      "renderLayer": "depthSorted",
+      "lightAnchorNormalized": [
+        0.5,
+        0.49
+      ]
+    }
+  },
+  "objects": [
+    {
+      "id": "ruined_wall_000",
+      "type": "ruined_wall",
+      "x": 152,
+      "y": 117,
+      "width": 102,
+      "height": 54,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 117,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_001",
+      "type": "ruined_wall",
+      "x": 152,
+      "y": 1544,
+      "width": 102,
+      "height": 54,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1544,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_002",
+      "type": "tree",
+      "x": 291,
+      "y": 105,
+      "width": 121,
+      "height": 107,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 105,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_003",
+      "type": "tree",
+      "x": 268,
+      "y": 1550,
+      "width": 142,
+      "height": 126,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1550,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "bush_004",
+      "type": "bush",
+      "x": 393,
+      "y": 118,
+      "width": 72,
+      "height": 47,
+      "scale": 1.1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 118,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_005",
+      "type": "tree",
+      "x": 420,
+      "y": 1568,
+      "width": 156,
+      "height": 139,
+      "scale": 1.1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1568,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_006",
+      "type": "tree",
+      "x": 543,
+      "y": 118,
+      "width": 142,
+      "height": 126,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 118,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "bush_007",
+      "type": "bush",
+      "x": 545,
+      "y": 1562,
+      "width": 65,
+      "height": 43,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1562,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "bush_008",
+      "type": "bush",
+      "x": 678,
+      "y": 112,
+      "width": 65,
+      "height": 43,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 112,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_009",
+      "type": "tree",
+      "x": 660,
+      "y": 1546,
+      "width": 142,
+      "height": 126,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1546,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_010",
+      "type": "tree",
+      "x": 808,
+      "y": 119,
+      "width": 156,
+      "height": 139,
+      "scale": 1.1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 119,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_011",
+      "type": "ruined_wall",
+      "x": 814,
+      "y": 1549,
+      "width": 102,
+      "height": 54,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1549,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_012",
+      "type": "ruined_wall",
+      "x": 936,
+      "y": 118,
+      "width": 102,
+      "height": 54,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 118,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_013",
+      "type": "ruined_wall",
+      "x": 959,
+      "y": 1563,
+      "width": 102,
+      "height": 54,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1563,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_014",
+      "type": "tree",
+      "x": 1105,
+      "y": 106,
+      "width": 142,
+      "height": 126,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 106,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_015",
+      "type": "ruined_wall",
+      "x": 1075,
+      "y": 1566,
+      "width": 132,
+      "height": 70,
+      "scale": 1.1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1566,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_016",
+      "type": "tree",
+      "x": 1228,
+      "y": 99,
+      "width": 156,
+      "height": 139,
+      "scale": 1.1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 99,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_017",
+      "type": "tree",
+      "x": 1226,
+      "y": 1564,
+      "width": 156,
+      "height": 139,
+      "scale": 1.1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1564,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_018",
+      "type": "ruined_wall",
+      "x": 1345,
+      "y": 97,
+      "width": 132,
+      "height": 70,
+      "scale": 1.1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 97,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_019",
+      "type": "tree",
+      "x": 1338,
+      "y": 1563,
+      "width": 142,
+      "height": 126,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1563,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_020",
+      "type": "ruined_wall",
+      "x": 1476,
+      "y": 99,
+      "width": 132,
+      "height": 70,
+      "scale": 1.1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 99,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "bush_021",
+      "type": "bush",
+      "x": 1494,
+      "y": 1550,
+      "width": 72,
+      "height": 47,
+      "scale": 1.1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1550,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "bush_022",
+      "type": "bush",
+      "x": 1609,
+      "y": 98,
+      "width": 55,
+      "height": 37,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 98,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_023",
+      "type": "tree",
+      "x": 1636,
+      "y": 1567,
+      "width": 121,
+      "height": 107,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1567,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "bush_024",
+      "type": "bush",
+      "x": 1759,
+      "y": 108,
+      "width": 55,
+      "height": 37,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 108,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_025",
+      "type": "ruined_wall",
+      "x": 1765,
+      "y": 1561,
+      "width": 132,
+      "height": 70,
+      "scale": 1.1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1561,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_026",
+      "type": "tree",
+      "x": 1885,
+      "y": 98,
+      "width": 121,
+      "height": 107,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 98,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_027",
+      "type": "tree",
+      "x": 1893,
+      "y": 1563,
+      "width": 156,
+      "height": 139,
+      "scale": 1.1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1563,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_028",
+      "type": "tree",
+      "x": 2021,
+      "y": 116,
+      "width": 142,
+      "height": 126,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 116,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "bush_029",
+      "type": "bush",
+      "x": 2023,
+      "y": 1547,
+      "width": 65,
+      "height": 43,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1547,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "bush_030",
+      "type": "bush",
+      "x": 2181,
+      "y": 116,
+      "width": 72,
+      "height": 47,
+      "scale": 1.1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 116,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_031",
+      "type": "tree",
+      "x": 2177,
+      "y": 1541,
+      "width": 156,
+      "height": 139,
+      "scale": 1.1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1541,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_032",
+      "type": "tree",
+      "x": 2300,
+      "y": 115,
+      "width": 142,
+      "height": 126,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 115,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_033",
+      "type": "ruined_wall",
+      "x": 2310,
+      "y": 1569,
+      "width": 102,
+      "height": 54,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1569,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_034",
+      "type": "ruined_wall",
+      "x": 2444,
+      "y": 106,
+      "width": 120,
+      "height": 64,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 106,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_035",
+      "type": "tree",
+      "x": 2441,
+      "y": 1542,
+      "width": 121,
+      "height": 107,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1542,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "boulder_036",
+      "type": "boulder",
+      "x": 206,
+      "y": 229,
+      "width": 62,
+      "height": 52,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 229,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_037",
+      "type": "tree",
+      "x": 2339,
+      "y": 201,
+      "width": 121,
+      "height": 107,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 201,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "bush_038",
+      "type": "bush",
+      "x": 210,
+      "y": 320,
+      "width": 65,
+      "height": 43,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 320,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_039",
+      "type": "ruined_wall",
+      "x": 2349,
+      "y": 347,
+      "width": 102,
+      "height": 54,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 347,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_040",
+      "type": "ruined_wall",
+      "x": 216,
+      "y": 443,
+      "width": 120,
+      "height": 64,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 443,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "boulder_041",
+      "type": "boulder",
+      "x": 2349,
+      "y": 444,
+      "width": 53,
+      "height": 44,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 444,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_042",
+      "type": "ruined_wall",
+      "x": 189,
+      "y": 577,
+      "width": 120,
+      "height": 64,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 577,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_043",
+      "type": "ruined_wall",
+      "x": 2344,
+      "y": 567,
+      "width": 102,
+      "height": 54,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 567,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "boulder_044",
+      "type": "boulder",
+      "x": 203,
+      "y": 686,
+      "width": 62,
+      "height": 52,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 686,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_045",
+      "type": "ruined_wall",
+      "x": 2342,
+      "y": 692,
+      "width": 102,
+      "height": 54,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 692,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_046",
+      "type": "ruined_wall",
+      "x": 196,
+      "y": 811,
+      "width": 102,
+      "height": 54,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 811,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_047",
+      "type": "ruined_wall",
+      "x": 2341,
+      "y": 822,
+      "width": 120,
+      "height": 64,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 822,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "bush_048",
+      "type": "bush",
+      "x": 204,
+      "y": 934,
+      "width": 65,
+      "height": 43,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 934,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "boulder_049",
+      "type": "boulder",
+      "x": 2364,
+      "y": 949,
+      "width": 62,
+      "height": 52,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 949,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_050",
+      "type": "ruined_wall",
+      "x": 191,
+      "y": 1055,
+      "width": 102,
+      "height": 54,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1055,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "boulder_051",
+      "type": "boulder",
+      "x": 2355,
+      "y": 1063,
+      "width": 62,
+      "height": 52,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1063,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "boulder_052",
+      "type": "boulder",
+      "x": 215,
+      "y": 1177,
+      "width": 53,
+      "height": 44,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1177,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "bush_053",
+      "type": "bush",
+      "x": 2357,
+      "y": 1179,
+      "width": 55,
+      "height": 37,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1179,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "boulder_054",
+      "type": "boulder",
+      "x": 207,
+      "y": 1285,
+      "width": 62,
+      "height": 52,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1285,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_055",
+      "type": "ruined_wall",
+      "x": 2344,
+      "y": 1302,
+      "width": 102,
+      "height": 54,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1302,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "tree_056",
+      "type": "tree",
+      "x": 203,
+      "y": 1418,
+      "width": 142,
+      "height": 126,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1418,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "ruined_wall_057",
+      "type": "ruined_wall",
+      "x": 2353,
+      "y": 1429,
+      "width": 102,
+      "height": 54,
+      "scale": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1429,
+      "renderLayer": "depthSorted",
+      "collision": []
+    },
+    {
+      "id": "shrine_058",
+      "type": "shrine",
+      "x": 576,
+      "y": 360,
+      "width": 184,
+      "height": 158,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 360,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          501,
+          305,
+          150,
+          55
+        ]
+      ]
+    },
+    {
+      "id": "shrine_059",
+      "type": "shrine",
+      "x": 1984,
+      "y": 350,
+      "width": 184,
+      "height": 158,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 350,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1909,
+          295,
+          150,
+          55
+        ]
+      ]
+    },
+    {
+      "id": "shrine_060",
+      "type": "shrine",
+      "x": 576,
+      "y": 1312,
+      "width": 184,
+      "height": 158,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 1312,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          501,
+          1257,
+          150,
+          55
+        ]
+      ]
+    },
+    {
+      "id": "shrine_061",
+      "type": "shrine",
+      "x": 1984,
+      "y": 1312,
+      "width": 184,
+      "height": 158,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 1312,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1909,
+          1257,
+          150,
+          55
+        ]
+      ]
+    },
+    {
+      "id": "torii_062",
+      "type": "torii",
+      "x": 1280,
+      "y": 260,
+      "width": 126,
+      "height": 142,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 260,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1238,
+          238,
+          17,
+          22
+        ],
+        [
+          1309,
+          238,
+          17,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "torii_063",
+      "type": "torii",
+      "x": 1280,
+      "y": 1420,
+      "width": 126,
+      "height": 142,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 1420,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1238,
+          1398,
+          17,
+          22
+        ],
+        [
+          1309,
+          1398,
+          17,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "torii_064",
+      "type": "torii",
+      "x": 390,
+      "y": 800,
+      "width": 126,
+      "height": 142,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 800,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          348,
+          778,
+          17,
+          22
+        ],
+        [
+          419,
+          778,
+          17,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "torii_065",
+      "type": "torii",
+      "x": 2170,
+      "y": 800,
+      "width": 126,
+      "height": 142,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 800,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          2128,
+          778,
+          17,
+          22
+        ],
+        [
+          2199,
+          778,
+          17,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "stone_lantern_066",
+      "type": "stone_lantern",
+      "x": 690,
+      "y": 405,
+      "width": 42,
+      "height": 56,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 405,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          678,
+          388,
+          23,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "stone_lantern_067",
+      "type": "stone_lantern",
+      "x": 465,
+      "y": 405,
+      "width": 42,
+      "height": 56,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 405,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          454,
+          388,
+          23,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "stone_lantern_068",
+      "type": "stone_lantern",
+      "x": 1850,
+      "y": 396,
+      "width": 42,
+      "height": 56,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 396,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1838,
+          379,
+          23,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "stone_lantern_069",
+      "type": "stone_lantern",
+      "x": 2100,
+      "y": 396,
+      "width": 42,
+      "height": 56,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 396,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          2088,
+          379,
+          23,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "stone_lantern_070",
+      "type": "stone_lantern",
+      "x": 464,
+      "y": 1350,
+      "width": 42,
+      "height": 56,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 1350,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          452,
+          1333,
+          23,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "stone_lantern_071",
+      "type": "stone_lantern",
+      "x": 690,
+      "y": 1350,
+      "width": 42,
+      "height": 56,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 1350,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          678,
+          1333,
+          23,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "stone_lantern_072",
+      "type": "stone_lantern",
+      "x": 1850,
+      "y": 1350,
+      "width": 42,
+      "height": 56,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 1350,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1838,
+          1333,
+          23,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "stone_lantern_073",
+      "type": "stone_lantern",
+      "x": 2100,
+      "y": 1350,
+      "width": 42,
+      "height": 56,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 1350,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          2088,
+          1333,
+          23,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "stone_lantern_074",
+      "type": "stone_lantern",
+      "x": 1190,
+      "y": 290,
+      "width": 42,
+      "height": 56,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 290,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1178,
+          273,
+          23,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "stone_lantern_075",
+      "type": "stone_lantern",
+      "x": 1370,
+      "y": 290,
+      "width": 42,
+      "height": 56,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 290,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1358,
+          273,
+          23,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "stone_lantern_076",
+      "type": "stone_lantern",
+      "x": 1190,
+      "y": 1410,
+      "width": 42,
+      "height": 56,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 1410,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1178,
+          1393,
+          23,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "stone_lantern_077",
+      "type": "stone_lantern",
+      "x": 1370,
+      "y": 1410,
+      "width": 42,
+      "height": 56,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 1410,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1358,
+          1393,
+          23,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "stone_lantern_078",
+      "type": "stone_lantern",
+      "x": 470,
+      "y": 740,
+      "width": 42,
+      "height": 56,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 740,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          458,
+          723,
+          23,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "stone_lantern_079",
+      "type": "stone_lantern",
+      "x": 470,
+      "y": 860,
+      "width": 42,
+      "height": 56,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 860,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          458,
+          843,
+          23,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "stone_lantern_080",
+      "type": "stone_lantern",
+      "x": 2090,
+      "y": 740,
+      "width": 42,
+      "height": 56,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 740,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          2078,
+          723,
+          23,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "stone_lantern_081",
+      "type": "stone_lantern",
+      "x": 2090,
+      "y": 860,
+      "width": 42,
+      "height": 56,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 860,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          2078,
+          843,
+          23,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "jizo_statues_082",
+      "type": "jizo_statues",
+      "x": 862,
+      "y": 388,
+      "width": 104,
+      "height": 72,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 388,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          820,
+          362,
+          84,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "jizo_statues_083",
+      "type": "jizo_statues",
+      "x": 1690,
+      "y": 388,
+      "width": 104,
+      "height": 72,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 388,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1648,
+          362,
+          84,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "jizo_statues_084",
+      "type": "jizo_statues",
+      "x": 840,
+      "y": 1260,
+      "width": 104,
+      "height": 72,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1260,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          798,
+          1234,
+          84,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "jizo_statues_085",
+      "type": "jizo_statues",
+      "x": 1720,
+      "y": 1260,
+      "width": 104,
+      "height": 72,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1260,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1678,
+          1234,
+          84,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "stone_altar_086",
+      "type": "stone_altar",
+      "x": 785,
+      "y": 550,
+      "width": 70,
+      "height": 72,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 550,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          760,
+          521,
+          49,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "stone_altar_087",
+      "type": "stone_altar",
+      "x": 1760,
+      "y": 550,
+      "width": 70,
+      "height": 72,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 550,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1736,
+          521,
+          49,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "stone_altar_088",
+      "type": "stone_altar",
+      "x": 790,
+      "y": 1080,
+      "width": 70,
+      "height": 72,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1080,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          766,
+          1051,
+          49,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "stone_altar_089",
+      "type": "stone_altar",
+      "x": 1750,
+      "y": 1080,
+      "width": 70,
+      "height": 72,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1080,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1726,
+          1051,
+          49,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "tree_090",
+      "type": "tree",
+      "x": 440,
+      "y": 530,
+      "width": 142,
+      "height": 126,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 530,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          422,
+          504,
+          36,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "bush_091",
+      "type": "bush",
+      "x": 502,
+      "y": 545,
+      "width": 65,
+      "height": 43,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 545,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          479,
+          524,
+          46,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "boulder_092",
+      "type": "boulder",
+      "x": 382,
+      "y": 552,
+      "width": 62,
+      "height": 52,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 552,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          359,
+          523,
+          46,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "tree_093",
+      "type": "tree",
+      "x": 2120,
+      "y": 530,
+      "width": 142,
+      "height": 126,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 530,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          2102,
+          504,
+          36,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "bush_094",
+      "type": "bush",
+      "x": 2182,
+      "y": 545,
+      "width": 65,
+      "height": 43,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 545,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          2159,
+          524,
+          46,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "boulder_095",
+      "type": "boulder",
+      "x": 2062,
+      "y": 552,
+      "width": 62,
+      "height": 52,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 552,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          2039,
+          523,
+          46,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "tree_096",
+      "type": "tree",
+      "x": 455,
+      "y": 1110,
+      "width": 142,
+      "height": 126,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1110,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          437,
+          1084,
+          36,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "bush_097",
+      "type": "bush",
+      "x": 517,
+      "y": 1125,
+      "width": 65,
+      "height": 43,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1125,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          494,
+          1104,
+          46,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "boulder_098",
+      "type": "boulder",
+      "x": 397,
+      "y": 1132,
+      "width": 62,
+      "height": 52,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1132,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          374,
+          1103,
+          46,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "tree_099",
+      "type": "tree",
+      "x": 2100,
+      "y": 1110,
+      "width": 142,
+      "height": 126,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1110,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          2082,
+          1084,
+          36,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "bush_100",
+      "type": "bush",
+      "x": 2162,
+      "y": 1125,
+      "width": 65,
+      "height": 43,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1125,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          2139,
+          1104,
+          46,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "boulder_101",
+      "type": "boulder",
+      "x": 2042,
+      "y": 1132,
+      "width": 62,
+      "height": 52,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1132,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          2019,
+          1103,
+          46,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "tree_102",
+      "type": "tree",
+      "x": 900,
+      "y": 250,
+      "width": 142,
+      "height": 126,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 250,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          882,
+          224,
+          36,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "bush_103",
+      "type": "bush",
+      "x": 962,
+      "y": 265,
+      "width": 65,
+      "height": 43,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 265,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          939,
+          244,
+          46,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "boulder_104",
+      "type": "boulder",
+      "x": 842,
+      "y": 272,
+      "width": 62,
+      "height": 52,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 272,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          819,
+          243,
+          46,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "tree_105",
+      "type": "tree",
+      "x": 1650,
+      "y": 250,
+      "width": 142,
+      "height": 126,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 250,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1632,
+          224,
+          36,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "bush_106",
+      "type": "bush",
+      "x": 1712,
+      "y": 265,
+      "width": 65,
+      "height": 43,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 265,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1689,
+          244,
+          46,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "boulder_107",
+      "type": "boulder",
+      "x": 1592,
+      "y": 272,
+      "width": 62,
+      "height": 52,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 272,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1569,
+          243,
+          46,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "tree_108",
+      "type": "tree",
+      "x": 900,
+      "y": 1410,
+      "width": 142,
+      "height": 126,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1410,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          882,
+          1384,
+          36,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "bush_109",
+      "type": "bush",
+      "x": 962,
+      "y": 1425,
+      "width": 65,
+      "height": 43,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1425,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          939,
+          1404,
+          46,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "boulder_110",
+      "type": "boulder",
+      "x": 842,
+      "y": 1432,
+      "width": 62,
+      "height": 52,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1432,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          819,
+          1403,
+          46,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "tree_111",
+      "type": "tree",
+      "x": 1620,
+      "y": 1410,
+      "width": 142,
+      "height": 126,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1410,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1602,
+          1384,
+          36,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "bush_112",
+      "type": "bush",
+      "x": 1682,
+      "y": 1425,
+      "width": 65,
+      "height": 43,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1425,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1659,
+          1404,
+          46,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "boulder_113",
+      "type": "boulder",
+      "x": 1562,
+      "y": 1432,
+      "width": 62,
+      "height": 52,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1432,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1539,
+          1403,
+          46,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "paper_lantern_114",
+      "type": "paper_lantern",
+      "x": 1060,
+      "y": 348,
+      "width": 64,
+      "height": 78,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 348,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1051,
+          332,
+          18,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "paper_lantern_115",
+      "type": "paper_lantern",
+      "x": 1500,
+      "y": 348,
+      "width": 64,
+      "height": 78,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 348,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1491,
+          332,
+          18,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "paper_lantern_116",
+      "type": "paper_lantern",
+      "x": 1040,
+      "y": 1315,
+      "width": 64,
+      "height": 78,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 1315,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1031,
+          1299,
+          18,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "paper_lantern_117",
+      "type": "paper_lantern",
+      "x": 1510,
+      "y": 1315,
+      "width": 64,
+      "height": 78,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "depthY": 1315,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1501,
+          1299,
+          18,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "ruined_wall_118",
+      "type": "ruined_wall",
+      "x": 340,
+      "y": 480,
+      "width": 120,
+      "height": 64,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 480,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          289,
+          448,
+          102,
+          32
+        ]
+      ]
+    },
+    {
+      "id": "ruined_wall_119",
+      "type": "ruined_wall",
+      "x": 2210,
+      "y": 480,
+      "width": 120,
+      "height": 64,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 480,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          2159,
+          448,
+          102,
+          32
+        ]
+      ]
+    },
+    {
+      "id": "ruined_wall_120",
+      "type": "ruined_wall",
+      "x": 340,
+      "y": 1180,
+      "width": 120,
+      "height": 64,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1180,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          289,
+          1148,
+          102,
+          32
+        ]
+      ]
+    },
+    {
+      "id": "ruined_wall_121",
+      "type": "ruined_wall",
+      "x": 2210,
+      "y": 1180,
+      "width": 120,
+      "height": 64,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1180,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          2159,
+          1148,
+          102,
+          32
+        ]
+      ]
+    },
+    {
+      "id": "stone_steps_122",
+      "type": "stone_steps",
+      "x": 620,
+      "y": 480,
+      "width": 92,
+      "height": 64,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 480,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          580,
+          437,
+          79,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "stone_steps_123",
+      "type": "stone_steps",
+      "x": 1940,
+      "y": 480,
+      "width": 92,
+      "height": 64,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 480,
+      "renderLayer": "depthSorted",
+      "collision": [
+        [
+          1900,
+          437,
+          79,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "grass_flowers_124",
+      "type": "grass_flowers",
+      "x": 2206,
+      "y": 274,
+      "width": 33,
+      "height": 20,
+      "scale": 0.6,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 274,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_125",
+      "type": "grass_flowers",
+      "x": 1915,
+      "y": 213,
+      "width": 55,
+      "height": 34,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 213,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_126",
+      "type": "grass_flowers",
+      "x": 2047,
+      "y": 216,
+      "width": 55,
+      "height": 34,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 216,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_127",
+      "type": "grass_flowers",
+      "x": 1222,
+      "y": 208,
+      "width": 33,
+      "height": 20,
+      "scale": 0.6,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 208,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_128",
+      "type": "grass_flowers",
+      "x": 2106,
+      "y": 343,
+      "width": 33,
+      "height": 20,
+      "scale": 0.6,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 343,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_129",
+      "type": "grass_flowers",
+      "x": 1497,
+      "y": 216,
+      "width": 44,
+      "height": 27,
+      "scale": 0.8,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 216,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_130",
+      "type": "grass_flowers",
+      "x": 1341,
+      "y": 382,
+      "width": 55,
+      "height": 34,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 382,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_131",
+      "type": "grass_flowers",
+      "x": 569,
+      "y": 304,
+      "width": 44,
+      "height": 27,
+      "scale": 0.8,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 304,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_132",
+      "type": "grass_flowers",
+      "x": 1822,
+      "y": 306,
+      "width": 44,
+      "height": 27,
+      "scale": 0.8,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 306,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_133",
+      "type": "grass_flowers",
+      "x": 2154,
+      "y": 939,
+      "width": 55,
+      "height": 34,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 939,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_134",
+      "type": "grass_flowers",
+      "x": 1685,
+      "y": 684,
+      "width": 44,
+      "height": 27,
+      "scale": 0.8,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 684,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_135",
+      "type": "grass_flowers",
+      "x": 345,
+      "y": 1305,
+      "width": 44,
+      "height": 27,
+      "scale": 0.8,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1305,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_136",
+      "type": "grass_flowers",
+      "x": 662,
+      "y": 1261,
+      "width": 44,
+      "height": 27,
+      "scale": 0.8,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1261,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_137",
+      "type": "grass_flowers",
+      "x": 1856,
+      "y": 1003,
+      "width": 55,
+      "height": 34,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1003,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_138",
+      "type": "grass_flowers",
+      "x": 2083,
+      "y": 620,
+      "width": 33,
+      "height": 20,
+      "scale": 0.6,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 620,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_139",
+      "type": "grass_flowers",
+      "x": 1769,
+      "y": 1409,
+      "width": 33,
+      "height": 20,
+      "scale": 0.6,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1409,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_140",
+      "type": "grass_flowers",
+      "x": 337,
+      "y": 657,
+      "width": 44,
+      "height": 27,
+      "scale": 0.8,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 657,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_141",
+      "type": "grass_flowers",
+      "x": 1353,
+      "y": 179,
+      "width": 55,
+      "height": 34,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 179,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_142",
+      "type": "grass_flowers",
+      "x": 586,
+      "y": 776,
+      "width": 33,
+      "height": 20,
+      "scale": 0.6,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 776,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_143",
+      "type": "grass_flowers",
+      "x": 406,
+      "y": 955,
+      "width": 44,
+      "height": 27,
+      "scale": 0.8,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 955,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_144",
+      "type": "grass_flowers",
+      "x": 842,
+      "y": 803,
+      "width": 33,
+      "height": 20,
+      "scale": 0.6,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 803,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_145",
+      "type": "grass_flowers",
+      "x": 1133,
+      "y": 220,
+      "width": 44,
+      "height": 27,
+      "scale": 0.8,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 220,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_146",
+      "type": "grass_flowers",
+      "x": 1919,
+      "y": 1429,
+      "width": 33,
+      "height": 20,
+      "scale": 0.6,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1429,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_147",
+      "type": "grass_flowers",
+      "x": 1880,
+      "y": 1268,
+      "width": 44,
+      "height": 27,
+      "scale": 0.8,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1268,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_148",
+      "type": "grass_flowers",
+      "x": 1342,
+      "y": 536,
+      "width": 44,
+      "height": 27,
+      "scale": 0.8,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 536,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_149",
+      "type": "grass_flowers",
+      "x": 1127,
+      "y": 1327,
+      "width": 44,
+      "height": 27,
+      "scale": 0.8,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1327,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_150",
+      "type": "grass_flowers",
+      "x": 1228,
+      "y": 1202,
+      "width": 44,
+      "height": 27,
+      "scale": 0.8,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1202,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_151",
+      "type": "grass_flowers",
+      "x": 476,
+      "y": 678,
+      "width": 33,
+      "height": 20,
+      "scale": 0.6,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 678,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_152",
+      "type": "grass_flowers",
+      "x": 1543,
+      "y": 1223,
+      "width": 33,
+      "height": 20,
+      "scale": 0.6,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1223,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_153",
+      "type": "grass_flowers",
+      "x": 1252,
+      "y": 1053,
+      "width": 33,
+      "height": 20,
+      "scale": 0.6,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1053,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_154",
+      "type": "grass_flowers",
+      "x": 1386,
+      "y": 1111,
+      "width": 33,
+      "height": 20,
+      "scale": 0.6,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1111,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_155",
+      "type": "grass_flowers",
+      "x": 2218,
+      "y": 215,
+      "width": 55,
+      "height": 34,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 215,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_156",
+      "type": "grass_flowers",
+      "x": 792,
+      "y": 604,
+      "width": 55,
+      "height": 34,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 604,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_157",
+      "type": "grass_flowers",
+      "x": 571,
+      "y": 1377,
+      "width": 33,
+      "height": 20,
+      "scale": 0.6,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1377,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_158",
+      "type": "grass_flowers",
+      "x": 1619,
+      "y": 440,
+      "width": 55,
+      "height": 34,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 440,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_159",
+      "type": "grass_flowers",
+      "x": 1394,
+      "y": 1165,
+      "width": 44,
+      "height": 27,
+      "scale": 0.8,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1165,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_160",
+      "type": "grass_flowers",
+      "x": 1934,
+      "y": 553,
+      "width": 33,
+      "height": 20,
+      "scale": 0.6,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 553,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_161",
+      "type": "grass_flowers",
+      "x": 353,
+      "y": 1368,
+      "width": 33,
+      "height": 20,
+      "scale": 0.6,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1368,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_162",
+      "type": "grass_flowers",
+      "x": 360,
+      "y": 252,
+      "width": 44,
+      "height": 27,
+      "scale": 0.8,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 252,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_163",
+      "type": "grass_flowers",
+      "x": 932,
+      "y": 410,
+      "width": 55,
+      "height": 34,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 410,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_164",
+      "type": "grass_flowers",
+      "x": 477,
+      "y": 1023,
+      "width": 44,
+      "height": 27,
+      "scale": 0.8,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1023,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_165",
+      "type": "grass_flowers",
+      "x": 585,
+      "y": 881,
+      "width": 55,
+      "height": 34,
+      "scale": 1,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 881,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_166",
+      "type": "grass_flowers",
+      "x": 1307,
+      "y": 1314,
+      "width": 33,
+      "height": 20,
+      "scale": 0.6,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 1314,
+      "renderLayer": "ground",
+      "collision": []
+    },
+    {
+      "id": "grass_flowers_167",
+      "type": "grass_flowers",
+      "x": 1784,
+      "y": 700,
+      "width": 33,
+      "height": 20,
+      "scale": 0.6,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "depthY": 700,
+      "renderLayer": "ground",
+      "collision": []
+    }
+  ],
+  "collision": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "collisionRects": [
+    {
+      "rect": [
+        0,
+        0,
+        2560,
+        128
+      ],
+      "objectId": "north_buffer"
+    },
+    {
+      "rect": [
+        0,
+        1472,
+        2560,
+        128
+      ],
+      "objectId": "south_buffer"
+    },
+    {
+      "rect": [
+        0,
+        128,
+        288,
+        1344
+      ],
+      "objectId": "west_buffer"
+    },
+    {
+      "rect": [
+        2272,
+        128,
+        288,
+        1344
+      ],
+      "objectId": "east_buffer"
+    },
+    {
+      "objectId": "shrine_058",
+      "rect": [
+        501,
+        305,
+        150,
+        55
+      ]
+    },
+    {
+      "objectId": "shrine_059",
+      "rect": [
+        1909,
+        295,
+        150,
+        55
+      ]
+    },
+    {
+      "objectId": "shrine_060",
+      "rect": [
+        501,
+        1257,
+        150,
+        55
+      ]
+    },
+    {
+      "objectId": "shrine_061",
+      "rect": [
+        1909,
+        1257,
+        150,
+        55
+      ]
+    },
+    {
+      "objectId": "torii_062",
+      "rect": [
+        1238,
+        238,
+        17,
+        22
+      ]
+    },
+    {
+      "objectId": "torii_062",
+      "rect": [
+        1309,
+        238,
+        17,
+        22
+      ]
+    },
+    {
+      "objectId": "torii_063",
+      "rect": [
+        1238,
+        1398,
+        17,
+        22
+      ]
+    },
+    {
+      "objectId": "torii_063",
+      "rect": [
+        1309,
+        1398,
+        17,
+        22
+      ]
+    },
+    {
+      "objectId": "torii_064",
+      "rect": [
+        348,
+        778,
+        17,
+        22
+      ]
+    },
+    {
+      "objectId": "torii_064",
+      "rect": [
+        419,
+        778,
+        17,
+        22
+      ]
+    },
+    {
+      "objectId": "torii_065",
+      "rect": [
+        2128,
+        778,
+        17,
+        22
+      ]
+    },
+    {
+      "objectId": "torii_065",
+      "rect": [
+        2199,
+        778,
+        17,
+        22
+      ]
+    },
+    {
+      "objectId": "stone_lantern_066",
+      "rect": [
+        678,
+        388,
+        23,
+        17
+      ]
+    },
+    {
+      "objectId": "stone_lantern_067",
+      "rect": [
+        454,
+        388,
+        23,
+        17
+      ]
+    },
+    {
+      "objectId": "stone_lantern_068",
+      "rect": [
+        1838,
+        379,
+        23,
+        17
+      ]
+    },
+    {
+      "objectId": "stone_lantern_069",
+      "rect": [
+        2088,
+        379,
+        23,
+        17
+      ]
+    },
+    {
+      "objectId": "stone_lantern_070",
+      "rect": [
+        452,
+        1333,
+        23,
+        17
+      ]
+    },
+    {
+      "objectId": "stone_lantern_071",
+      "rect": [
+        678,
+        1333,
+        23,
+        17
+      ]
+    },
+    {
+      "objectId": "stone_lantern_072",
+      "rect": [
+        1838,
+        1333,
+        23,
+        17
+      ]
+    },
+    {
+      "objectId": "stone_lantern_073",
+      "rect": [
+        2088,
+        1333,
+        23,
+        17
+      ]
+    },
+    {
+      "objectId": "stone_lantern_074",
+      "rect": [
+        1178,
+        273,
+        23,
+        17
+      ]
+    },
+    {
+      "objectId": "stone_lantern_075",
+      "rect": [
+        1358,
+        273,
+        23,
+        17
+      ]
+    },
+    {
+      "objectId": "stone_lantern_076",
+      "rect": [
+        1178,
+        1393,
+        23,
+        17
+      ]
+    },
+    {
+      "objectId": "stone_lantern_077",
+      "rect": [
+        1358,
+        1393,
+        23,
+        17
+      ]
+    },
+    {
+      "objectId": "stone_lantern_078",
+      "rect": [
+        458,
+        723,
+        23,
+        17
+      ]
+    },
+    {
+      "objectId": "stone_lantern_079",
+      "rect": [
+        458,
+        843,
+        23,
+        17
+      ]
+    },
+    {
+      "objectId": "stone_lantern_080",
+      "rect": [
+        2078,
+        723,
+        23,
+        17
+      ]
+    },
+    {
+      "objectId": "stone_lantern_081",
+      "rect": [
+        2078,
+        843,
+        23,
+        17
+      ]
+    },
+    {
+      "objectId": "jizo_statues_082",
+      "rect": [
+        820,
+        362,
+        84,
+        26
+      ]
+    },
+    {
+      "objectId": "jizo_statues_083",
+      "rect": [
+        1648,
+        362,
+        84,
+        26
+      ]
+    },
+    {
+      "objectId": "jizo_statues_084",
+      "rect": [
+        798,
+        1234,
+        84,
+        26
+      ]
+    },
+    {
+      "objectId": "jizo_statues_085",
+      "rect": [
+        1678,
+        1234,
+        84,
+        26
+      ]
+    },
+    {
+      "objectId": "stone_altar_086",
+      "rect": [
+        760,
+        521,
+        49,
+        29
+      ]
+    },
+    {
+      "objectId": "stone_altar_087",
+      "rect": [
+        1736,
+        521,
+        49,
+        29
+      ]
+    },
+    {
+      "objectId": "stone_altar_088",
+      "rect": [
+        766,
+        1051,
+        49,
+        29
+      ]
+    },
+    {
+      "objectId": "stone_altar_089",
+      "rect": [
+        1726,
+        1051,
+        49,
+        29
+      ]
+    },
+    {
+      "objectId": "tree_090",
+      "rect": [
+        422,
+        504,
+        36,
+        26
+      ]
+    },
+    {
+      "objectId": "bush_091",
+      "rect": [
+        479,
+        524,
+        46,
+        21
+      ]
+    },
+    {
+      "objectId": "boulder_092",
+      "rect": [
+        359,
+        523,
+        46,
+        29
+      ]
+    },
+    {
+      "objectId": "tree_093",
+      "rect": [
+        2102,
+        504,
+        36,
+        26
+      ]
+    },
+    {
+      "objectId": "bush_094",
+      "rect": [
+        2159,
+        524,
+        46,
+        21
+      ]
+    },
+    {
+      "objectId": "boulder_095",
+      "rect": [
+        2039,
+        523,
+        46,
+        29
+      ]
+    },
+    {
+      "objectId": "tree_096",
+      "rect": [
+        437,
+        1084,
+        36,
+        26
+      ]
+    },
+    {
+      "objectId": "bush_097",
+      "rect": [
+        494,
+        1104,
+        46,
+        21
+      ]
+    },
+    {
+      "objectId": "boulder_098",
+      "rect": [
+        374,
+        1103,
+        46,
+        29
+      ]
+    },
+    {
+      "objectId": "tree_099",
+      "rect": [
+        2082,
+        1084,
+        36,
+        26
+      ]
+    },
+    {
+      "objectId": "bush_100",
+      "rect": [
+        2139,
+        1104,
+        46,
+        21
+      ]
+    },
+    {
+      "objectId": "boulder_101",
+      "rect": [
+        2019,
+        1103,
+        46,
+        29
+      ]
+    },
+    {
+      "objectId": "tree_102",
+      "rect": [
+        882,
+        224,
+        36,
+        26
+      ]
+    },
+    {
+      "objectId": "bush_103",
+      "rect": [
+        939,
+        244,
+        46,
+        21
+      ]
+    },
+    {
+      "objectId": "boulder_104",
+      "rect": [
+        819,
+        243,
+        46,
+        29
+      ]
+    },
+    {
+      "objectId": "tree_105",
+      "rect": [
+        1632,
+        224,
+        36,
+        26
+      ]
+    },
+    {
+      "objectId": "bush_106",
+      "rect": [
+        1689,
+        244,
+        46,
+        21
+      ]
+    },
+    {
+      "objectId": "boulder_107",
+      "rect": [
+        1569,
+        243,
+        46,
+        29
+      ]
+    },
+    {
+      "objectId": "tree_108",
+      "rect": [
+        882,
+        1384,
+        36,
+        26
+      ]
+    },
+    {
+      "objectId": "bush_109",
+      "rect": [
+        939,
+        1404,
+        46,
+        21
+      ]
+    },
+    {
+      "objectId": "boulder_110",
+      "rect": [
+        819,
+        1403,
+        46,
+        29
+      ]
+    },
+    {
+      "objectId": "tree_111",
+      "rect": [
+        1602,
+        1384,
+        36,
+        26
+      ]
+    },
+    {
+      "objectId": "bush_112",
+      "rect": [
+        1659,
+        1404,
+        46,
+        21
+      ]
+    },
+    {
+      "objectId": "boulder_113",
+      "rect": [
+        1539,
+        1403,
+        46,
+        29
+      ]
+    },
+    {
+      "objectId": "paper_lantern_114",
+      "rect": [
+        1051,
+        332,
+        18,
+        16
+      ]
+    },
+    {
+      "objectId": "paper_lantern_115",
+      "rect": [
+        1491,
+        332,
+        18,
+        16
+      ]
+    },
+    {
+      "objectId": "paper_lantern_116",
+      "rect": [
+        1031,
+        1299,
+        18,
+        16
+      ]
+    },
+    {
+      "objectId": "paper_lantern_117",
+      "rect": [
+        1501,
+        1299,
+        18,
+        16
+      ]
+    },
+    {
+      "objectId": "ruined_wall_118",
+      "rect": [
+        289,
+        448,
+        102,
+        32
+      ]
+    },
+    {
+      "objectId": "ruined_wall_119",
+      "rect": [
+        2159,
+        448,
+        102,
+        32
+      ]
+    },
+    {
+      "objectId": "ruined_wall_120",
+      "rect": [
+        289,
+        1148,
+        102,
+        32
+      ]
+    },
+    {
+      "objectId": "ruined_wall_121",
+      "rect": [
+        2159,
+        1148,
+        102,
+        32
+      ]
+    },
+    {
+      "objectId": "stone_steps_122",
+      "rect": [
+        580,
+        437,
+        79,
+        43
+      ]
+    },
+    {
+      "objectId": "stone_steps_123",
+      "rect": [
+        1900,
+        437,
+        79,
+        43
+      ]
+    }
+  ],
+  "playerSpawn": [
+    1280,
+    800
+  ],
+  "bossSpawn": [
+    1280,
+    432
+  ],
+  "spawnCandidates": [
+    [
+      304,
+      208
+    ],
+    [
+      400,
+      208
+    ],
+    [
+      496,
+      208
+    ],
+    [
+      592,
+      208
+    ],
+    [
+      688,
+      208
+    ],
+    [
+      784,
+      208
+    ],
+    [
+      880,
+      208
+    ],
+    [
+      976,
+      208
+    ],
+    [
+      1072,
+      208
+    ],
+    [
+      1168,
+      208
+    ],
+    [
+      1264,
+      208
+    ],
+    [
+      1360,
+      208
+    ],
+    [
+      1456,
+      208
+    ],
+    [
+      1552,
+      208
+    ],
+    [
+      1648,
+      208
+    ],
+    [
+      1744,
+      208
+    ],
+    [
+      1840,
+      208
+    ],
+    [
+      1936,
+      208
+    ],
+    [
+      2032,
+      208
+    ],
+    [
+      2128,
+      208
+    ],
+    [
+      2224,
+      208
+    ],
+    [
+      304,
+      304
+    ],
+    [
+      400,
+      304
+    ],
+    [
+      688,
+      304
+    ],
+    [
+      784,
+      304
+    ],
+    [
+      880,
+      304
+    ],
+    [
+      976,
+      304
+    ],
+    [
+      1072,
+      304
+    ],
+    [
+      1264,
+      304
+    ],
+    [
+      1456,
+      304
+    ],
+    [
+      1552,
+      304
+    ],
+    [
+      1648,
+      304
+    ],
+    [
+      1744,
+      304
+    ],
+    [
+      1840,
+      304
+    ],
+    [
+      2128,
+      304
+    ],
+    [
+      2224,
+      304
+    ],
+    [
+      304,
+      400
+    ],
+    [
+      400,
+      400
+    ],
+    [
+      496,
+      400
+    ],
+    [
+      592,
+      400
+    ],
+    [
+      784,
+      400
+    ],
+    [
+      976,
+      400
+    ],
+    [
+      1072,
+      400
+    ],
+    [
+      1168,
+      400
+    ],
+    [
+      1264,
+      400
+    ],
+    [
+      1360,
+      400
+    ],
+    [
+      1456,
+      400
+    ],
+    [
+      1552,
+      400
+    ],
+    [
+      1936,
+      400
+    ],
+    [
+      2032,
+      400
+    ],
+    [
+      2128,
+      400
+    ],
+    [
+      2224,
+      400
+    ],
+    [
+      304,
+      496
+    ],
+    [
+      400,
+      496
+    ],
+    [
+      496,
+      496
+    ],
+    [
+      592,
+      496
+    ],
+    [
+      688,
+      496
+    ],
+    [
+      784,
+      496
+    ],
+    [
+      880,
+      496
+    ],
+    [
+      976,
+      496
+    ],
+    [
+      1072,
+      496
+    ],
+    [
+      1168,
+      496
+    ],
+    [
+      1264,
+      496
+    ],
+    [
+      1360,
+      496
+    ],
+    [
+      1456,
+      496
+    ],
+    [
+      1552,
+      496
+    ],
+    [
+      1648,
+      496
+    ],
+    [
+      1744,
+      496
+    ],
+    [
+      1840,
+      496
+    ],
+    [
+      1936,
+      496
+    ],
+    [
+      2032,
+      496
+    ],
+    [
+      2224,
+      496
+    ],
+    [
+      304,
+      592
+    ],
+    [
+      400,
+      592
+    ],
+    [
+      496,
+      592
+    ],
+    [
+      592,
+      592
+    ],
+    [
+      688,
+      592
+    ],
+    [
+      784,
+      592
+    ],
+    [
+      880,
+      592
+    ],
+    [
+      976,
+      592
+    ],
+    [
+      1072,
+      592
+    ],
+    [
+      1168,
+      592
+    ],
+    [
+      1264,
+      592
+    ],
+    [
+      1360,
+      592
+    ],
+    [
+      1456,
+      592
+    ],
+    [
+      1552,
+      592
+    ],
+    [
+      1648,
+      592
+    ],
+    [
+      1744,
+      592
+    ],
+    [
+      1840,
+      592
+    ],
+    [
+      1936,
+      592
+    ],
+    [
+      2032,
+      592
+    ],
+    [
+      2128,
+      592
+    ],
+    [
+      2224,
+      592
+    ],
+    [
+      304,
+      688
+    ],
+    [
+      400,
+      688
+    ],
+    [
+      496,
+      688
+    ],
+    [
+      592,
+      688
+    ],
+    [
+      688,
+      688
+    ],
+    [
+      784,
+      688
+    ],
+    [
+      880,
+      688
+    ],
+    [
+      976,
+      688
+    ],
+    [
+      1072,
+      688
+    ],
+    [
+      1168,
+      688
+    ],
+    [
+      1264,
+      688
+    ],
+    [
+      1360,
+      688
+    ],
+    [
+      1456,
+      688
+    ],
+    [
+      1552,
+      688
+    ],
+    [
+      1648,
+      688
+    ],
+    [
+      1744,
+      688
+    ],
+    [
+      1840,
+      688
+    ],
+    [
+      1936,
+      688
+    ],
+    [
+      2032,
+      688
+    ],
+    [
+      2128,
+      688
+    ],
+    [
+      2224,
+      688
+    ],
+    [
+      304,
+      784
+    ],
+    [
+      400,
+      784
+    ],
+    [
+      496,
+      784
+    ],
+    [
+      592,
+      784
+    ],
+    [
+      688,
+      784
+    ],
+    [
+      784,
+      784
+    ],
+    [
+      880,
+      784
+    ],
+    [
+      976,
+      784
+    ],
+    [
+      1072,
+      784
+    ],
+    [
+      1168,
+      784
+    ],
+    [
+      1264,
+      784
+    ],
+    [
+      1360,
+      784
+    ],
+    [
+      1456,
+      784
+    ],
+    [
+      1552,
+      784
+    ],
+    [
+      1648,
+      784
+    ],
+    [
+      1744,
+      784
+    ],
+    [
+      1840,
+      784
+    ],
+    [
+      1936,
+      784
+    ],
+    [
+      2032,
+      784
+    ],
+    [
+      304,
+      880
+    ],
+    [
+      400,
+      880
+    ],
+    [
+      496,
+      880
+    ],
+    [
+      592,
+      880
+    ],
+    [
+      688,
+      880
+    ],
+    [
+      784,
+      880
+    ],
+    [
+      880,
+      880
+    ],
+    [
+      976,
+      880
+    ],
+    [
+      1072,
+      880
+    ],
+    [
+      1168,
+      880
+    ],
+    [
+      1264,
+      880
+    ],
+    [
+      1360,
+      880
+    ],
+    [
+      1456,
+      880
+    ],
+    [
+      1552,
+      880
+    ],
+    [
+      1648,
+      880
+    ],
+    [
+      1744,
+      880
+    ],
+    [
+      1840,
+      880
+    ],
+    [
+      1936,
+      880
+    ],
+    [
+      2032,
+      880
+    ],
+    [
+      2128,
+      880
+    ],
+    [
+      2224,
+      880
+    ],
+    [
+      304,
+      976
+    ],
+    [
+      400,
+      976
+    ],
+    [
+      496,
+      976
+    ],
+    [
+      592,
+      976
+    ],
+    [
+      688,
+      976
+    ],
+    [
+      784,
+      976
+    ],
+    [
+      880,
+      976
+    ],
+    [
+      976,
+      976
+    ],
+    [
+      1072,
+      976
+    ],
+    [
+      1168,
+      976
+    ],
+    [
+      1264,
+      976
+    ],
+    [
+      1360,
+      976
+    ],
+    [
+      1456,
+      976
+    ],
+    [
+      1552,
+      976
+    ],
+    [
+      1648,
+      976
+    ],
+    [
+      1744,
+      976
+    ],
+    [
+      1840,
+      976
+    ],
+    [
+      1936,
+      976
+    ],
+    [
+      2032,
+      976
+    ],
+    [
+      2128,
+      976
+    ],
+    [
+      2224,
+      976
+    ],
+    [
+      304,
+      1072
+    ],
+    [
+      400,
+      1072
+    ],
+    [
+      496,
+      1072
+    ],
+    [
+      592,
+      1072
+    ],
+    [
+      688,
+      1072
+    ],
+    [
+      880,
+      1072
+    ],
+    [
+      976,
+      1072
+    ],
+    [
+      1072,
+      1072
+    ],
+    [
+      1168,
+      1072
+    ],
+    [
+      1264,
+      1072
+    ],
+    [
+      1360,
+      1072
+    ],
+    [
+      1456,
+      1072
+    ],
+    [
+      1552,
+      1072
+    ],
+    [
+      1648,
+      1072
+    ],
+    [
+      1840,
+      1072
+    ],
+    [
+      1936,
+      1072
+    ],
+    [
+      2032,
+      1072
+    ],
+    [
+      2224,
+      1072
+    ],
+    [
+      496,
+      1168
+    ],
+    [
+      592,
+      1168
+    ],
+    [
+      688,
+      1168
+    ],
+    [
+      784,
+      1168
+    ],
+    [
+      880,
+      1168
+    ],
+    [
+      976,
+      1168
+    ],
+    [
+      1072,
+      1168
+    ],
+    [
+      1168,
+      1168
+    ],
+    [
+      1264,
+      1168
+    ],
+    [
+      1360,
+      1168
+    ],
+    [
+      1456,
+      1168
+    ],
+    [
+      1552,
+      1168
+    ],
+    [
+      1648,
+      1168
+    ],
+    [
+      1744,
+      1168
+    ],
+    [
+      1840,
+      1168
+    ],
+    [
+      1936,
+      1168
+    ],
+    [
+      2032,
+      1168
+    ],
+    [
+      2128,
+      1168
+    ],
+    [
+      304,
+      1264
+    ],
+    [
+      400,
+      1264
+    ],
+    [
+      688,
+      1264
+    ],
+    [
+      976,
+      1264
+    ],
+    [
+      1072,
+      1264
+    ],
+    [
+      1168,
+      1264
+    ],
+    [
+      1264,
+      1264
+    ],
+    [
+      1360,
+      1264
+    ],
+    [
+      1456,
+      1264
+    ],
+    [
+      1552,
+      1264
+    ],
+    [
+      1648,
+      1264
+    ],
+    [
+      1840,
+      1264
+    ],
+    [
+      2128,
+      1264
+    ],
+    [
+      2224,
+      1264
+    ],
+    [
+      304,
+      1360
+    ],
+    [
+      400,
+      1360
+    ],
+    [
+      496,
+      1360
+    ],
+    [
+      592,
+      1360
+    ],
+    [
+      784,
+      1360
+    ],
+    [
+      880,
+      1360
+    ],
+    [
+      976,
+      1360
+    ],
+    [
+      1072,
+      1360
+    ],
+    [
+      1168,
+      1360
+    ],
+    [
+      1264,
+      1360
+    ],
+    [
+      1360,
+      1360
+    ],
+    [
+      1456,
+      1360
+    ],
+    [
+      1552,
+      1360
+    ],
+    [
+      1648,
+      1360
+    ],
+    [
+      1744,
+      1360
+    ],
+    [
+      1936,
+      1360
+    ],
+    [
+      2032,
+      1360
+    ],
+    [
+      2128,
+      1360
+    ],
+    [
+      2224,
+      1360
+    ],
+    [
+      304,
+      1456
+    ],
+    [
+      400,
+      1456
+    ],
+    [
+      496,
+      1456
+    ],
+    [
+      592,
+      1456
+    ],
+    [
+      688,
+      1456
+    ],
+    [
+      784,
+      1456
+    ],
+    [
+      880,
+      1456
+    ],
+    [
+      976,
+      1456
+    ],
+    [
+      1072,
+      1456
+    ],
+    [
+      1168,
+      1456
+    ],
+    [
+      1264,
+      1456
+    ],
+    [
+      1360,
+      1456
+    ],
+    [
+      1456,
+      1456
+    ],
+    [
+      1552,
+      1456
+    ],
+    [
+      1648,
+      1456
+    ],
+    [
+      1744,
+      1456
+    ],
+    [
+      1840,
+      1456
+    ],
+    [
+      1936,
+      1456
+    ],
+    [
+      2032,
+      1456
+    ],
+    [
+      2128,
+      1456
+    ],
+    [
+      2224,
+      1456
+    ]
+  ],
+  "lanternGlowAnchors": [
+    {
+      "id": "stone_lantern_066",
+      "x": 690,
+      "y": 373,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_lantern_067",
+      "x": 465,
+      "y": 373,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_lantern_068",
+      "x": 1850,
+      "y": 364,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_lantern_069",
+      "x": 2100,
+      "y": 364,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_lantern_070",
+      "x": 464,
+      "y": 1318,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_lantern_071",
+      "x": 690,
+      "y": 1318,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_lantern_072",
+      "x": 1850,
+      "y": 1318,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_lantern_073",
+      "x": 2100,
+      "y": 1318,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_lantern_074",
+      "x": 1190,
+      "y": 258,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_lantern_075",
+      "x": 1370,
+      "y": 258,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_lantern_076",
+      "x": 1190,
+      "y": 1378,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_lantern_077",
+      "x": 1370,
+      "y": 1378,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_lantern_078",
+      "x": 470,
+      "y": 708,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_lantern_079",
+      "x": 470,
+      "y": 828,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_lantern_080",
+      "x": 2090,
+      "y": 708,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_lantern_081",
+      "x": 2090,
+      "y": 828,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_altar_086",
+      "x": 785,
+      "y": 517,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_altar_087",
+      "x": 1760,
+      "y": 517,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_altar_088",
+      "x": 790,
+      "y": 1047,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "stone_altar_089",
+      "x": 1750,
+      "y": 1047,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "paper_lantern_114",
+      "x": 1072,
+      "y": 308,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "paper_lantern_115",
+      "x": 1512,
+      "y": 308,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "paper_lantern_116",
+      "x": 1052,
+      "y": 1275,
+      "radius": 40,
+      "color": "#F2A03D"
+    },
+    {
+      "id": "paper_lantern_117",
+      "x": 1522,
+      "y": 1275,
+      "radius": 40,
+      "color": "#F2A03D"
+    }
+  ],
+  "sections": {
+    "columns": 8,
+    "rows": 10,
+    "width": 320,
+    "height": 160,
+    "tileAligned": true,
+    "note": "Nominal section grid; recompute tile-aligned step on unusual aspect ratios if needed. Clamp camera center to render world."
+  },
+  "notes": "Never repeat old complete stage art. Ground is opaque. Use collision grid for spawn/flow field; exact footprints plus playable bounds for actor collisions. Render props by foot Y. Trees and walls in decorative buffer are not walkable."
+}

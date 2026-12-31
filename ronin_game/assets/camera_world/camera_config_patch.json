@@ -1,0 +1,20 @@
+{
+  "worldWidth": 2560,
+  "worldHeight": 1600,
+  "tileSize": 32,
+  "viewportHeight": 180,
+  "viewportWidthAt16by9": 320,
+  "maxViewportWidth": 504,
+  "cameraFollowLerp": 8.0,
+  "cameraMode": "follow",
+  "cameraDeadZoneWidth": 40,
+  "cameraDeadZoneHeight": 24,
+  "cameraSectionWidthTiles": 10,
+  "cameraSectionHeightTiles": 5,
+  "cameraSectionSlideSeconds": 0.4,
+  "screenShakeMaxWorldUnits": 3,
+  "debugCameraOverlay": false,
+  "worldMapPath": "assets/camera_world/world_map.json",
+  "playerDisplaySize": 32,
+  "note": "viewportHeight is the one zoom control. Dead zone is full width/height; player can be \u00b120,\u00b112 world units from camera center. Camera follows unshaken target with exponential interpolation. Section height 160 is tile-aligned and slightly smaller than visible height 180 to provide overlap."
+}

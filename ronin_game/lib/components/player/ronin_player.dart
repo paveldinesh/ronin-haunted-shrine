@@ -36,6 +36,7 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
     required this.m4,
     required this.katana,
     required this.flowField,
+    this.isBlockedAt,
     this.vfx,
     this.onDamaged,
     this.isRainEnabled,
@@ -47,9 +48,13 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
   final M4Rifle m4;
   final Katana katana;
   final FlowField flowField;
+  final bool Function(double x, double y)? isBlockedAt;
   final VfxSystem? vfx;
   final VoidCallback? onDamaged;
   final bool Function()? isRainEnabled;
+
+  /// Stable torso target for camera follow (feet position + constant torso offset).
+  final Vector2 cameraTarget = Vector2.zero();
 
   final Vector2 moveInput = Vector2.zero();
   final Vector2 aimInput = Vector2.zero();
@@ -385,6 +390,7 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
     katana.updateWeapon(dt);
 
     _updateAnimationState(isMoving);
+    cameraTarget.setValues(position.x, position.y + GameConfig.playerTorsoOffsetY);
     priority = position.y.toInt();
   }
 
@@ -436,12 +442,15 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
   }
 
   void _moveWithCollision(double dx, double dy) {
+    bool blocked(double x, double y) =>
+        isBlockedAt != null ? isBlockedAt!(x, y) : flowField.isBlockedWorld(x, y);
+
     final nextX = position.x + dx;
-    if (!flowField.isBlockedWorld(nextX, position.y)) {
+    if (!blocked(nextX, position.y)) {
       position.x = nextX;
     }
     final nextY = position.y + dy;
-    if (!flowField.isBlockedWorld(position.x, nextY)) {
+    if (!blocked(position.x, nextY)) {
       position.y = nextY;
     }
 

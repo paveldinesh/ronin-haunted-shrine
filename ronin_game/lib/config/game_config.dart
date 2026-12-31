@@ -1,29 +1,37 @@
 /// Centralized configuration for all tunable gameplay, timing, difficulty,
-/// and visual parameters in the Ronin Zombie game.
+/// camera, and visual parameters in the Ronin Zombie game.
 class GameConfig {
   GameConfig._();
 
-  // --- Viewport & Pixel Grid (matches v3 gameplay_config.json) ---
-  static const double viewportWidth = 480.0;
-  static const double viewportHeight = 270.0;
+  // --- Viewport & Zoom (viewportHeight is the single zoom control) ---
+  static const double viewportWidth = 320.0;
+  static const double viewportHeight = 180.0;
+  static const double maxViewportWidth = 504.0;
   static const double tileSize = 32.0;
   static const double characterSize = 32.0;
   static const double zombieSize = 30.0;
   static const double bossSize = 72.0;
 
-  // --- World (matches isometric_shrine_map.json: 53x30, 1672x941) ---
-  static const int worldTilesX = 53;
-  static const int worldTilesY = 30;
-  static const double worldWidth = 1672.0;
-  static const double worldHeight = 941.0;
+  // --- World (matches assets/camera_world/world_map.json: 80x50, 2560x1600) ---
+  static const int worldTilesX = 80;
+  static const int worldTilesY = 50;
+  static const double worldWidth = 2560.0;
+  static const double worldHeight = 1600.0;
 
   // --- Camera ---
+  static const String cameraMode = 'follow'; // 'follow' or 'sections'
   static const double cameraFollowLerp = 8.0;
+  static const double cameraDeadZoneWidth = 40.0;
+  static const double cameraDeadZoneHeight = 24.0;
+  static const double cameraSectionSlideSeconds = 0.4;
+  static const double screenShakeMaxWorldUnits = 3.0;
+  static const bool debugCameraOverlayDefault = false;
 
   // --- Player: Ronin ---
   static const double playerMaxHealth = 100.0;
   static const double playerMoveSpeed = 105.0; // world px/s
-  static const double joystickRadius = 46.0;
+  static const double playerTorsoOffsetY = -12.0;
+  static const double joystickRadius = 54.0;
   static const double joystickDeadzone = 0.12;
 
   // --- M4 Rifle & Zomboid Aiming Mechanics ---

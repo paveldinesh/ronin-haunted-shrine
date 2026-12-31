@@ -6,6 +6,7 @@ import 'package:flame/components.dart';
 import 'package:flame/game.dart';
 import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter/foundation.dart';
+import '../components/effects/camera_debug_overlay.dart';
 import '../components/effects/lantern_glow.dart';
 import '../components/effects/rain_system.dart';
 import '../components/effects/slice_arc.dart';
@@ -22,6 +23,7 @@ import '../config/game_config.dart';
 import '../ui/level_up_menu.dart';
 import '../world/flow_field.dart';
 import '../world/shrine_world.dart';
+import 'camera_controller.dart';
 
 enum GameResult { playing, victory, defeat }
 
@@ -40,7 +42,9 @@ class RoninGame extends FlameGame {
   late final ShrineBoss shrineBoss;
   late final LanternGlowLayer lanternGlowLayer;
   late final RainSystem rainSystem;
+  late final CameraDebugOverlay cameraDebugOverlay;
   final VfxSystem vfxSystem = VfxSystem();
+  final CameraController cameraController = CameraController();
 
   final math.Random _rng = math.Random();
   int kills = 0;
@@ -53,6 +57,10 @@ class RoninGame extends FlameGame {
   bool hasSavedRun = false;
   bool rainEnabled = true;
   bool reduceFlashes = false;
+  bool debugCamera = GameConfig.debugCameraOverlayDefault;
+  bool isCustomLayoutOpen = false;
+  Offset joystickOffset = Offset.zero;
+  Offset buttonsOffset = Offset.zero;
   double damageFlashOpacity = 0.0;
   int level = 1;
   double xp = 0;
@@ -90,13 +98,19 @@ class RoninGame extends FlameGame {
       final nextH = GameConfig.viewportHeight;
       final nextW = (nextH * (size.x / size.y))
           .roundToDouble()
-          .clamp(GameConfig.viewportWidth, 760.0);
+          .clamp(GameConfig.viewportWidth, GameConfig.maxViewportWidth);
       if (nextW != viewportWidth || nextH != viewportHeight) {
         viewportHeight = nextH;
         viewportWidth = nextW;
+        cameraController.viewportWidth = viewportWidth;
+        cameraController.viewportHeight = viewportHeight;
         camera.viewport = FixedResolutionViewport(
           resolution: Vector2(viewportWidth, viewportHeight),
         );
+        if (isLoadedReady) {
+          cameraController.snapToTarget(player.cameraTarget);
+          camera.viewfinder.position.setFrom(cameraController.renderedPos);
+        }
       }
     }
   }
@@ -116,6 +130,9 @@ class RoninGame extends FlameGame {
       flowField = FlowField();
       shrineWorld = ShrineWorld(flowField: flowField);
       await world.add(shrineWorld);
+      for (final prop in shrineWorld.depthProps) {
+        await world.add(prop);
+      }
 
       await world.add(vfxSystem);
 
@@ -140,12 +157,17 @@ class RoninGame extends FlameGame {
         m4: m4Rifle,
         katana: katana,
         flowField: flowField,
+        isBlockedAt: (x, y) => shrineWorld.isBlockedForActor(x, y, radius: 7.0),
         vfx: vfxSystem,
         onDamaged: () {
           damageFlashOpacity = 0.85;
           hudTick.value++;
         },
         isRainEnabled: () => rainEnabled,
+      );
+      player.cameraTarget.setValues(
+        startPos.x,
+        startPos.y + GameConfig.playerTorsoOffsetY,
       );
       await world.add(player);
 
@@ -168,7 +190,16 @@ class RoninGame extends FlameGame {
       rainSystem.enabled = rainEnabled;
       await world.add(rainSystem);
 
-      camera.viewfinder.position = startPos;
+      cameraDebugOverlay = CameraDebugOverlay(
+        cameraController: cameraController,
+        getPlayerTarget: () => player.cameraTarget,
+      )..enabled = debugCamera;
+      await world.add(cameraDebugOverlay);
+
+      cameraController.viewportWidth = viewportWidth;
+      cameraController.viewportHeight = viewportHeight;
+      cameraController.snapToTarget(player.cameraTarget);
+      camera.viewfinder.position.setFrom(cameraController.renderedPos);
       camera.viewfinder.anchor = Anchor.center;
       isLoadedReady = true;
       hudTick.value++;
@@ -181,7 +212,11 @@ class RoninGame extends FlameGame {
 
   @override
   void update(double dt) {
-    if (!isStarted || isPaused || isLevelUpOpen || gameResult != GameResult.playing) {
+    if (!isStarted ||
+        isPaused ||
+        isLevelUpOpen ||
+        isCustomLayoutOpen ||
+        gameResult != GameResult.playing) {
       return;
     }
 
@@ -216,16 +251,15 @@ class RoninGame extends FlameGame {
 
     final worldDt = dt * (isFocusActive ? GameConfig.focusWorldTimeScale : 1.0);
 
-    // Smooth camera follow
-    final camPos = camera.viewfinder.position;
-    final target = player.position;
-    final t = (GameConfig.cameraFollowLerp * dt).clamp(0.0, 1.0);
-    camPos.lerp(target, t);
-
-    final halfW = viewportWidth * 0.5;
-    final halfH = viewportHeight * 0.5;
-    camPos.x = camPos.x.clamp(halfW, GameConfig.worldWidth - halfW);
-    camPos.y = camPos.y.clamp(halfH, GameConfig.worldHeight - halfH);
+    // Camera updates with unscaled real dt and keeps shake separate from logicalPos
+    cameraController.update(
+      dt,
+      player.cameraTarget,
+      shakeOffset: vfxSystem.shakeOffset,
+    );
+    final logCam = cameraController.logicalPos;
+    camera.viewfinder.position.setFrom(cameraController.renderedPos);
+    shrineWorld.updateCullingBounds(logCam, viewportWidth, viewportHeight);
 
     // World entities & effects run at worldDt (30% during Focus Mode)
     bulletPool.stepBullets(worldDt);
@@ -233,7 +267,7 @@ class RoninGame extends FlameGame {
     lanternGlowLayer.step(worldDt);
     rainSystem.stepRain(
       worldDt,
-      camPos,
+      logCam,
       vpWidth: viewportWidth,
       vpHeight: viewportHeight,
     );
@@ -241,16 +275,15 @@ class RoninGame extends FlameGame {
       dt,
       worldDt,
       dt * player.speedMultiplier,
-      camCenter: camPos,
+      camCenter: logCam,
       vpWidth: viewportWidth,
       vpHeight: viewportHeight,
     );
-    camPos.add(vfxSystem.shakeOffset);
 
     flowField.updateGoal(player.position);
     zombieSpawner.updateSpawner(
       worldDt,
-      cameraCenter: camPos,
+      cameraCenter: logCam,
       playerPos: player.position,
       onAttackPlayer: player.takeDamage,
     );
@@ -556,6 +589,41 @@ class RoninGame extends FlameGame {
     hudTick.value++;
   }
 
+  void toggleDebugCamera() {
+    debugCamera = !debugCamera;
+    if (isLoadedReady) {
+      cameraDebugOverlay.enabled = debugCamera;
+    }
+    hudTick.value++;
+  }
+
+  void toggleCameraMode() {
+    cameraController.mode =
+        cameraController.mode == 'follow' ? 'sections' : 'follow';
+    if (isLoadedReady) {
+      cameraController.snapToTarget(player.cameraTarget);
+      camera.viewfinder.position.setFrom(cameraController.renderedPos);
+    }
+    hudTick.value++;
+  }
+
+  void openCustomLayout() {
+    isPaused = false;
+    isCustomLayoutOpen = true;
+    hudTick.value++;
+  }
+
+  void closeCustomLayout() {
+    isCustomLayoutOpen = false;
+    hudTick.value++;
+  }
+
+  void resetCustomLayout() {
+    joystickOffset = Offset.zero;
+    buttonsOffset = Offset.zero;
+    hudTick.value++;
+  }
+
   void startRun() {
     if (!isLoadedReady) return;
     restartRun();
@@ -608,8 +676,14 @@ class RoninGame extends FlameGame {
 
     player.health = player.maxHealth;
     player.position.setFrom(shrineWorld.playerSpawn);
+    player.cameraTarget.setValues(
+      player.position.x,
+      player.position.y + GameConfig.playerTorsoOffsetY,
+    );
     player.moveInput.setZero();
     player.aimInput.setZero();
+    cameraController.snapToTarget(player.cameraTarget);
+    camera.viewfinder.position.setFrom(cameraController.renderedPos);
 
     m4Rifle
       ..magSize = GameConfig.m4MagSize

@@ -67,6 +67,12 @@ flutter:
     - assets/vfx_event_rules.json
     - assets/gameplay_config.json
     - assets/menu_asset_manifest.json
+    - assets/camera_world/
+    - assets/camera_world/ground_chunks/
+    - assets/camera_world/props/
+    - assets/camera_world/tiles/
+    - assets/camera_world/world_map.json
+    - assets/camera_world/camera_config_patch.json
     - assets/images/
     - assets/audio/
     - assets/maps/
