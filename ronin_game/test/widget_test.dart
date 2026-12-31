@@ -15,10 +15,10 @@ import 'package:ronin_game/world/flow_field.dart';
 
 void main() {
   test('GameConfig has valid positive dimensions', () {
-    expect(GameConfig.viewportWidth, 320.0);
-    expect(GameConfig.viewportHeight, 180.0);
-    expect(GameConfig.tileSize, 32.0);
-    expect(GameConfig.characterSize, 64.0);
+    expect(GameConfig.viewportWidth, 560.0);
+    expect(GameConfig.viewportHeight, 315.0);
+    expect(GameConfig.tileSize, 28.0);
+    expect(GameConfig.characterSize, 44.0);
     expect(GameConfig.worldWidth, greaterThan(GameConfig.viewportWidth));
     expect(GameConfig.worldHeight, greaterThan(GameConfig.viewportHeight));
   });

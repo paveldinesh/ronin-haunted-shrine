@@ -8,10 +8,13 @@ import '../weapons/m4_rifle.dart';
 
 enum DodgeState { none, sidestep, roll }
 
+enum RoninAnimState { idle, walk, run, jump, dash }
+
 /// The masterless samurai (Ronin) player component.
 /// Supports 8-direction movement, sidestep dodge, double-tap roll with i-frames,
-/// and reload-cancel rules.
-class RoninPlayer extends SpriteComponent with HasGameReference {
+/// reload-cancel rules, and 5-row sprite-sheet animations (with static fallback).
+class RoninPlayer extends SpriteAnimationGroupComponent<RoninAnimState>
+    with HasGameReference {
   RoninPlayer({
     required super.position,
     required this.m4,
@@ -20,6 +23,7 @@ class RoninPlayer extends SpriteComponent with HasGameReference {
   }) : super(
           size: Vector2.all(GameConfig.characterSize),
           anchor: Anchor.center,
+          current: RoninAnimState.idle,
         );
 
   final M4Rifle m4;
@@ -60,7 +64,67 @@ class RoninPlayer extends SpriteComponent with HasGameReference {
 
   @override
   Future<void> onLoad() async {
-    sprite = await game.loadSprite('ronin_64px.png');
+    try {
+      final sheet = await game.images.load('player_ronin.png');
+      final cell = Vector2(192, 192);
+      animations = {
+        RoninAnimState.idle: SpriteAnimation.fromFrameData(
+          sheet,
+          SpriteAnimationData.sequenced(
+            amount: 5,
+            stepTime: 0.12,
+            textureSize: cell,
+            texturePosition: Vector2(0, 0),
+          ),
+        ),
+        RoninAnimState.walk: SpriteAnimation.fromFrameData(
+          sheet,
+          SpriteAnimationData.sequenced(
+            amount: 5,
+            stepTime: 0.10,
+            textureSize: cell,
+            texturePosition: Vector2(0, 192),
+          ),
+        ),
+        RoninAnimState.run: SpriteAnimation.fromFrameData(
+          sheet,
+          SpriteAnimationData.sequenced(
+            amount: 5,
+            stepTime: 0.08,
+            textureSize: cell,
+            texturePosition: Vector2(0, 384),
+          ),
+        ),
+        RoninAnimState.jump: SpriteAnimation.fromFrameData(
+          sheet,
+          SpriteAnimationData.sequenced(
+            amount: 5,
+            stepTime: 0.10,
+            textureSize: cell,
+            texturePosition: Vector2(0, 576),
+          ),
+        ),
+        RoninAnimState.dash: SpriteAnimation.fromFrameData(
+          sheet,
+          SpriteAnimationData.sequenced(
+            amount: 5,
+            stepTime: 0.06,
+            textureSize: cell,
+            texturePosition: Vector2(0, 768),
+          ),
+        ),
+      };
+    } catch (_) {
+      final fallback = await game.loadSprite('ronin_64px.png');
+      final staticAnim = SpriteAnimation.spriteList([fallback], stepTime: 1.0);
+      animations = {
+        RoninAnimState.idle: staticAnim,
+        RoninAnimState.walk: staticAnim,
+        RoninAnimState.run: staticAnim,
+        RoninAnimState.jump: staticAnim,
+        RoninAnimState.dash: staticAnim,
+      };
+    }
     paint = _normalPaint;
   }
 
@@ -139,6 +203,11 @@ class RoninPlayer extends SpriteComponent with HasGameReference {
     }
 
     if (isDodging) {
+      if (animations != null) {
+        current = dodgeState == DodgeState.roll
+            ? RoninAnimState.jump
+            : RoninAnimState.dash;
+      }
       final pDt = dt * speedMultiplier;
       _dodgeTimer -= pDt;
       _moveWithCollision(
@@ -156,6 +225,11 @@ class RoninPlayer extends SpriteComponent with HasGameReference {
         angle = 0;
       }
     } else if (moveInput.length2 > 0) {
+      if (animations != null) {
+        current = moveInput.length > 0.65
+            ? RoninAnimState.run
+            : RoninAnimState.walk;
+      }
       // Movement stays enabled during reload
       final dir = _snap8Way(moveInput);
       facing.setFrom(dir);
@@ -170,6 +244,10 @@ class RoninPlayer extends SpriteComponent with HasGameReference {
           speedMultiplier *
           moveInput.length.clamp(0.0, 1.0);
       _moveWithCollision(dir.x * speed * dt, dir.y * speed * dt);
+    } else {
+      if (animations != null) {
+        current = RoninAnimState.idle;
+      }
     }
 
     // Shooting & katana timing stay normal; reload uses speedMultiplier

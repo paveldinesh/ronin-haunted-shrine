@@ -44,7 +44,7 @@ class _JoystickPadState extends State<JoystickPad> {
   @override
   Widget build(BuildContext context) {
     const size = GameConfig.joystickRadius * 2;
-    const knobSize = 44.0;
+    const knobSize = 36.0;
 
     return GestureDetector(
       onPanStart: (d) => _updateInput(d.localPosition),

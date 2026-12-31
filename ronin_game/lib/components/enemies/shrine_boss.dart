@@ -12,7 +12,7 @@ enum BossPhase { phase1, phase2 }
 class ShrineBoss extends SpriteComponent with HasGameReference {
   ShrineBoss({required this.flowField})
       : super(
-          size: Vector2.all(96),
+          size: Vector2.all(68),
           anchor: Anchor.center,
         );
 

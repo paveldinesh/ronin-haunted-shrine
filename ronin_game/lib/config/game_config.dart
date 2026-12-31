@@ -4,10 +4,10 @@ class GameConfig {
   GameConfig._();
 
   // --- Viewport & Pixel Grid ---
-  static const double viewportWidth = 320.0;
-  static const double viewportHeight = 180.0;
-  static const double tileSize = 32.0;
-  static const double characterSize = 64.0;
+  static const double viewportWidth = 560.0;
+  static const double viewportHeight = 315.0;
+  static const double tileSize = 28.0;
+  static const double characterSize = 44.0;
 
   // --- World ---
   static const int worldTilesX = 48;
@@ -20,8 +20,8 @@ class GameConfig {
 
   // --- Player: Ronin ---
   static const double playerMaxHealth = 100.0;
-  static const double playerMoveSpeed = 110.0; // world px/s
-  static const double joystickRadius = 56.0;
+  static const double playerMoveSpeed = 115.0; // world px/s
+  static const double joystickRadius = 46.0;
   static const double joystickDeadzone = 0.12;
 
   // --- M4 Rifle ---

@@ -244,14 +244,14 @@ class HudOverlay extends StatelessWidget {
         ),
         // Left-side Joystick
         Positioned(
-          left: 24,
-          bottom: 24,
+          left: 16,
+          bottom: 16,
           child: JoystickPad(onChanged: game.setMoveInput),
         ),
         // Right-side combat buttons
         Positioned(
-          right: 24,
-          bottom: 24,
+          right: 16,
+          bottom: 16,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             mainAxisSize: MainAxisSize.min,
@@ -264,7 +264,7 @@ class HudOverlay extends StatelessWidget {
                     builder: (context, _, _) {
                       return _ActionButton(
                         label: 'FOCUS',
-                        size: 54,
+                        size: 46,
                         color: game.isFocusReady
                             ? const Color(0xEE1565C0)
                             : const Color(0x661565C0),
@@ -272,44 +272,44 @@ class HudOverlay extends StatelessWidget {
                       );
                     },
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 8),
                   _ActionButton(
                     label: 'RELOAD',
-                    size: 50,
+                    size: 44,
                     color: const Color(0xAA143138),
                     onTapDown: () => game.triggerReload(),
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 8),
                   _ActionButton(
                     label: 'KATANA',
-                    size: 60,
+                    size: 50,
                     color: const Color(0xCC00695C),
                     onTapDown: () => game.triggerKatana(),
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               Row(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   _ActionButton(
                     label: 'DODGE',
-                    size: 56,
+                    size: 48,
                     color: const Color(0xCC00838F),
                     onTapDown: () => game.triggerDodge(),
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 8),
                   _ActionButton(
                     label: 'MELEE',
-                    size: 52,
+                    size: 44,
                     color: const Color(0xAA263238),
                     onTapDown: () => game.triggerRifleMelee(),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 10),
                   _ActionButton(
                     label: 'FIRE',
-                    size: 76,
+                    size: 64,
                     color: const Color(0xCCE65100),
                     onTapDown: () => game.setFiring(true),
                     onTapUp: () => game.setFiring(false),
