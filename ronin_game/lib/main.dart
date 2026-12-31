@@ -62,6 +62,7 @@ class _RoninAppState extends State<_RoninApp> {
                     onContinue: _game.continueRun,
                     onToggleRain: _game.toggleRain,
                     onToggleReduceFlashes: _game.toggleReduceFlashes,
+                    onOpenCustomLayout: () => _game.openCustomLayout(fromMainMenu: true),
                   );
                 }
                 return Stack(

@@ -59,6 +59,7 @@ class RoninGame extends FlameGame {
   bool reduceFlashes = false;
   bool debugCamera = GameConfig.debugCameraOverlayDefault;
   bool isCustomLayoutOpen = false;
+  bool _customLayoutFromMainMenu = false;
   Offset joystickOffset = Offset.zero;
   Offset buttonsOffset = Offset.zero;
   double damageFlashOpacity = 0.0;
@@ -620,7 +621,12 @@ class RoninGame extends FlameGame {
     hudTick.value++;
   }
 
-  void openCustomLayout() {
+  void openCustomLayout({bool fromMainMenu = false}) {
+    if (fromMainMenu && !isLoadedReady) return;
+    _customLayoutFromMainMenu = fromMainMenu;
+    if (fromMainMenu) {
+      isStarted = true;
+    }
     isPaused = false;
     isCustomLayoutOpen = true;
     hudTick.value++;
@@ -628,6 +634,10 @@ class RoninGame extends FlameGame {
 
   void closeCustomLayout() {
     isCustomLayoutOpen = false;
+    if (_customLayoutFromMainMenu) {
+      _customLayoutFromMainMenu = false;
+      isStarted = false;
+    }
     hudTick.value++;
   }
 

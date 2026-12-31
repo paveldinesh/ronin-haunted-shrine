@@ -17,6 +17,7 @@ class MainMenu extends StatefulWidget {
     required this.onContinue,
     required this.onToggleRain,
     required this.onToggleReduceFlashes,
+    required this.onOpenCustomLayout,
   });
 
   final bool isReady;
@@ -28,6 +29,7 @@ class MainMenu extends StatefulWidget {
   final VoidCallback onContinue;
   final VoidCallback onToggleRain;
   final VoidCallback onToggleReduceFlashes;
+  final VoidCallback onOpenCustomLayout;
 
   @override
   State<MainMenu> createState() => _MainMenuState();
@@ -239,6 +241,12 @@ class _MainMenuState extends State<MainMenu> {
             iconPath: 'assets/icons/settings.png',
             label: widget.reduceFlashes ? 'REDUCE FLASHES: ON' : 'REDUCE FLASHES: OFF',
             onTap: widget.onToggleReduceFlashes,
+          ),
+          const SizedBox(height: 8),
+          _SettingsToggleRow(
+            iconPath: 'assets/icons/dodge.png',
+            label: 'CUSTOM BUTTON LAYOUT',
+            onTap: widget.onOpenCustomLayout,
           ),
           const SizedBox(height: 14),
           _PixelMenuButton(
