@@ -1,23 +1,34 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Pause menu overlay using `assets/panels/pause_panel.png` and safe-area scrolling.
+/// Pause menu overlay with camera mode, debug camera, custom layout,
+/// rain, and reduce-flashes settings.
 class PauseMenu extends StatelessWidget {
   const PauseMenu({
     super.key,
     required this.rainEnabled,
     required this.reduceFlashes,
+    required this.debugCamera,
+    required this.cameraMode,
     required this.onResume,
     required this.onToggleRain,
     required this.onToggleReduceFlashes,
+    required this.onToggleDebugCamera,
+    required this.onToggleCameraMode,
+    required this.onOpenCustomLayout,
     required this.onRestart,
     required this.onMainMenu,
   });
 
   final bool rainEnabled;
   final bool reduceFlashes;
+  final bool debugCamera;
+  final String cameraMode;
   final VoidCallback onResume;
   final VoidCallback onToggleRain;
   final VoidCallback onToggleReduceFlashes;
+  final VoidCallback onToggleDebugCamera;
+  final VoidCallback onToggleCameraMode;
+  final VoidCallback onOpenCustomLayout;
   final VoidCallback onRestart;
   final VoidCallback onMainMenu;
 
@@ -31,7 +42,7 @@ class PauseMenu extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: Container(
               constraints: const BoxConstraints(maxWidth: 340),
-              padding: const EdgeInsets.all(22),
+              padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 image: const DecorationImage(
                   image: AssetImage('assets/panels/pause_panel.png'),
@@ -53,23 +64,41 @@ class PauseMenu extends StatelessWidget {
                       letterSpacing: 1.5,
                     ),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 12),
                   _MenuBtn(label: 'RESUME', color: const Color(0xFF00695C), onTap: onResume),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 6),
+                  _MenuBtn(
+                    label: 'CAMERA: ${cameraMode.toUpperCase()}',
+                    color: const Color(0xFF143138),
+                    onTap: onToggleCameraMode,
+                  ),
+                  const SizedBox(height: 6),
+                  _MenuBtn(
+                    label: debugCamera ? 'DEBUG CAMERA: ON' : 'DEBUG CAMERA: OFF',
+                    color: const Color(0xFF143138),
+                    onTap: onToggleDebugCamera,
+                  ),
+                  const SizedBox(height: 6),
+                  _MenuBtn(
+                    label: 'CUSTOM LAYOUT',
+                    color: const Color(0xFF143138),
+                    onTap: onOpenCustomLayout,
+                  ),
+                  const SizedBox(height: 6),
                   _MenuBtn(
                     label: rainEnabled ? 'RAIN: ON' : 'RAIN: OFF',
                     color: const Color(0xFF143138),
                     onTap: onToggleRain,
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 6),
                   _MenuBtn(
                     label: reduceFlashes ? 'REDUCE FLASHES: ON' : 'REDUCE FLASHES: OFF',
                     color: const Color(0xFF143138),
                     onTap: onToggleReduceFlashes,
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 6),
                   _MenuBtn(label: 'RESTART', color: const Color(0xFF263238), onTap: onRestart),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 6),
                   _MenuBtn(label: 'MAIN MENU', color: const Color(0xFF37474F), onTap: onMainMenu),
                 ],
               ),
@@ -97,11 +126,12 @@ class _MenuBtn extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: color,
           foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(vertical: 10),
+          padding: const EdgeInsets.symmetric(vertical: 8),
         ),
         child: Text(
           label,
           style: const TextStyle(
+            fontSize: 12,
             fontWeight: FontWeight.bold,
             fontFamily: 'monospace',
           ),

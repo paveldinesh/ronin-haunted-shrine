@@ -246,91 +246,188 @@ class HudOverlay extends StatelessWidget {
               onTapDown: game.togglePause,
             ),
           ),
-          // Left-side Joystick
-          Positioned(
-            left: 14,
-            bottom: 14,
-            child: JoystickPad(onChanged: game.setMoveInput),
+          // Left-side Joystick (bigger, draggable in Custom Layout mode)
+          ValueListenableBuilder<int>(
+            valueListenable: game.hudTick,
+            builder: (context, _, _) {
+              return Positioned(
+                left: (14 + game.joystickOffset.dx).clamp(0.0, 260.0),
+                bottom: (14 + game.joystickOffset.dy).clamp(0.0, 180.0),
+                child: game.isCustomLayoutOpen
+                    ? GestureDetector(
+                        onPanUpdate: (d) {
+                          game.joystickOffset = Offset(
+                            (game.joystickOffset.dx + d.delta.dx).clamp(-10.0, 220.0),
+                            (game.joystickOffset.dy - d.delta.dy).clamp(-10.0, 160.0),
+                          );
+                          game.hudTick.value++;
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(color: const Color(0xFFFFE082), width: 2),
+                          ),
+                          child: IgnorePointer(
+                            child: JoystickPad(onChanged: (_) {}),
+                          ),
+                        ),
+                      )
+                    : JoystickPad(onChanged: game.setMoveInput),
+              );
+            },
           ),
-          // Right-side Pixel-Art Control Buttons
-          Positioned(
-            right: 14,
-            bottom: 14,
-            child: ValueListenableBuilder<int>(
-              valueListenable: game.hudTick,
-              builder: (context, _, _) {
-                final katana = game.katana;
-                final player = game.player;
-                final focusReady = game.isFocusReady;
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Row(
+          // Right-side Pixel-Art Control Buttons (bigger FIRE, compact secondary, draggable)
+          ValueListenableBuilder<int>(
+            valueListenable: game.hudTick,
+            builder: (context, _, _) {
+              final katana = game.katana;
+              final player = game.player;
+              final focusReady = game.isFocusReady;
+              final cluster = Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _SpriteActionButton(
+                        size: 40,
+                        normalPath: focusReady || game.isFocusActive
+                            ? 'assets/controls/special_ready.png'
+                            : 'assets/controls/special_empty.png',
+                        pressedPath: 'assets/controls/special_normal.png',
+                        cooldownProgress: game.isFocusActive
+                            ? (game.focusRemaining / GameConfig.focusDuration)
+                            : (1.0 - game.focusChargeProgress),
+                        onTapDown: () => game.activateFocusMode(),
+                      ),
+                      const SizedBox(width: 7),
+                      _SpriteActionButton(
+                        size: 40,
+                        normalPath: 'assets/controls/reload_normal.png',
+                        pressedPath: 'assets/controls/reload_pressed.png',
+                        cooldownProgress: game.m4Rifle.isReloading
+                            ? game.m4Rifle.reloadProgress
+                            : 0.0,
+                        onTapDown: () => game.triggerReload(),
+                      ),
+                      const SizedBox(width: 7),
+                      _SpriteActionButton(
+                        size: 44,
+                        normalPath: katana.isReady
+                            ? 'assets/controls/katana_normal.png'
+                            : 'assets/controls/katana_cooldown.png',
+                        pressedPath: 'assets/controls/katana_pressed.png',
+                        cooldownProgress: katana.cooldownProgress,
+                        onTapDown: () => game.triggerKatana(),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      _SpriteActionButton(
+                        size: 42,
+                        normalPath: 'assets/controls/dodge_normal.png',
+                        pressedPath: 'assets/controls/dodge_pressed.png',
+                        cooldownProgress: player.dodgeCooldownProgress,
+                        onTapDown: () => game.triggerDodge(),
+                      ),
+                      const SizedBox(width: 7),
+                      _MeleeFallbackButton(
+                        size: 40,
+                        onTapDown: () => game.triggerRifleMelee(),
+                      ),
+                      const SizedBox(width: 10),
+                      _AimFireButton(
+                        size: 76,
+                        onFireChanged: game.setFiring,
+                        onAimChanged: game.setAimInput,
+                      ),
+                    ],
+                  ),
+                ],
+              );
+
+              return Positioned(
+                right: (14 - game.buttonsOffset.dx).clamp(0.0, 260.0),
+                bottom: (14 + game.buttonsOffset.dy).clamp(0.0, 180.0),
+                child: game.isCustomLayoutOpen
+                    ? GestureDetector(
+                        onPanUpdate: (d) {
+                          game.buttonsOffset = Offset(
+                            (game.buttonsOffset.dx + d.delta.dx).clamp(-220.0, 10.0),
+                            (game.buttonsOffset.dy - d.delta.dy).clamp(-10.0, 160.0),
+                          );
+                          game.hudTick.value++;
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(color: const Color(0xFFFFE082), width: 2),
+                          ),
+                          child: IgnorePointer(child: cluster),
+                        ),
+                      )
+                    : cluster,
+              );
+            },
+          ),
+          // Custom Layout banner
+          ValueListenableBuilder<int>(
+            valueListenable: game.hudTick,
+            builder: (context, _, _) {
+              if (!game.isCustomLayoutOpen) return const SizedBox.shrink();
+              return Positioned(
+                top: 12,
+                left: 0,
+                right: 0,
+                child: Center(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: const Color(0xEE09181D),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: const Color(0xFFFFE082), width: 1.5),
+                    ),
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        _SpriteActionButton(
-                          size: 46,
-                          normalPath: focusReady || game.isFocusActive
-                              ? 'assets/controls/special_ready.png'
-                              : 'assets/controls/special_empty.png',
-                          pressedPath: 'assets/controls/special_normal.png',
-                          cooldownProgress: game.isFocusActive
-                              ? (game.focusRemaining / GameConfig.focusDuration)
-                              : (1.0 - game.focusChargeProgress),
-                          onTapDown: () => game.activateFocusMode(),
+                        const Text(
+                          'DRAG CONTROLS TO REPOSITION',
+                          style: TextStyle(
+                            color: Color(0xFFFFE082),
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            fontFamily: 'monospace',
+                          ),
                         ),
-                        const SizedBox(width: 8),
-                        _SpriteActionButton(
-                          size: 46,
-                          normalPath: 'assets/controls/reload_normal.png',
-                          pressedPath: 'assets/controls/reload_pressed.png',
-                          cooldownProgress: game.m4Rifle.isReloading
-                              ? game.m4Rifle.reloadProgress
-                              : 0.0,
-                          onTapDown: () => game.triggerReload(),
+                        const SizedBox(width: 12),
+                        TextButton(
+                          onPressed: game.resetCustomLayout,
+                          child: const Text(
+                            'RESET',
+                            style: TextStyle(color: Color(0xFF80CBC4), fontSize: 11),
+                          ),
                         ),
-                        const SizedBox(width: 8),
-                        _SpriteActionButton(
-                          size: 52,
-                          normalPath: katana.isReady
-                              ? 'assets/controls/katana_normal.png'
-                              : 'assets/controls/katana_cooldown.png',
-                          pressedPath: 'assets/controls/katana_pressed.png',
-                          cooldownProgress: katana.cooldownProgress,
-                          onTapDown: () => game.triggerKatana(),
+                        ElevatedButton(
+                          onPressed: game.closeCustomLayout,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF00695C),
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                          ),
+                          child: const Text('DONE', style: TextStyle(fontSize: 11)),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 8),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        _SpriteActionButton(
-                          size: 48,
-                          normalPath: 'assets/controls/dodge_normal.png',
-                          pressedPath: 'assets/controls/dodge_pressed.png',
-                          cooldownProgress: player.dodgeCooldownProgress,
-                          onTapDown: () => game.triggerDodge(),
-                        ),
-                        const SizedBox(width: 8),
-                        _MeleeFallbackButton(
-                          size: 44,
-                          onTapDown: () => game.triggerRifleMelee(),
-                        ),
-                        const SizedBox(width: 10),
-                        _AimFireButton(
-                          size: 64,
-                          onFireChanged: game.setFiring,
-                          onAimChanged: game.setAimInput,
-                        ),
-                      ],
-                    ),
-                  ],
-                );
-              },
-            ),
+                  ),
+                ),
+              );
+            },
           ),
         ],
       ),

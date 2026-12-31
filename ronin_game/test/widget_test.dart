@@ -11,14 +11,15 @@ import 'package:ronin_game/components/weapons/bullet_pool.dart';
 import 'package:ronin_game/components/weapons/katana.dart';
 import 'package:ronin_game/components/weapons/m4_rifle.dart';
 import 'package:ronin_game/config/game_config.dart';
+import 'package:ronin_game/game/camera_controller.dart';
 import 'package:ronin_game/game/ronin_game.dart';
 import 'package:ronin_game/ui/level_up_menu.dart';
 import 'package:ronin_game/world/flow_field.dart';
 
 void main() {
   test('GameConfig has valid positive dimensions', () {
-    expect(GameConfig.viewportWidth, 480.0);
-    expect(GameConfig.viewportHeight, 270.0);
+    expect(GameConfig.viewportWidth, 320.0);
+    expect(GameConfig.viewportHeight, 180.0);
     expect(GameConfig.tileSize, 32.0);
     expect(GameConfig.characterSize, 32.0);
     expect(GameConfig.worldWidth, greaterThan(GameConfig.viewportWidth));
@@ -223,5 +224,87 @@ void main() {
     expect(sm['zombie/walk'], isNotNull);
     final vfxRaw = await rootBundle.loadString('assets/vfx_manifest.json');
     expect(vfxRaw, contains('m4/muzzle_flash'));
+  });
+
+  test('CameraController centers on player, respects dead zone, and clamps edges', () {
+    final cam = CameraController(
+      mode: 'follow',
+      worldWidth: 2560,
+      worldHeight: 1600,
+      viewportWidth: 320,
+      viewportHeight: 180,
+      deadZoneWidth: 40,
+      deadZoneHeight: 24,
+    );
+    cam.snapToTarget(Vector2(1280, 800));
+    expect(cam.logicalPos.x, 1280);
+    expect(cam.logicalPos.y, 800);
+
+    // Moving inside dead zone (+10, +5) keeps logicalPos unchanged
+    cam.update(0.1, Vector2(1290, 805));
+    expect(cam.logicalPos.x, 1280);
+    expect(cam.logicalPos.y, 800);
+
+    // Moving past dead zone settles smoothly toward target
+    for (int i = 0; i < 60; i++) {
+      cam.update(1 / 60, Vector2(1400, 900));
+    }
+    expect((cam.logicalPos.x - 1380).abs(), lessThan(1.0));
+    expect((cam.logicalPos.y - 888).abs(), lessThan(1.0));
+
+    // Clamps at world edges
+    cam.snapToTarget(Vector2(10, 10));
+    expect(cam.logicalPos.x, 160);
+    expect(cam.logicalPos.y, 90);
+
+    cam.snapToTarget(Vector2(2550, 1590));
+    expect(cam.logicalPos.x, 2560 - 160);
+    expect(cam.logicalPos.y, 1600 - 90);
+  });
+
+  test('CameraController centers smaller world axis and isolates shake', () {
+    final cam = CameraController(
+      mode: 'follow',
+      worldWidth: 200,
+      worldHeight: 1600,
+      viewportWidth: 320,
+      viewportHeight: 180,
+    );
+    cam.snapToTarget(Vector2(50, 800), shakeOffset: Vector2(2.5, -2.5));
+    expect(cam.logicalPos.x, 100); // worldWidth * 0.5
+    // Magnitude 3.535 is clamped to max 3.0 -> 2.1213 per axis
+    expect(cam.renderedPos.x, closeTo(102.1213, 0.01));
+
+    // After shake ends, logicalPos is completely unchanged
+    cam.update(0.016, Vector2(50, 800), shakeOffset: Vector2.zero());
+    expect(cam.logicalPos.x, 100);
+    expect(cam.renderedPos.x, 100);
+  });
+
+  test('CameraController sections mode slides smoothly across border', () {
+    final cam = CameraController(
+      mode: 'sections',
+      worldWidth: 2560,
+      worldHeight: 1600,
+      viewportWidth: 320,
+      viewportHeight: 180,
+      sectionSlideSeconds: 0.4,
+      tileSize: 32,
+    );
+    cam.snapToTarget(Vector2(100, 80));
+    expect(cam.sectionX, 0);
+    expect(cam.logicalPos.x, 160);
+
+    // Cross into section 1 (stepX = 320)
+    cam.update(0.2, Vector2(330, 80));
+    expect(cam.sectionX, 1);
+    expect(cam.isSliding, isTrue);
+    expect(cam.logicalPos.x, greaterThan(160));
+    expect(cam.logicalPos.x, lessThan(480));
+
+    // Finish 0.4s slide
+    cam.update(0.25, Vector2(330, 80));
+    expect(cam.isSliding, isFalse);
+    expect(cam.logicalPos.x, 480);
   });
 }
