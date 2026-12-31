@@ -1,0 +1,93 @@
+{
+  "viewport": {
+    "width": 480,
+    "height": 270,
+    "landscape": true,
+    "nearestNeighbor": true,
+    "cameraFollowSmoothing": 0.12
+  },
+  "world": {
+    "tileSize": 32,
+    "map": "assets/maps/isometric_shrine_map.json",
+    "playerDisplaySize": 32,
+    "zombieDisplaySize": 30,
+    "bossDisplaySize": 72,
+    "playerCollision": [
+      14,
+      12
+    ]
+  },
+  "controls": {
+    "movementDirections": 8,
+    "doubleTapWindowMs": 250,
+    "aimMode": "independent aim vector / right touch aim; choose controls in Flame"
+  },
+  "m4": {
+    "magazine": 30,
+    "reloadMs": 1500,
+    "reloadEventsMs": [
+      375,
+      750,
+      1125
+    ]
+  },
+  "katana": {
+    "cooldownMs": 1500,
+    "sliceDistanceTiles": 3
+  },
+  "dodge": {
+    "sidestepTiles": 1,
+    "sidestepMs": 200,
+    "rollTiles": 2,
+    "rollMs": 500,
+    "invincibilityMs": 300,
+    "cooldownMs": 1000,
+    "canCancelReload": true,
+    "canCancelKatana": false
+  },
+  "zombies": {
+    "defaultDifficulty": 1,
+    "ammoDropChance": 0.4,
+    "ammoPerDrop": 5,
+    "maxDemoOnScreen": 100
+  },
+  "pickups": {
+    "magnetRadiusTiles": 2
+  },
+  "focus": {
+    "killsToCharge": 25,
+    "durationMs": 4000,
+    "worldSpeed": 0.3,
+    "playerMovementReloadSpeed": 1.5,
+    "attackTimingMultiplier": 1,
+    "affectHud": false
+  },
+  "progression": {
+    "bossLevel": 5
+  },
+  "rain": {
+    "enabledDefault": true,
+    "initialParticles": 20,
+    "maxParticles": 110,
+    "rampDurationSeconds": 180,
+    "windX": -25,
+    "speedY": 180,
+    "fixedPool": true,
+    "settingsKey": "rainEnabled",
+    "fadeDurationMs": 400,
+    "streakAsset": "assets/effects/rain_streak.png"
+  },
+  "lighting": {
+    "softGlowAsset": "assets/sprites/effects/lantern_glow.png",
+    "pulsePeriodMs": 1600,
+    "baseOpacity": 0.55,
+    "opacityVariation": 0.08,
+    "mistAsset": "assets/sprites/effects/mist.png"
+  },
+  "performance": {
+    "targetFps": 60,
+    "maxZombies": 100,
+    "maxRainParticles": 110,
+    "avoidPerFrameAllocations": true
+  }
+}

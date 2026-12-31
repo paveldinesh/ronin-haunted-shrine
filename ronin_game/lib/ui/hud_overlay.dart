@@ -1,3 +1,4 @@
+import 'package:flame/components.dart' show Vector2;
 import 'package:material_ui/material_ui.dart';
 import '../components/player/joystick_pad.dart';
 import '../components/weapons/m4_rifle.dart';
@@ -307,12 +308,10 @@ class HudOverlay extends StatelessWidget {
                     onTapDown: () => game.triggerRifleMelee(),
                   ),
                   const SizedBox(width: 10),
-                  _ActionButton(
-                    label: 'FIRE',
+                  _AimFireButton(
                     size: 64,
-                    color: const Color(0xCCE65100),
-                    onTapDown: () => game.setFiring(true),
-                    onTapUp: () => game.setFiring(false),
+                    onFireChanged: game.setFiring,
+                    onAimChanged: game.setAimInput,
                   ),
                 ],
               ),
@@ -330,21 +329,17 @@ class _ActionButton extends StatelessWidget {
     required this.size,
     required this.color,
     required this.onTapDown,
-    this.onTapUp,
   });
 
   final String label;
   final double size;
   final Color color;
   final VoidCallback onTapDown;
-  final VoidCallback? onTapUp;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTapDown: (_) => onTapDown(),
-      onTapUp: (_) => onTapUp?.call(),
-      onTapCancel: () => onTapUp?.call(),
       child: Container(
         width: size,
         height: size,
@@ -360,6 +355,79 @@ class _ActionButton extends StatelessWidget {
               color: Colors.white,
               fontSize: 10,
               fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Twin-stick Fire & Aim button: hold to fire, drag to aim independently
+/// while moving (Project Zomboid aim-strafe style).
+class _AimFireButton extends StatefulWidget {
+  const _AimFireButton({
+    required this.size,
+    required this.onFireChanged,
+    required this.onAimChanged,
+  });
+
+  final double size;
+  final ValueChanged<bool> onFireChanged;
+  final ValueChanged<Vector2> onAimChanged;
+
+  @override
+  State<_AimFireButton> createState() => _AimFireButtonState();
+}
+
+class _AimFireButtonState extends State<_AimFireButton> {
+  Offset _knob = Offset.zero;
+
+  void _updateAim(Offset localPos) {
+    final r = widget.size * 0.5;
+    final delta = Offset(localPos.dx - r, localPos.dy - r);
+    final dist = delta.distance;
+    final clamped = dist > r ? delta * (r / dist) : delta;
+    setState(() => _knob = clamped);
+    if (dist > 6.0) {
+      widget.onAimChanged(Vector2(clamped.dx / r, clamped.dy / r));
+    }
+  }
+
+  void _end() {
+    setState(() => _knob = Offset.zero);
+    widget.onFireChanged(false);
+    widget.onAimChanged(Vector2.zero());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onPanStart: (d) {
+        widget.onFireChanged(true);
+        _updateAim(d.localPosition);
+      },
+      onPanUpdate: (d) => _updateAim(d.localPosition),
+      onPanEnd: (_) => _end(),
+      onPanCancel: _end,
+      child: Container(
+        width: widget.size,
+        height: widget.size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: const Color(0xCCE65100),
+          border: Border.all(color: Colors.white70, width: 2),
+        ),
+        child: Center(
+          child: Transform.translate(
+            offset: _knob * 0.45,
+            child: const Text(
+              'FIRE',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 11,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ),

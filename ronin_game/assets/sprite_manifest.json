@@ -1,0 +1,1215 @@
+{
+  "version": 1,
+  "directionOrder": [
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE",
+    "E",
+    "SE"
+  ],
+  "frameOrigin": "top-left",
+  "defaultCharacterDisplaySize": [
+    32,
+    32
+  ],
+  "defaultBossDisplaySize": [
+    72,
+    72
+  ],
+  "animations": {
+    "ronin/m4_idle": {
+      "path": "assets/sprites/ronin/m4_idle.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 180,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "ronin/m4_walk": {
+      "path": "assets/sprites/ronin/m4_walk.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 95,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "South row uses generated action key poses; other directions provisional"
+    },
+    "ronin/fire": {
+      "path": "assets/sprites/ronin/fire.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 75,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "ronin/reload": {
+      "path": "assets/sprites/ronin/reload.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 12,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 125,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "South row uses generated action key poses; other directions provisional"
+    },
+    "ronin/butt": {
+      "path": "assets/sprites/ronin/butt.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 65,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "South row uses generated action key poses; other directions provisional"
+    },
+    "ronin/katana_idle": {
+      "path": "assets/sprites/ronin/katana_idle.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 180,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "ronin/katana_walk": {
+      "path": "assets/sprites/ronin/katana_walk.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 95,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "ronin/katana_swing": {
+      "path": "assets/sprites/ronin/katana_swing.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 75,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "ronin/switch": {
+      "path": "assets/sprites/ronin/switch.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 75,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "ronin/sidestep": {
+      "path": "assets/sprites/ronin/sidestep.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 50,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "ronin/roll": {
+      "path": "assets/sprites/ronin/roll.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 62.5,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "South row uses generated action key poses; other directions provisional"
+    },
+    "ronin/hit": {
+      "path": "assets/sprites/ronin/hit.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 3,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 80,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "ronin/death": {
+      "path": "assets/sprites/ronin/death.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 110,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "ronin/focus": {
+      "path": "assets/sprites/ronin/focus.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 1,
+      "directions": [
+        "single"
+      ],
+      "frameDurationMs": 65,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "zombie/idle": {
+      "path": "assets/sprites/zombie/idle.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 200,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "zombie/walk": {
+      "path": "assets/sprites/zombie/walk.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 120,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "zombie/attack": {
+      "path": "assets/sprites/zombie/attack.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 110,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "zombie/hit": {
+      "path": "assets/sprites/zombie/hit.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 3,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 80,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "zombie/death": {
+      "path": "assets/sprites/zombie/death.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 110,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "boss/idle": {
+      "path": "assets/sprites/boss/idle.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 200,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.76
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "boss/walk": {
+      "path": "assets/sprites/boss/walk.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 6,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 120,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.76
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "boss/attack": {
+      "path": "assets/sprites/boss/attack.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 100,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.76
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "boss/hit": {
+      "path": "assets/sprites/boss/hit.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 3,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 80,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.76
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "boss/death": {
+      "path": "assets/sprites/boss/death.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 130,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.76
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "boss/phase_shift": {
+      "path": "assets/sprites/boss/phase_shift.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 100,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.76
+      ],
+      "artSource": "generated directional concept poses normalized to pixel grid",
+      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+    },
+    "effects/katana_slice": {
+      "path": "assets/sprites/effects/katana_slice.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 1,
+      "directions": [
+        "single"
+      ],
+      "frameDurationMs": 65,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ]
+    },
+    "effects/muzzle_flash": {
+      "path": "assets/sprites/effects/muzzle_flash.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 1,
+      "directions": [
+        "single"
+      ],
+      "frameDurationMs": 45,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ]
+    },
+    "effects/impact": {
+      "path": "assets/sprites/effects/impact.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "directions": [
+        "single"
+      ],
+      "frameDurationMs": 55,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ]
+    },
+    "effects/focus_burst": {
+      "path": "assets/sprites/effects/focus_burst.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 1,
+      "directions": [
+        "single"
+      ],
+      "frameDurationMs": 70,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ]
+    },
+    "effects/boss_burst": {
+      "path": "assets/sprites/effects/boss_burst.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 1,
+      "directions": [
+        "single"
+      ],
+      "frameDurationMs": 85,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ]
+    },
+    "effects/rain": {
+      "path": "assets/sprites/effects/rain.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 1,
+      "directions": [
+        "single"
+      ],
+      "frameDurationMs": 70,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ]
+    },
+    "effects/lantern_glow": {
+      "path": "assets/sprites/effects/lantern_glow.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 1,
+      "directions": [
+        "single"
+      ],
+      "frameDurationMs": 120,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ]
+    },
+    "effects/bullet_tracer": {
+      "path": "assets/sprites/effects/bullet_tracer.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "directions": [
+        "single"
+      ],
+      "frameDurationMs": 60,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ]
+    },
+    "effects/dust": {
+      "path": "assets/sprites/effects/dust.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "directions": [
+        "single"
+      ],
+      "frameDurationMs": 70,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ]
+    },
+    "effects/mist": {
+      "path": "assets/sprites/effects/mist.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 1,
+      "rows": 1,
+      "directions": [
+        "single"
+      ],
+      "frameDurationMs": 100,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ]
+    }
+  },
+  "props": {
+    "torii": {
+      "path": "assets/props/torii.png",
+      "width": 112,
+      "height": 96,
+      "anchor": [
+        56,
+        88
+      ],
+      "collision": [
+        80,
+        12
+      ]
+    },
+    "stone_lantern": {
+      "path": "assets/props/stone_lantern.png",
+      "width": 32,
+      "height": 52,
+      "anchor": [
+        16,
+        48
+      ],
+      "collision": [
+        18,
+        12
+      ]
+    },
+    "jizo_statue": {
+      "path": "assets/props/jizo_statue.png",
+      "width": 36,
+      "height": 52,
+      "anchor": [
+        18,
+        48
+      ],
+      "collision": [
+        24,
+        13
+      ]
+    },
+    "pine": {
+      "path": "assets/props/pine.png",
+      "width": 80,
+      "height": 100,
+      "anchor": [
+        40,
+        95
+      ],
+      "collision": [
+        20,
+        15
+      ]
+    },
+    "shrine": {
+      "path": "assets/props/shrine.png",
+      "width": 160,
+      "height": 128,
+      "anchor": [
+        80,
+        111
+      ],
+      "collision": [
+        114,
+        62
+      ]
+    },
+    "moss_rock": {
+      "path": "assets/props/moss_rock.png",
+      "width": 34,
+      "height": 29,
+      "anchor": [
+        17,
+        25
+      ],
+      "collision": [
+        28,
+        18
+      ]
+    },
+    "wood_fence": {
+      "path": "assets/props/wood_fence.png",
+      "width": 64,
+      "height": 32,
+      "anchor": [
+        32,
+        29
+      ],
+      "collision": [
+        60,
+        9
+      ]
+    },
+    "paper_lantern": {
+      "path": "assets/props/paper_lantern.png",
+      "width": 22,
+      "height": 34,
+      "anchor": [
+        11,
+        31
+      ],
+      "collision": [
+        0,
+        0
+      ]
+    }
+  },
+  "tileNames": [
+    "grass_0",
+    "grass_1",
+    "grass_2",
+    "grass_3",
+    "grass_4",
+    "grass_5",
+    "stone_0",
+    "stone_1",
+    "stone_2",
+    "stone_3",
+    "gravel_0",
+    "gravel_1",
+    "gravel_2",
+    "steps",
+    "moss",
+    "dark_earth"
+  ],
+  "additionalGraphics": {
+    "weapons": {
+      "m4": "assets/weapons/m4.png",
+      "m4_scope": "assets/weapons/m4_scope.png",
+      "m4_suppressor": "assets/weapons/m4_suppressor.png",
+      "m4_extended_mag": "assets/weapons/m4_extended_mag.png",
+      "katana": "assets/weapons/katana.png",
+      "shrine_blade": "assets/weapons/shrine_blade.png"
+    },
+    "pickups": {
+      "ammo": "assets/pickups/ammo.png",
+      "xp": "assets/pickups/xp.png",
+      "shrine_blade": "assets/pickups/shrine_blade.png"
+    },
+    "backgrounds": [
+      "assets/backgrounds/moon_mountains.png",
+      "assets/backgrounds/menu_shrine.png"
+    ],
+    "focusVignette": "assets/effects/focus_vignette.png"
+  },
+  "preferredWorld": "assets/maps/isometric_shrine_map.json",
+  "originalModularFallback": "assets/maps/shrine_world.json",
+  "directionalPoseDirectory": "assets/directional_poses",
+  "animatedUI": {
+    "ammo_pulse": {
+      "path": "assets/animated_ui/ammo_pulse.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "damage_pulse": {
+      "path": "assets/animated_ui/damage_pulse.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "dodge_pulse": {
+      "path": "assets/animated_ui/dodge_pulse.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "extended_magazine_pulse": {
+      "path": "assets/animated_ui/extended_magazine_pulse.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "focus_pulse": {
+      "path": "assets/animated_ui/focus_pulse.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "health_pulse": {
+      "path": "assets/animated_ui/health_pulse.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "katana_pulse": {
+      "path": "assets/animated_ui/katana_pulse.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "m4_pulse": {
+      "path": "assets/animated_ui/m4_pulse.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "pause_pulse": {
+      "path": "assets/animated_ui/pause_pulse.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "rain_pulse": {
+      "path": "assets/animated_ui/rain_pulse.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "reload_pulse": {
+      "path": "assets/animated_ui/reload_pulse.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "scope_pulse": {
+      "path": "assets/animated_ui/scope_pulse.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "shrine_blade_pulse": {
+      "path": "assets/animated_ui/shrine_blade_pulse.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "slice_distance_pulse": {
+      "path": "assets/animated_ui/slice_distance_pulse.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "suppressor_pulse": {
+      "path": "assets/animated_ui/suppressor_pulse.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "xp_pulse": {
+      "path": "assets/animated_ui/xp_pulse.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "cooldown_ring": {
+      "path": "assets/animated_ui/cooldown_ring.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 9,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "use": "index by progress: round(progress*8), do not play automatically"
+    },
+    "focus_charge": {
+      "path": "assets/animated_ui/focus_charge.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 9,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "use": "index by progress: round(progress*8), do not play automatically"
+    },
+    "joystick_positions": {
+      "path": "assets/animated_ui/joystick_positions.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 9,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "use": "frame 0 neutral, 1..8 S SW W NW N NE E SE"
+    },
+    "button_press": {
+      "path": "assets/animated_ui/button_press.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 4,
+      "rows": 1,
+      "frameDurationMs": 55,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "gameplayConfig": "assets/gameplay_config.json"
+}

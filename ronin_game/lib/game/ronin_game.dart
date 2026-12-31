@@ -73,7 +73,7 @@ class RoninGame extends FlameGame {
 
   @override
   Future<void> onLoad() async {
-    images.prefix = 'assets/images/';
+    images.prefix = 'assets/';
     FlameAudio.audioCache.prefix = 'assets/audio/';
 
     camera.viewport = FixedResolutionViewport(
@@ -102,10 +102,7 @@ class RoninGame extends FlameGame {
     katana = Katana(slicePool: sliceArcPool);
     await world.add(katana);
 
-    final startPos = Vector2(
-      GameConfig.worldWidth * 0.5,
-      GameConfig.worldHeight * 0.5,
-    );
+    final startPos = shrineWorld.playerSpawn.clone();
     player = RoninPlayer(
       position: startPos,
       m4: m4Rifle,
@@ -273,11 +270,7 @@ class RoninGame extends FlameGame {
 
   void spawnBoss() {
     bossSpawned = true;
-    final bx = (player.position.x + 120)
-        .clamp(GameConfig.tileSize * 2, GameConfig.worldWidth - GameConfig.tileSize * 2);
-    final by = (player.position.y - 60)
-        .clamp(GameConfig.tileSize * 2, GameConfig.worldHeight - GameConfig.tileSize * 2);
-    shrineBoss.spawn(Vector2(bx, by));
+    shrineBoss.spawn(shrineWorld.bossSpawn.clone());
     hudTick.value++;
   }
 
@@ -398,6 +391,10 @@ class RoninGame extends FlameGame {
     player.moveInput.setFrom(input);
   }
 
+  void setAimInput(Vector2 input) {
+    player.aimInput.setFrom(input);
+  }
+
   void setFiring(bool firing) {
     m4Rifle.isFiring = firing;
   }
@@ -407,8 +404,8 @@ class RoninGame extends FlameGame {
   }
 
   void triggerRifleMelee() {
-    if (!m4Rifle.triggerMelee(player.position, player.facing)) return;
-    final dir = player.facing;
+    if (!m4Rifle.triggerMelee(player.position, player.aimDir)) return;
+    final dir = player.aimDir;
     final zombies = zombieSpawner.zombies;
     const range2 = GameConfig.m4MeleeRange * GameConfig.m4MeleeRange;
     for (int i = 0; i < zombies.length; i++) {
@@ -426,7 +423,7 @@ class RoninGame extends FlameGame {
   }
 
   void triggerKatana() {
-    katana.swing(player.position, player.facing);
+    katana.swing(player.position, player.aimDir);
   }
 
   void triggerDodge() {
@@ -480,11 +477,9 @@ class RoninGame extends FlameGame {
     focusRemaining = 0;
 
     player.health = player.maxHealth;
-    player.position.setValues(
-      GameConfig.worldWidth * 0.5,
-      GameConfig.worldHeight * 0.5,
-    );
+    player.position.setFrom(shrineWorld.playerSpawn);
     player.moveInput.setZero();
+    player.aimInput.setZero();
 
     m4Rifle
       ..magSize = GameConfig.m4MagSize
@@ -535,7 +530,7 @@ class _WeaponFxLayer extends Component {
 
   @override
   void render(Canvas canvas) {
-    m4.renderWorldFx(canvas, player.position);
+    m4.renderWorldFx(canvas, player.position, player.aimDir);
     katana.renderSwingFx(canvas, player.position);
   }
 }

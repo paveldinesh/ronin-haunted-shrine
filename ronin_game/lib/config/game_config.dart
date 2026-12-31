@@ -3,28 +3,30 @@
 class GameConfig {
   GameConfig._();
 
-  // --- Viewport & Pixel Grid ---
-  static const double viewportWidth = 560.0;
-  static const double viewportHeight = 315.0;
-  static const double tileSize = 28.0;
-  static const double characterSize = 44.0;
+  // --- Viewport & Pixel Grid (matches v3 gameplay_config.json) ---
+  static const double viewportWidth = 480.0;
+  static const double viewportHeight = 270.0;
+  static const double tileSize = 32.0;
+  static const double characterSize = 32.0;
+  static const double zombieSize = 30.0;
+  static const double bossSize = 72.0;
 
-  // --- World ---
-  static const int worldTilesX = 48;
-  static const int worldTilesY = 48;
-  static double get worldWidth => worldTilesX * tileSize;
-  static double get worldHeight => worldTilesY * tileSize;
+  // --- World (matches isometric_shrine_map.json: 53x30, 1672x941) ---
+  static const int worldTilesX = 53;
+  static const int worldTilesY = 30;
+  static const double worldWidth = 1672.0;
+  static const double worldHeight = 941.0;
 
   // --- Camera ---
   static const double cameraFollowLerp = 8.0;
 
   // --- Player: Ronin ---
   static const double playerMaxHealth = 100.0;
-  static const double playerMoveSpeed = 115.0; // world px/s
+  static const double playerMoveSpeed = 105.0; // world px/s
   static const double joystickRadius = 46.0;
   static const double joystickDeadzone = 0.12;
 
-  // --- M4 Rifle ---
+  // --- M4 Rifle & Zomboid Aiming Mechanics ---
   static const int m4MagSize = 30;
   static const int m4StartingReserveAmmo = 150;
   static const double m4FireInterval = 0.11; // seconds between shots
@@ -32,7 +34,10 @@ class GameConfig {
   static const double m4BulletSpeed = 420.0;
   static const double m4BulletRange = 260.0;
   static const double m4Damage = 25.0;
-  static const double m4MeleeRange = 36.0;
+  static const double m4StationarySpreadRad = 0.02;
+  static const double m4MovingSpreadRad = 0.14;
+  static const double m4TurnBloomDuration = 0.45;
+  static const double m4MeleeRange = 32.0;
   static const double m4MeleeDamage = 20.0;
   static const double m4MeleeCooldown = 0.45;
 
@@ -55,13 +60,13 @@ class GameConfig {
   // --- Zombies & Difficulty ---
   static const double baseDifficulty = 1.0;
   static const double difficultyRampPerMinute = 0.35;
-  static const double zombieBaseSpeed = 42.0;
+  static const double zombieBaseSpeed = 40.0;
   static const double zombieBaseHealth = 50.0;
   static const double zombieBaseDamage = 12.0;
   static const double zombieAttackCooldown = 0.9;
-  static const double zombieAttackRange = 22.0;
-  static const double zombieSeparationRadius = 20.0;
-  static const double zombieSeparationForce = 65.0;
+  static const double zombieAttackRange = 18.0;
+  static const double zombieSeparationRadius = 16.0;
+  static const double zombieSeparationForce = 60.0;
   static const int maxActiveZombies = 100;
 
   // --- Drops & Pickups ---
@@ -89,6 +94,6 @@ class GameConfig {
   static const double bossBaseHealth = 1200.0;
 
   // --- Rain ---
-  static const int maxRainParticles = 140;
-  static const double rainRampDuration = 120.0;
+  static const int maxRainParticles = 110;
+  static const double rainRampDuration = 180.0;
 }

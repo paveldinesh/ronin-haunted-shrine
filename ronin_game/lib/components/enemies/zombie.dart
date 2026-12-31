@@ -3,15 +3,14 @@ import 'dart:ui';
 import 'package:flame/components.dart';
 import '../../config/game_config.dart';
 import '../../world/flow_field.dart';
+import '../sprites/directional_sheet.dart';
 
-/// Pooled Zombie Samurai enemy.
-/// Walks toward the player via the shared FlowField with separation steering,
-/// attacks at close range, and sorts by Y position.
-class Zombie extends SpriteComponent with HasGameReference {
+/// Pooled Zombie Samurai enemy with 8-direction walk animations.
+class Zombie extends SpriteAnimationComponent with HasGameReference {
   Zombie({required this.id})
       : super(
-          size: Vector2.all(GameConfig.characterSize),
-          anchor: Anchor.center,
+          size: Vector2.all(GameConfig.zombieSize),
+          anchor: const Anchor(0.5, 0.8125),
         );
 
   final int id;
@@ -22,9 +21,11 @@ class Zombie extends SpriteComponent with HasGameReference {
   double _attackCooldown = 0;
   double _hitFlashTimer = 0;
 
-  // Reusable scratch vectors to avoid per-frame allocations
   final Vector2 _flowDir = Vector2.zero();
   final Vector2 _sepForce = Vector2.zero();
+
+  List<SpriteAnimation>? _walkAnims;
+  int _dirRow = 0;
 
   static final Paint _normalPaint = Paint()..filterQuality = FilterQuality.none;
   static final Paint _flashPaint = Paint()
@@ -33,7 +34,14 @@ class Zombie extends SpriteComponent with HasGameReference {
 
   @override
   Future<void> onLoad() async {
-    sprite = await game.loadSprite('zombie_samurai_64px.png');
+    _walkAnims = await DirectionalSheet.load8Dir(
+      game,
+      'sprites/zombie/walk.png',
+      columns: 6,
+      frameSize: 64,
+      stepTime: 0.12,
+    );
+    animation = _walkAnims![0];
     paint = _normalPaint;
   }
 
@@ -55,7 +63,6 @@ class Zombie extends SpriteComponent with HasGameReference {
     active = false;
   }
 
-  /// Returns true if this hit killed the zombie.
   bool takeDamage(double dmg) {
     if (!active) return false;
     health -= dmg;
@@ -84,17 +91,14 @@ class Zombie extends SpriteComponent with HasGameReference {
       paint = _normalPaint;
     }
 
-    // 1. Sample shared flow field
     flowField.sampleDirection(position, _flowDir);
     if (_flowDir.length2 == 0) {
-      // Fallback direct line if on same tile as player
       _flowDir
         ..setFrom(playerPos)
         ..sub(position);
       if (_flowDir.length2 > 0) _flowDir.normalize();
     }
 
-    // 2. Separation steering to prevent stacking
     _sepForce.setZero();
     const sepR = GameConfig.zombieSeparationRadius;
     const sepR2 = sepR * sepR;
@@ -111,7 +115,6 @@ class Zombie extends SpriteComponent with HasGameReference {
       }
     }
 
-    // 3. Move & resolve obstacle tiles
     final vx = _flowDir.x * speed + _sepForce.x * GameConfig.zombieSeparationForce;
     final vy = _flowDir.y * speed + _sepForce.y * GameConfig.zombieSeparationForce;
 
@@ -124,22 +127,20 @@ class Zombie extends SpriteComponent with HasGameReference {
       position.y = nextY;
     }
 
-    // Flip sprite toward player
-    if (playerPos.x < position.x && scale.x > 0) {
-      scale.x = -1;
-    } else if (playerPos.x > position.x && scale.x < 0) {
-      scale.x = 1;
+    if (_walkAnims != null && _flowDir.length2 > 0) {
+      final row = DirectionalSheet.directionRow(_flowDir);
+      if (row != _dirRow) {
+        _dirRow = row;
+        animation = _walkAnims![row];
+      }
     }
 
-    // Clamp to world
-    final half = GameConfig.characterSize * 0.35;
+    final half = GameConfig.zombieSize * 0.4;
     position.x = position.x.clamp(half, GameConfig.worldWidth - half);
     position.y = position.y.clamp(half, GameConfig.worldHeight - half);
 
-    // Y-depth sort
     priority = position.y.toInt();
 
-    // 4. Close-range attack
     final dxP = playerPos.x - position.x;
     final dyP = playerPos.y - position.y;
     if (dxP * dxP + dyP * dyP <=

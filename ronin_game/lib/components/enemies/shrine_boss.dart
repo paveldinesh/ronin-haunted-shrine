@@ -3,17 +3,16 @@ import 'dart:ui';
 import 'package:flame/components.dart';
 import '../../config/game_config.dart';
 import '../../world/flow_field.dart';
+import '../sprites/directional_sheet.dart';
 
 enum BossPhase { phase1, phase2 }
 
-/// Level 5 multi-phase Shrine Boss.
-/// Phase 1: Heavy pursuit & melee slam.
-/// Phase 2 (<50% HP): Enraged speed, periodic lunge dash, and minion summons.
-class ShrineBoss extends SpriteComponent with HasGameReference {
+/// Level 5 multi-phase Shrine Boss with 8-direction sprite animations.
+class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
   ShrineBoss({required this.flowField})
       : super(
-          size: Vector2.all(68),
-          anchor: Anchor.center,
+          size: Vector2.all(GameConfig.bossSize),
+          anchor: const Anchor(0.5, 0.8125),
         );
 
   final FlowField flowField;
@@ -32,23 +31,31 @@ class ShrineBoss extends SpriteComponent with HasGameReference {
   final Vector2 _lungeDir = Vector2.zero();
   final Vector2 _moveDir = Vector2.zero();
 
-  static final Paint _phase1Paint = Paint()
-    ..filterQuality = FilterQuality.none
-    ..colorFilter = const ColorFilter.mode(Color(0x44B71C1C), BlendMode.srcATop);
+  List<SpriteAnimation>? _walkAnims;
+  int _dirRow = 0;
+
+  static final Paint _phase1Paint = Paint()..filterQuality = FilterQuality.none;
   static final Paint _phase2Paint = Paint()
     ..filterQuality = FilterQuality.none
-    ..colorFilter = const ColorFilter.mode(Color(0x88D50000), BlendMode.srcATop);
+    ..colorFilter = const ColorFilter.mode(Color(0x55D50000), BlendMode.srcATop);
   static final Paint _flashPaint = Paint()
     ..filterQuality = FilterQuality.none
     ..colorFilter = const ColorFilter.mode(Color(0xCCFFFFFF), BlendMode.srcATop);
   static final Paint _auraPaint = Paint()
-    ..color = const Color(0x33D50000)
+    ..color = const Color(0x44D50000)
     ..style = PaintingStyle.stroke
-    ..strokeWidth = 2.5;
+    ..strokeWidth = 2.0;
 
   @override
   Future<void> onLoad() async {
-    sprite = await game.loadSprite('zombie_samurai_64px.png');
+    _walkAnims = await DirectionalSheet.load8Dir(
+      game,
+      'sprites/boss/walk.png',
+      columns: 6,
+      frameSize: 96,
+      stepTime: 0.12,
+    );
+    animation = _walkAnims![0];
     paint = _phase1Paint;
   }
 
@@ -137,17 +144,19 @@ class ShrineBoss extends SpriteComponent with HasGameReference {
       _moveWithCollision(_moveDir.x * baseSpeed * worldDt, _moveDir.y * baseSpeed * worldDt);
     }
 
-    if (playerPos.x < position.x && scale.x > 0) {
-      scale.x = -1;
-    } else if (playerPos.x > position.x && scale.x < 0) {
-      scale.x = 1;
+    if (_walkAnims != null && _moveDir.length2 > 0) {
+      final row = DirectionalSheet.directionRow(_moveDir);
+      if (row != _dirRow) {
+        _dirRow = row;
+        animation = _walkAnims![row];
+      }
     }
 
     priority = position.y.toInt();
 
     final dxP = playerPos.x - position.x;
     final dyP = playerPos.y - position.y;
-    const hitRange = 32.0;
+    const hitRange = 28.0;
     if (dxP * dxP + dyP * dyP <= hitRange * hitRange && _attackCooldown <= 0) {
       _attackCooldown = isPhase2 ? 0.75 : 1.05;
       onAttackPlayer(isPhase2 ? 22.0 : 16.0);
@@ -171,7 +180,7 @@ class ShrineBoss extends SpriteComponent with HasGameReference {
   @override
   void render(Canvas canvas) {
     if (!active) return;
-    canvas.drawCircle(Offset(size.x * 0.5, size.y * 0.65), 34, _auraPaint);
+    canvas.drawCircle(Offset(size.x * 0.5, size.y * 0.75), 24, _auraPaint);
     super.render(canvas);
   }
 }

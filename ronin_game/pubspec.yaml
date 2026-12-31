@@ -63,6 +63,17 @@ flutter:
   assets:
     - assets/images/
     - assets/audio/
+    - assets/maps/
+    - assets/sprites/ronin/
+    - assets/sprites/zombie/
+    - assets/sprites/boss/
+    - assets/sprites/effects/
+    - assets/props/
+    - assets/tiles/
+    - assets/icons/
+    - assets/pickups/
+    - assets/ui/
+    - assets/animated_ui/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

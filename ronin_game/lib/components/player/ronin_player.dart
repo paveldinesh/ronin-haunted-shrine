@@ -1,20 +1,21 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
 import '../../config/game_config.dart';
 import '../../world/flow_field.dart';
+import '../sprites/directional_sheet.dart';
 import '../weapons/katana.dart';
 import '../weapons/m4_rifle.dart';
 
 enum DodgeState { none, sidestep, roll }
 
-enum RoninAnimState { idle, walk, run, jump, dash }
+enum RoninAnimState { idle, walk, fire, reload, butt, katana, sidestep, roll }
 
 /// The masterless samurai (Ronin) player component.
-/// Supports 8-direction movement, sidestep dodge, double-tap roll with i-frames,
-/// reload-cancel rules, and 5-row sprite-sheet animations (with static fallback).
-class RoninPlayer extends SpriteAnimationGroupComponent<RoninAnimState>
-    with HasGameReference {
+/// Uses independent movement + aim vectors (Project Zomboid aim-strafe style)
+/// and 8-direction sprite sheets from `assets/sprites/ronin/`.
+class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
   RoninPlayer({
     required super.position,
     required this.m4,
@@ -22,8 +23,7 @@ class RoninPlayer extends SpriteAnimationGroupComponent<RoninAnimState>
     required this.flowField,
   }) : super(
           size: Vector2.all(GameConfig.characterSize),
-          anchor: Anchor.center,
-          current: RoninAnimState.idle,
+          anchor: const Anchor(0.5, 0.8125),
         );
 
   final M4Rifle m4;
@@ -31,7 +31,9 @@ class RoninPlayer extends SpriteAnimationGroupComponent<RoninAnimState>
   final FlowField flowField;
 
   final Vector2 moveInput = Vector2.zero();
-  final Vector2 facing = Vector2(1, 0);
+  final Vector2 aimInput = Vector2.zero();
+  final Vector2 facing = Vector2(0, 1); // S
+  final Vector2 aimDir = Vector2(0, 1); // Independent aim vector
 
   double health = GameConfig.playerMaxHealth;
   double maxHealth = GameConfig.playerMaxHealth;
@@ -41,12 +43,16 @@ class RoninPlayer extends SpriteAnimationGroupComponent<RoninAnimState>
   // Dodge & Roll state
   DodgeState dodgeState = DodgeState.none;
   double _dodgeTimer = 0;
-  double _dodgeDuration = 0;
   double _dodgeSpeed = 0;
   double _dodgeCooldownTimer = 0;
   double _doubleTapTimer = 0;
   double _invincibilityTimer = 0;
   final Vector2 _dodgeDir = Vector2.zero();
+
+  // 8-direction animation bank: [state] -> list of 8 directional animations
+  Map<RoninAnimState, List<SpriteAnimation>>? _animBank;
+  RoninAnimState _currentState = RoninAnimState.idle;
+  int _currentDirRow = 0;
 
   bool get isDodging => dodgeState != DodgeState.none;
   bool get isInvincible => _invincibilityTimer > 0;
@@ -64,67 +70,71 @@ class RoninPlayer extends SpriteAnimationGroupComponent<RoninAnimState>
 
   @override
   Future<void> onLoad() async {
-    try {
-      final sheet = await game.images.load('player_ronin.png');
-      final cell = Vector2(192, 192);
-      animations = {
-        RoninAnimState.idle: SpriteAnimation.fromFrameData(
-          sheet,
-          SpriteAnimationData.sequenced(
-            amount: 5,
-            stepTime: 0.12,
-            textureSize: cell,
-            texturePosition: Vector2(0, 0),
-          ),
-        ),
-        RoninAnimState.walk: SpriteAnimation.fromFrameData(
-          sheet,
-          SpriteAnimationData.sequenced(
-            amount: 5,
-            stepTime: 0.10,
-            textureSize: cell,
-            texturePosition: Vector2(0, 192),
-          ),
-        ),
-        RoninAnimState.run: SpriteAnimation.fromFrameData(
-          sheet,
-          SpriteAnimationData.sequenced(
-            amount: 5,
-            stepTime: 0.08,
-            textureSize: cell,
-            texturePosition: Vector2(0, 384),
-          ),
-        ),
-        RoninAnimState.jump: SpriteAnimation.fromFrameData(
-          sheet,
-          SpriteAnimationData.sequenced(
-            amount: 5,
-            stepTime: 0.10,
-            textureSize: cell,
-            texturePosition: Vector2(0, 576),
-          ),
-        ),
-        RoninAnimState.dash: SpriteAnimation.fromFrameData(
-          sheet,
-          SpriteAnimationData.sequenced(
-            amount: 5,
-            stepTime: 0.06,
-            textureSize: cell,
-            texturePosition: Vector2(0, 768),
-          ),
-        ),
-      };
-    } catch (_) {
-      final fallback = await game.loadSprite('ronin_64px.png');
-      final staticAnim = SpriteAnimation.spriteList([fallback], stepTime: 1.0);
-      animations = {
-        RoninAnimState.idle: staticAnim,
-        RoninAnimState.walk: staticAnim,
-        RoninAnimState.run: staticAnim,
-        RoninAnimState.jump: staticAnim,
-        RoninAnimState.dash: staticAnim,
-      };
-    }
+    final fg = game;
+    _animBank = {
+      RoninAnimState.idle: await DirectionalSheet.load8Dir(
+        fg,
+        'sprites/ronin/m4_idle.png',
+        columns: 4,
+        frameSize: 64,
+        stepTime: 0.18,
+      ),
+      RoninAnimState.walk: await DirectionalSheet.load8Dir(
+        fg,
+        'sprites/ronin/m4_walk.png',
+        columns: 8,
+        frameSize: 64,
+        stepTime: 0.095,
+      ),
+      RoninAnimState.fire: await DirectionalSheet.load8Dir(
+        fg,
+        'sprites/ronin/fire.png',
+        columns: 4,
+        frameSize: 64,
+        stepTime: 0.075,
+      ),
+      RoninAnimState.reload: await DirectionalSheet.load8Dir(
+        fg,
+        'sprites/ronin/reload.png',
+        columns: 12,
+        frameSize: 64,
+        stepTime: 0.125,
+        loop: false,
+      ),
+      RoninAnimState.butt: await DirectionalSheet.load8Dir(
+        fg,
+        'sprites/ronin/butt.png',
+        columns: 6,
+        frameSize: 64,
+        stepTime: 0.065,
+        loop: false,
+      ),
+      RoninAnimState.katana: await DirectionalSheet.load8Dir(
+        fg,
+        'sprites/ronin/katana_swing.png',
+        columns: 8,
+        frameSize: 64,
+        stepTime: 0.075,
+        loop: false,
+      ),
+      RoninAnimState.sidestep: await DirectionalSheet.load8Dir(
+        fg,
+        'sprites/ronin/sidestep.png',
+        columns: 4,
+        frameSize: 64,
+        stepTime: 0.05,
+        loop: false,
+      ),
+      RoninAnimState.roll: await DirectionalSheet.load8Dir(
+        fg,
+        'sprites/ronin/roll.png',
+        columns: 8,
+        frameSize: 64,
+        stepTime: 0.0625,
+        loop: false,
+      ),
+    };
+    animation = _animBank![RoninAnimState.idle]![0];
     paint = _normalPaint;
   }
 
@@ -141,11 +151,9 @@ class RoninPlayer extends SpriteAnimationGroupComponent<RoninAnimState>
   bool triggerDodgeTap() {
     if (katana.isSwinging) return false;
 
-    // Double-tap upgrade into Roll
     if (_doubleTapTimer > 0 && dodgeState == DodgeState.sidestep) {
       _doubleTapTimer = 0;
       dodgeState = DodgeState.roll;
-      _dodgeDuration = GameConfig.rollDuration;
       _dodgeTimer = GameConfig.rollDuration;
       _dodgeSpeed =
           (GameConfig.rollDistanceTiles * GameConfig.tileSize) / GameConfig.rollDuration;
@@ -157,18 +165,16 @@ class RoninPlayer extends SpriteAnimationGroupComponent<RoninAnimState>
 
     if (_dodgeCooldownTimer > 0 || isDodging) return false;
 
-    // Determine direction: movement direction if moving, otherwise backward
     if (moveInput.length2 > 0) {
       _dodgeDir.setFrom(_snap8Way(moveInput));
     } else {
       _dodgeDir
-        ..setFrom(facing)
+        ..setFrom(aimDir)
         ..negate();
-      if (_dodgeDir.length2 == 0) _dodgeDir.setValues(-1, 0);
+      if (_dodgeDir.length2 == 0) _dodgeDir.setValues(0, 1);
     }
 
     dodgeState = DodgeState.sidestep;
-    _dodgeDuration = GameConfig.dodgeDuration;
     _dodgeTimer = GameConfig.dodgeDuration;
     _dodgeSpeed =
         (GameConfig.dodgeDistanceTiles * GameConfig.tileSize) / GameConfig.dodgeDuration;
@@ -202,12 +208,9 @@ class RoninPlayer extends SpriteAnimationGroupComponent<RoninAnimState>
       paint = _normalPaint;
     }
 
+    final bool isMoving = moveInput.length2 > 0 && !isDodging;
+
     if (isDodging) {
-      if (animations != null) {
-        current = dodgeState == DodgeState.roll
-            ? RoninAnimState.jump
-            : RoninAnimState.dash;
-      }
       final pDt = dt * speedMultiplier;
       _dodgeTimer -= pDt;
       _moveWithCollision(
@@ -215,52 +218,71 @@ class RoninPlayer extends SpriteAnimationGroupComponent<RoninAnimState>
         _dodgeDir.y * _dodgeSpeed * pDt,
       );
 
-      if (dodgeState == DodgeState.roll) {
-        final progress = 1.0 - (_dodgeTimer / _dodgeDuration).clamp(0.0, 1.0);
-        angle = (scale.x >= 0 ? 1 : -1) * progress * 6.283185307179586;
-      }
-
       if (_dodgeTimer <= 0) {
         dodgeState = DodgeState.none;
-        angle = 0;
       }
     } else if (moveInput.length2 > 0) {
-      if (animations != null) {
-        current = moveInput.length > 0.65
-            ? RoninAnimState.run
-            : RoninAnimState.walk;
-      }
-      // Movement stays enabled during reload
       final dir = _snap8Way(moveInput);
       facing.setFrom(dir);
-
-      if (dir.x < -0.1 && scale.x > 0) {
-        scale.x = -1;
-      } else if (dir.x > 0.1 && scale.x < 0) {
-        scale.x = 1;
-      }
 
       final speed = GameConfig.playerMoveSpeed *
           speedMultiplier *
           moveInput.length.clamp(0.0, 1.0);
       _moveWithCollision(dir.x * speed * dt, dir.y * speed * dt);
-    } else {
-      if (animations != null) {
-        current = RoninAnimState.idle;
-      }
     }
 
-    // Shooting & katana timing stay normal; reload uses speedMultiplier
+    // Independent aim vector (Zomboid aim-strafe): aimInput overrides facing
+    if (aimInput.length2 > 0.04) {
+      aimDir
+        ..setFrom(aimInput)
+        ..normalize();
+    } else if (moveInput.length2 > 0 && !m4.isFiring) {
+      aimDir.setFrom(facing);
+    }
+
     m4.updateWeapon(
       dt,
       origin: position,
-      facing: facing,
+      facing: aimDir,
+      isMoving: isMoving,
       reloadSpeedMultiplier: speedMultiplier,
     );
     katana.updateWeapon(dt);
 
-    // Depth sort priority based on Y position
+    _updateAnimationState(isMoving);
     priority = position.y.toInt();
+  }
+
+  void _updateAnimationState(bool isMoving) {
+    final bank = _animBank;
+    if (bank == null) return;
+
+    RoninAnimState nextState;
+    if (dodgeState == DodgeState.roll) {
+      nextState = RoninAnimState.roll;
+    } else if (dodgeState == DodgeState.sidestep) {
+      nextState = RoninAnimState.sidestep;
+    } else if (katana.isSwinging) {
+      nextState = RoninAnimState.katana;
+    } else if (m4.isReloading) {
+      nextState = RoninAnimState.reload;
+    } else if (m4.isFiring) {
+      nextState = RoninAnimState.fire;
+    } else if (isMoving) {
+      nextState = RoninAnimState.walk;
+    } else {
+      nextState = RoninAnimState.idle;
+    }
+
+    final dirVec = isDodging ? _dodgeDir : aimDir;
+    final dirRow = DirectionalSheet.directionRow(dirVec);
+
+    if (nextState != _currentState || dirRow != _currentDirRow) {
+      _currentState = nextState;
+      _currentDirRow = dirRow;
+      animation = bank[nextState]![dirRow];
+      animationTicker?.reset();
+    }
   }
 
   void _moveWithCollision(double dx, double dy) {
@@ -273,29 +295,16 @@ class RoninPlayer extends SpriteAnimationGroupComponent<RoninAnimState>
       position.y = nextY;
     }
 
-    final half = GameConfig.characterSize * 0.35;
+    final half = GameConfig.characterSize * 0.4;
     position.x = position.x.clamp(half, GameConfig.worldWidth - half);
     position.y = position.y.clamp(half, GameConfig.worldHeight - half);
   }
 
   Vector2 _snap8Way(Vector2 v) {
     if (v.length2 == 0) return Vector2.zero();
-    const step = 3.141592653589793 / 4.0;
-    final rad = _atan2(v.y, v.x);
+    const step = math.pi / 4.0;
+    final rad = math.atan2(v.y, v.x);
     final snappedRad = (rad / step).round() * step;
-    return Vector2(_cos(snappedRad), _sin(snappedRad));
-  }
-
-  double _atan2(double y, double x) =>
-      Vector2(x, y).screenAngle() - 1.5707963267948966;
-
-  double _cos(double rad) {
-    final v = Vector2(1, 0)..rotate(rad);
-    return v.x;
-  }
-
-  double _sin(double rad) {
-    final v = Vector2(1, 0)..rotate(rad);
-    return v.y;
+    return Vector2(math.cos(snappedRad), math.sin(snappedRad));
   }
 }
