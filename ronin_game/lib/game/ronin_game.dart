@@ -91,6 +91,20 @@ class RoninGame extends FlameGame {
   final ValueNotifier<int> hudTick = ValueNotifier<int>(0);
   double _hudSyncTimer = 0;
 
+  void _syncViewfinder() {
+    camera.viewfinder.position = Vector2(
+      cameraController.renderedPos.x,
+      cameraController.renderedPos.y,
+    );
+    if (isLoadedReady) {
+      shrineWorld.updateCullingBounds(
+        cameraController.logicalPos,
+        viewportWidth,
+        viewportHeight,
+      );
+    }
+  }
+
   @override
   void onGameResize(Vector2 size) {
     super.onGameResize(size);
@@ -109,7 +123,7 @@ class RoninGame extends FlameGame {
         );
         if (isLoadedReady) {
           cameraController.snapToTarget(player.cameraTarget);
-          camera.viewfinder.position.setFrom(cameraController.renderedPos);
+          _syncViewfinder();
         }
       }
     }
@@ -199,9 +213,9 @@ class RoninGame extends FlameGame {
       cameraController.viewportWidth = viewportWidth;
       cameraController.viewportHeight = viewportHeight;
       cameraController.snapToTarget(player.cameraTarget);
-      camera.viewfinder.position.setFrom(cameraController.renderedPos);
       camera.viewfinder.anchor = Anchor.center;
       isLoadedReady = true;
+      _syncViewfinder();
       hudTick.value++;
     } catch (e, st) {
       loadError = '$e';
@@ -258,8 +272,7 @@ class RoninGame extends FlameGame {
       shakeOffset: vfxSystem.shakeOffset,
     );
     final logCam = cameraController.logicalPos;
-    camera.viewfinder.position.setFrom(cameraController.renderedPos);
-    shrineWorld.updateCullingBounds(logCam, viewportWidth, viewportHeight);
+    _syncViewfinder();
 
     // World entities & effects run at worldDt (30% during Focus Mode)
     bulletPool.stepBullets(worldDt);
@@ -602,7 +615,7 @@ class RoninGame extends FlameGame {
         cameraController.mode == 'follow' ? 'sections' : 'follow';
     if (isLoadedReady) {
       cameraController.snapToTarget(player.cameraTarget);
-      camera.viewfinder.position.setFrom(cameraController.renderedPos);
+      _syncViewfinder();
     }
     hudTick.value++;
   }
@@ -683,7 +696,7 @@ class RoninGame extends FlameGame {
     player.moveInput.setZero();
     player.aimInput.setZero();
     cameraController.snapToTarget(player.cameraTarget);
-    camera.viewfinder.position.setFrom(cameraController.renderedPos);
+    _syncViewfinder();
 
     m4Rifle
       ..magSize = GameConfig.m4MagSize
