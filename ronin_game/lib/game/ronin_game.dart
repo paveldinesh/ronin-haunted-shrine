@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart';
 import '../components/effects/lantern_glow.dart';
 import '../components/effects/rain_system.dart';
 import '../components/effects/slice_arc.dart';
+import '../components/effects/vfx_system.dart';
 import '../components/enemies/shrine_boss.dart';
 import '../components/enemies/zombie_spawner.dart';
 import '../components/pickups/pickup.dart';
@@ -39,6 +40,7 @@ class RoninGame extends FlameGame {
   late final ShrineBoss shrineBoss;
   late final LanternGlowLayer lanternGlowLayer;
   late final RainSystem rainSystem;
+  final VfxSystem vfxSystem = VfxSystem();
 
   final math.Random _rng = math.Random();
   int kills = 0;
@@ -47,6 +49,8 @@ class RoninGame extends FlameGame {
   bool isStarted = false;
   bool isPaused = false;
   bool rainEnabled = true;
+  bool reduceFlashes = false;
+  double damageFlashOpacity = 0.0;
   int level = 1;
   double xp = 0;
   double xpToNextLevel = GameConfig.baseXpToLevel;
@@ -95,6 +99,7 @@ class RoninGame extends FlameGame {
     images.prefix = 'assets/';
     FlameAudio.audioCache.prefix = 'assets/audio/';
     spriteManifest = await SpriteManifest.load();
+    await vfxSystem.loadManifest(this);
 
     camera.viewport = FixedResolutionViewport(
       resolution: Vector2(viewportWidth, viewportHeight),
@@ -104,19 +109,21 @@ class RoninGame extends FlameGame {
     shrineWorld = ShrineWorld(flowField: flowField);
     await world.add(shrineWorld);
 
-    pickupPool = PickupPool();
+    await world.add(vfxSystem);
+
+    pickupPool = PickupPool(vfx: vfxSystem);
     await world.add(pickupPool);
 
     bulletPool = BulletPool();
     await world.add(bulletPool);
 
-    sliceArcPool = SliceArcPool();
+    sliceArcPool = SliceArcPool(vfx: vfxSystem);
     await world.add(sliceArcPool);
 
-    m4Rifle = M4Rifle(bulletPool: bulletPool);
+    m4Rifle = M4Rifle(bulletPool: bulletPool, vfx: vfxSystem);
     await world.add(m4Rifle);
 
-    katana = Katana(slicePool: sliceArcPool);
+    katana = Katana(slicePool: sliceArcPool, vfx: vfxSystem);
     await world.add(katana);
 
     final startPos = shrineWorld.playerSpawn.clone();
@@ -125,6 +132,12 @@ class RoninGame extends FlameGame {
       m4: m4Rifle,
       katana: katana,
       flowField: flowField,
+      vfx: vfxSystem,
+      onDamaged: () {
+        damageFlashOpacity = 0.85;
+        hudTick.value++;
+      },
+      isRainEnabled: () => rainEnabled,
     );
     await world.add(player);
 
@@ -157,6 +170,10 @@ class RoninGame extends FlameGame {
       return;
     }
 
+    if (damageFlashOpacity > 0) {
+      damageFlashOpacity = (damageFlashOpacity - dt * 4.0).clamp(0.0, 1.0);
+    }
+
     // Update Focus Mode timer & player speed multiplier
     if (isFocusActive) {
       focusRemaining -= dt;
@@ -164,6 +181,12 @@ class RoninGame extends FlameGame {
         isFocusActive = false;
         focusRemaining = 0;
         player.speedMultiplier = 1.0;
+        vfxSystem.spawn(
+          'focus/focus_exit',
+          position: player.position,
+          displaySize: 52,
+          priority: VfxPriority.focus,
+        );
         _playSfx('focus_end.wav');
         hudTick.value++;
       } else {
@@ -199,6 +222,15 @@ class RoninGame extends FlameGame {
       vpWidth: viewportWidth,
       vpHeight: viewportHeight,
     );
+    vfxSystem.step(
+      dt,
+      worldDt,
+      dt * player.speedMultiplier,
+      camCenter: camPos,
+      vpWidth: viewportWidth,
+      vpHeight: viewportHeight,
+    );
+    camPos.add(vfxSystem.shakeOffset);
 
     flowField.updateGoal(player.position);
     zombieSpawner.updateSpawner(
@@ -239,12 +271,30 @@ class RoninGame extends FlameGame {
     switch (type) {
       case PickupType.ammo:
         m4Rifle.reserveAmmo += amount.round();
+        vfxSystem.spawn(
+          'pickups/ammo_collect',
+          position: player.position,
+          displaySize: 24,
+          priority: VfxPriority.pickups,
+        );
       case PickupType.xp:
+        vfxSystem.spawn(
+          'pickups/xp_collect',
+          position: player.position,
+          displaySize: 24,
+          priority: VfxPriority.pickups,
+        );
         gainXp(amount);
       case PickupType.shrineBlade:
         hasShrineBlade = true;
         gameResult = GameResult.victory;
         m4Rifle.isFiring = false;
+        vfxSystem.spawn(
+          'pickups/special_collect',
+          position: player.position,
+          displaySize: 56,
+          priority: VfxPriority.focus,
+        );
     }
     hudTick.value++;
   }
@@ -260,6 +310,12 @@ class RoninGame extends FlameGame {
       isLevelUpOpen = true;
       m4Rifle.isFiring = false;
       player.moveInput.setZero();
+      vfxSystem.spawn(
+        'pickups/level_up',
+        position: player.position,
+        displaySize: 56,
+        priority: VfxPriority.focus,
+      );
     }
     hudTick.value++;
   }
@@ -351,6 +407,12 @@ class RoninGame extends FlameGame {
         final dy = b.position.y - z.position.y;
         if (dx * dx + dy * dy <= zombieHitR2) {
           b.deactivate();
+          vfxSystem.spawn(
+            'm4/enemy_impact',
+            position: Vector2(b.position.x, b.position.y - 4),
+            displaySize: 22,
+            priority: VfxPriority.playerCombat,
+          );
           if (z.takeDamage(b.damage)) {
             _onZombieKilled(z.position);
           }
@@ -382,6 +444,13 @@ class RoninGame extends FlameGame {
         final dy = arc.position.y - z.position.y;
         if (dx * dx + dy * dy <= hitR2) {
           arc.hitIds.add(z.id);
+          vfxSystem.spawn(
+            'katana/slice_impact',
+            position: Vector2(z.position.x, z.position.y - 6),
+            displaySize: 28,
+            angle: arc.angle,
+            priority: VfxPriority.playerCombat,
+          );
           if (z.takeDamage(arc.damage)) {
             _onZombieKilled(z.position);
           }
@@ -396,6 +465,12 @@ class RoninGame extends FlameGame {
     isFocusActive = true;
     focusRemaining = GameConfig.focusDuration;
     player.speedMultiplier = GameConfig.focusPlayerSpeedMultiplier;
+    vfxSystem.spawn(
+      'focus/focus_enter',
+      position: player.position,
+      displaySize: 64,
+      priority: VfxPriority.focus,
+    );
     _playSfx('focus_start.wav');
     hudTick.value++;
     return true;
@@ -455,6 +530,12 @@ class RoninGame extends FlameGame {
   void toggleRain() {
     rainEnabled = !rainEnabled;
     rainSystem.enabled = rainEnabled;
+    hudTick.value++;
+  }
+
+  void toggleReduceFlashes() {
+    reduceFlashes = !reduceFlashes;
+    vfxSystem.reduceFlashes = reduceFlashes;
     hudTick.value++;
   }
 
@@ -533,6 +614,8 @@ class RoninGame extends FlameGame {
     for (final p in pickupPool.pickups) {
       p.deactivate();
     }
+    vfxSystem.clearAll();
+    damageFlashOpacity = 0.0;
 
     flowField.updateGoal(player.position, force: true);
     hudTick.value++;

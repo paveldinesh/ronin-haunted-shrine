@@ -3,16 +3,18 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 import '../../config/game_config.dart';
+import '../effects/vfx_system.dart';
 import 'bullet_pool.dart';
 
 enum ReloadStage { none, magOut, magIn, boltRelease }
 
 /// M4 Rifle weapon component: 30-round mag, staged 1.5s reload, rifle-butt melee,
-/// and Project Zomboid-style movement/turn spread mechanics.
+/// Project Zomboid-style spread, and synchronized V4 VFX events.
 class M4Rifle extends Component {
-  M4Rifle({required this.bulletPool});
+  M4Rifle({required this.bulletPool, this.vfx});
 
   final BulletPool bulletPool;
+  final VfxSystem? vfx;
   final math.Random _rng = math.Random();
 
   int magSize = GameConfig.m4MagSize;
@@ -26,15 +28,15 @@ class M4Rifle extends Component {
 
   bool isFiring = false;
   double _fireTimer = 0;
+  int _shotCount = 0;
 
   bool isReloading = false;
   double _reloadTimer = 0;
+  int _reloadEventFlags = 0; // bitmask: 1=magOut, 2=magIn, 4=bolt
   ReloadStage reloadStage = ReloadStage.none;
 
   double _meleeCooldownTimer = 0;
   double _meleeFlashTimer = 0;
-  double _muzzleFlashTimer = 0;
-  double _turnBloomTimer = 0;
   final Vector2 _lastShotOrigin = Vector2.zero();
   final Vector2 _lastShotDir = Vector2(1, 0);
   final Vector2 _prevAimDir = Vector2(1, 0);
@@ -44,31 +46,12 @@ class M4Rifle extends Component {
 
   bool get canMelee => _meleeCooldownTimer <= 0;
   bool get isMeleeing => _meleeFlashTimer > 0;
-  List<Sprite>? _muzzleFrames;
-
-  @override
-  Future<void> onLoad() async {
-    final g = findGame();
-    if (g != null) {
-      try {
-        final img = await g.images.load('sprites/effects/muzzle_flash.png');
-        _muzzleFrames = List<Sprite>.generate(
-          4,
-          (i) => Sprite(
-            img,
-            srcPosition: Vector2(i * 64.0, 0),
-            srcSize: Vector2.all(64),
-          ),
-          growable: false,
-        );
-      } catch (_) {}
-    }
-  }
 
   void startReload() {
     if (isReloading || ammoInMag >= magSize || reserveAmmo <= 0) return;
     isReloading = true;
     _reloadTimer = 0;
+    _reloadEventFlags = 0;
     reloadStage = ReloadStage.magOut;
   }
 
@@ -76,10 +59,10 @@ class M4Rifle extends Component {
     if (!isReloading) return;
     isReloading = false;
     _reloadTimer = 0;
+    _reloadEventFlags = 0;
     reloadStage = ReloadStage.none;
   }
 
-  /// Triggers a short rifle-butt melee strike in front of [origin] along [facing].
   bool triggerMelee(Vector2 origin, Vector2 facing) {
     if (!canMelee) return false;
     _meleeCooldownTimer = GameConfig.m4MeleeCooldown;
@@ -87,6 +70,15 @@ class M4Rifle extends Component {
     _lastShotOrigin.setFrom(origin);
     _lastShotDir.setFrom(facing);
     if (_lastShotDir.length2 > 0) _lastShotDir.normalize();
+
+    vfx?.spawn(
+      'm4/rifle_butt',
+      position: Vector2(origin.x + _lastShotDir.x * 12, origin.y - 6 + _lastShotDir.y * 12),
+      displaySize: 32,
+      angle: math.atan2(_lastShotDir.y, _lastShotDir.x),
+      priority: VfxPriority.playerCombat,
+      usePlayerTime: true,
+    );
     return true;
   }
 
@@ -100,12 +92,10 @@ class M4Rifle extends Component {
     if (_fireTimer > 0) _fireTimer -= dt;
     if (_meleeCooldownTimer > 0) _meleeCooldownTimer -= dt;
     if (_meleeFlashTimer > 0) _meleeFlashTimer -= dt;
-    if (_muzzleFlashTimer > 0) _muzzleFlashTimer -= dt;
     if (_turnBloomTimer > 0) {
       _turnBloomTimer = (_turnBloomTimer - dt).clamp(0.0, GameConfig.m4TurnBloomDuration);
     }
 
-    // Zomboid turn-stability check: wide turns (>60 deg) add brief aim bloom
     if (facing.length2 > 0) {
       final dot = (_prevAimDir.x * facing.x + _prevAimDir.y * facing.y).clamp(-1.0, 1.0);
       if (dot < 0.5) {
@@ -116,6 +106,38 @@ class M4Rifle extends Component {
 
     if (isReloading) {
       _reloadTimer += dt * reloadSpeedMultiplier;
+      final ms = _reloadTimer * 1000.0;
+      if (ms >= 375 && (_reloadEventFlags & 1) == 0) {
+        _reloadEventFlags |= 1;
+        vfx?.spawn(
+          'm4/empty_magazine',
+          position: Vector2(origin.x, origin.y - 4),
+          displaySize: 20,
+          priority: VfxPriority.playerCombat,
+          usePlayerTime: true,
+        );
+      }
+      if (ms >= 750 && (_reloadEventFlags & 2) == 0) {
+        _reloadEventFlags |= 2;
+        vfx?.spawn(
+          'm4/mag_insert_glint',
+          position: Vector2(origin.x, origin.y - 6),
+          displaySize: 18,
+          priority: VfxPriority.playerCombat,
+          usePlayerTime: true,
+        );
+      }
+      if (ms >= 1125 && (_reloadEventFlags & 4) == 0) {
+        _reloadEventFlags |= 4;
+        vfx?.spawn(
+          'm4/bolt_release',
+          position: Vector2(origin.x + 4, origin.y - 8),
+          displaySize: 18,
+          priority: VfxPriority.playerCombat,
+          usePlayerTime: true,
+        );
+      }
+
       final p = reloadProgress;
       if (p < 0.34) {
         reloadStage = ReloadStage.magOut;
@@ -132,7 +154,15 @@ class M4Rifle extends Component {
         reserveAmmo -= loaded;
         isReloading = false;
         _reloadTimer = 0;
+        _reloadEventFlags = 0;
         reloadStage = ReloadStage.none;
+        vfx?.spawn(
+          'm4/reload_ready',
+          position: Vector2(origin.x, origin.y - 10),
+          displaySize: 22,
+          priority: VfxPriority.playerCombat,
+          usePlayerTime: true,
+        );
       }
       return;
     }
@@ -146,10 +176,12 @@ class M4Rifle extends Component {
     }
   }
 
+  double _turnBloomTimer = 0;
+
   void _fireShot(Vector2 origin, Vector2 facing, {required bool isMoving}) {
     ammoInMag--;
+    _shotCount++;
     _fireTimer = GameConfig.m4FireInterval;
-    _muzzleFlashTimer = 0.045;
 
     final dir = facing.clone();
     if (dir.length2 == 0) {
@@ -158,16 +190,13 @@ class M4Rifle extends Component {
       dir.normalize();
     }
 
-    // Zomboid-style spread: tight when stationary, wider when moving or mid-turn
     double spread = isMoving
         ? GameConfig.m4MovingSpreadRad
         : GameConfig.m4StationarySpreadRad;
     if (_turnBloomTimer > 0) {
       spread += 0.12 * (_turnBloomTimer / GameConfig.m4TurnBloomDuration);
     }
-    if (hasScope) {
-      spread *= 0.6;
-    }
+    if (hasScope) spread *= 0.6;
     final jitter = (_rng.nextDouble() * 2 - 1) * spread;
     dir.rotate(jitter);
 
@@ -184,76 +213,60 @@ class M4Rifle extends Component {
       damage: damage,
     );
 
+    final shotAngle = math.atan2(dir.y, dir.x);
+    final muzzlePos = Vector2(_lastShotOrigin.x, _lastShotOrigin.y - 6);
+    if (hasSuppressor) {
+      vfx?.spawn(
+        'm4/suppressor_flash',
+        position: muzzlePos,
+        displaySize: 18,
+        angle: shotAngle,
+        opacity: 0.55,
+        priority: VfxPriority.playerCombat,
+      );
+    } else {
+      vfx?.spawn(
+        'm4/muzzle_flash',
+        position: muzzlePos,
+        displaySize: 26,
+        angle: shotAngle,
+        priority: VfxPriority.playerCombat,
+      );
+    }
+
+    vfx?.spawn(
+      'm4/ejected_casing',
+      position: Vector2(origin.x, origin.y - 8),
+      displaySize: 18,
+      priority: VfxPriority.ambient,
+    );
+
+    if (_shotCount % 3 == 0) {
+      vfx?.spawn(
+        'm4/barrel_smoke',
+        position: muzzlePos,
+        displaySize: 22,
+        priority: VfxPriority.ambient,
+      );
+    }
+    vfx?.triggerShake(0.7, 0.045);
+
     if (ammoInMag == 0 && reserveAmmo > 0) {
       startReload();
     }
   }
 
-  static final Paint _muzzlePaint = Paint()..color = const Color(0xFFFFF59D);
   static final Paint _aimLinePaint = Paint()
     ..color = const Color(0x3380CBC4)
     ..strokeWidth = 1.0;
-  static final Paint _meleePaint = Paint()
-    ..color = const Color(0xCC80CBC4)
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 2.5;
-  static final Paint _magPaint = Paint()..color = const Color(0xFF90A4AE);
 
-  /// Renders world-space weapon FX (aim sightline, muzzle flash, rifle-butt arc, reload mag).
+  /// Renders subtle Zomboid-style aim sightline.
   void renderWorldFx(Canvas canvas, Vector2 playerPos, Vector2 aimDir) {
-    // Subtle Zomboid-style aim sightline
     if (aimDir.length2 > 0) {
       canvas.drawLine(
         Offset(playerPos.x + aimDir.x * 10, playerPos.y - 6 + aimDir.y * 10),
         Offset(playerPos.x + aimDir.x * 46, playerPos.y - 6 + aimDir.y * 46),
         _aimLinePaint,
-      );
-    }
-
-    if (_muzzleFlashTimer > 0) {
-      final frames = _muzzleFrames;
-      if (frames != null && frames.isNotEmpty) {
-        final idx = ((0.045 - _muzzleFlashTimer) / 0.012).floor().clamp(0, 3);
-        frames[idx].render(
-          canvas,
-          position: Vector2(_lastShotOrigin.x - 10, _lastShotOrigin.y - 14),
-          size: Vector2.all(20),
-          overridePaint: Paint()..filterQuality = FilterQuality.none,
-        );
-      } else {
-        canvas.drawCircle(
-          Offset(_lastShotOrigin.x, _lastShotOrigin.y - 4),
-          3.5,
-          _muzzlePaint,
-        );
-      }
-    }
-
-    if (_meleeFlashTimer > 0) {
-      final center = Offset(
-        playerPos.x + _lastShotDir.x * 12,
-        playerPos.y - 4 + _lastShotDir.y * 12,
-      );
-      canvas.drawCircle(center, GameConfig.m4MeleeRange * 0.45, _meleePaint);
-    }
-
-    if (isReloading) {
-      final p = reloadProgress;
-      double magOffsetY = 0;
-      if (reloadStage == ReloadStage.magOut) {
-        magOffsetY = (p / 0.34) * 7.0;
-      } else if (reloadStage == ReloadStage.magIn) {
-        magOffsetY = (1.0 - (p - 0.34) / 0.40) * 7.0;
-      } else {
-        magOffsetY = -1.5;
-      }
-      canvas.drawRect(
-        Rect.fromCenter(
-          center: Offset(playerPos.x + 5, playerPos.y - 2 + magOffsetY),
-          width: 2.5,
-          height: 5,
-        ),
-        _magPaint,
       );
     }
   }

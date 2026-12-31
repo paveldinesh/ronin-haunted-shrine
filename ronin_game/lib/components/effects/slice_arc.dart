@@ -3,11 +3,12 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 import '../../config/game_config.dart';
+import 'vfx_system.dart';
 
 /// A crescent-shaped katana slice arc that travels a fixed distance
 /// and damages enemies along a narrow line. Pooled to avoid allocations.
 class SliceArc extends PositionComponent {
-  SliceArc({required this.pool}) : super(size: Vector2(28, 28), anchor: Anchor.center);
+  SliceArc({required this.pool}) : super(size: Vector2(36, 36), anchor: Anchor.center);
 
   final SliceArcPool pool;
   bool active = false;
@@ -19,7 +20,9 @@ class SliceArc extends PositionComponent {
   double _animTime = 0;
   final Set<int> hitIds = <int>{};
 
-  static final Paint _spritePaint = Paint()..filterQuality = FilterQuality.none;
+  static final Paint _spritePaint = Paint()
+    ..filterQuality = FilterQuality.none
+    ..blendMode = BlendMode.plus;
   static final Paint _outerArcPaint = Paint()
     ..color = const Color(0xFF80CBC4)
     ..style = PaintingStyle.stroke
@@ -61,6 +64,13 @@ class SliceArc extends PositionComponent {
     priority = position.y.toInt() + 2;
 
     if (distanceTraveled >= maxDistance) {
+      pool.vfx?.spawn(
+        'katana/slice_end',
+        position: position,
+        displaySize: 32,
+        angle: angle,
+        priority: VfxPriority.playerCombat,
+      );
       deactivate();
     }
   }
@@ -83,7 +93,7 @@ class SliceArc extends PositionComponent {
     final fade = (1.0 - (distanceTraveled / maxDistance) * 0.45).clamp(0.0, 1.0);
     _outerArcPaint.color = Color.fromRGBO(128, 203, 196, fade);
     canvas.drawArc(
-      const Rect.fromLTWH(2, 2, 20, 24),
+      const Rect.fromLTWH(2, 2, 24, 30),
       -math.pi * 0.42,
       math.pi * 0.84,
       false,
@@ -94,9 +104,10 @@ class SliceArc extends PositionComponent {
 
 /// Pre-allocated pool of katana slice arcs.
 class SliceArcPool extends Component {
-  SliceArcPool({this.poolSize = 8});
+  SliceArcPool({this.poolSize = 8, this.vfx});
 
   final int poolSize;
+  final VfxSystem? vfx;
   late final List<SliceArc> _arcs;
   int _nextIndex = 0;
   List<Sprite>? frames;
@@ -108,13 +119,13 @@ class SliceArcPool extends Component {
     final g = findGame();
     if (g != null) {
       try {
-        final img = await g.images.load('sprites/effects/katana_slice.png');
+        final img = await g.images.load('vfx/katana/traveling_crescent.png');
         frames = List<Sprite>.generate(
           8,
           (i) => Sprite(
             img,
-            srcPosition: Vector2(i * 64.0, 0),
-            srcSize: Vector2.all(64),
+            srcPosition: Vector2(i * 96.0, 0),
+            srcSize: Vector2.all(96),
           ),
           growable: false,
         );

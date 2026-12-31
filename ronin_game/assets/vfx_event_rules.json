@@ -1,0 +1,196 @@
+{
+  "global": {
+    "maxWorldEffects": 120,
+    "maxHUD": 16,
+    "maxPooledRainParticles": 110,
+    "maxScreenShakePixels": 3,
+    "maxHitStopMs": 45,
+    "flashIntensitySetting": "vfxIntensity",
+    "screenShakeSetting": "screenShakeEnabled",
+    "rainSetting": "rainEnabled",
+    "reduceFlashesSetting": "reduceFlashes",
+    "priority": [
+      "player_damage",
+      "player_combat",
+      "focus",
+      "boss_telegraph",
+      "enemy_combat",
+      "pickups",
+      "ambient"
+    ],
+    "onPoolFull": "drop ambient first; never drop telegraphs"
+  },
+  "footstep": {
+    "emitOnlyOnFootContact": true,
+    "movementSpeedThreshold": 0.1,
+    "minimumIntervalMs": 110,
+    "wetVariantOnlyIfRainEnabled": true,
+    "origin": "actorFeet",
+    "avoidEveryFrame": true,
+    "enemyBudget": "nearest visible 16 zombies at most"
+  },
+  "actions": {
+    "m4.shot": {
+      "spawn": [
+        "m4/muzzle_flash",
+        "m4/ejected_casing"
+      ],
+      "optional": [
+        "m4/barrel_smoke",
+        "m4/recoil_air"
+      ],
+      "tracer": "m4/bullet_tracer",
+      "origin": "muzzle (tracer follows bullet); casing at weapon receiver",
+      "muzzleDisplaySizePx": 26,
+      "smokeEveryNthShot": 3,
+      "screenShakePx": 0.7,
+      "screenShakeMs": 45
+    },
+    "m4.shot.suppressed": {
+      "replace": "m4/muzzle_flash",
+      "with": "m4/suppressor_flash",
+      "opacity": 0.55
+    },
+    "m4.reload.magOut": {
+      "atMs": 375,
+      "spawn": [
+        "m4/empty_magazine"
+      ],
+      "origin": "magazine/hand"
+    },
+    "m4.reload.magIn": {
+      "atMs": 750,
+      "spawn": [
+        "m4/mag_insert_glint"
+      ],
+      "origin": "magazine/hand"
+    },
+    "m4.reload.bolt": {
+      "atMs": 1125,
+      "spawn": [
+        "m4/bolt_release"
+      ],
+      "origin": "receiver"
+    },
+    "m4.reload.complete": {
+      "atMs": 1500,
+      "spawn": [
+        "m4/reload_ready",
+        "ui/reload_complete"
+      ]
+    },
+    "katana.swing.active": {
+      "spawn": [
+        "katana/swing_arc"
+      ],
+      "origin": "sword hand or player + aim offset",
+      "arcDisplaySizePx": 60,
+      "spawnProjectileOnce": "katana/traveling_crescent",
+      "projectileDistanceTiles": 3,
+      "screenShakePx": 1.3,
+      "screenShakeMs": 70
+    },
+    "player.sidestep.start": {
+      "spawn": [
+        "movement/sidestep_trail"
+      ],
+      "direction": "movement or backward"
+    },
+    "player.roll.start": {
+      "spawn": [
+        "movement/dash_trail",
+        "movement/roll_dust"
+      ],
+      "emitAfterimagesAtWorldPositionsMs": [
+        0,
+        80,
+        160
+      ],
+      "weaponAfterimages": [
+        "movement/m4_afterimage",
+        "movement/katana_afterimage"
+      ],
+      "rollInvulnerableEffect": "movement/invulnerable_ring",
+      "stopAuraAtMs": 300
+    },
+    "player.roll.end": {
+      "spawn": [
+        "movement/roll_landing"
+      ]
+    },
+    "player.damage": {
+      "spawn": [
+        "combat/player_hit",
+        "ui/damage_border_ping"
+      ],
+      "overlay": "assets/vfx/ui/damage_vignette.png",
+      "overlayFadeMs": 220,
+      "screenShakePx": 2,
+      "screenShakeMs": 100,
+      "actorFlashMs": 70
+    },
+    "zombie.damage": {
+      "spawn": [
+        "combat/zombie_hit"
+      ],
+      "actorFlashMs": 55
+    },
+    "zombie.death": {
+      "spawn": [
+        "combat/zombie_death"
+      ],
+      "notes": "play alongside death pose, no persistent gore texture"
+    },
+    "focus.start": {
+      "spawn": [
+        "focus/focus_enter"
+      ],
+      "loop": "focus/focus_active",
+      "overlay": "assets/vfx/ui/focus_vignette.png",
+      "durationMs": 4000,
+      "timeDomain": "world effects slow to .3; player action effects follow player scale; UI full real time"
+    },
+    "focus.end": {
+      "spawn": [
+        "focus/focus_exit"
+      ],
+      "stop": [
+        "focus/focus_active"
+      ],
+      "overlayFadeMs": 160
+    },
+    "boss.telegraph": {
+      "loop": "boss/boss_warning",
+      "priority": "critical",
+      "duration": "from boss attack state; remove only when attack resolves/cancels"
+    },
+    "player.levelUp": {
+      "spawn": [
+        "pickups/level_up",
+        "ui/xp_level_ping"
+      ],
+      "pausePolicy": "render UI flash in real time; world pause respects gameplay"
+    },
+    "pickup.magnet.start": {
+      "spawn": [
+        "pickups/magnet_pull"
+      ],
+      "triggerOncePerPickup": true
+    },
+    "weather.rain.enabled": {
+      "streak": "assets/vfx/environment/rain_particle.png",
+      "minParticles": 20,
+      "maxParticles": 110,
+      "rampSeconds": 180,
+      "reusePool": true,
+      "groundImpactMaxPerSecond": 5,
+      "disabledStopsAndRecycles": true
+    },
+    "lantern.visible": {
+      "loop": "environment/lantern_glow",
+      "origin": "V3 lantern glow anchors",
+      "useAddBlend": true,
+      "cullOffscreen": true
+    }
+  }
+}

@@ -5,6 +5,7 @@ import 'package:flame/components.dart';
 import '../../config/game_config.dart';
 import '../../game/ronin_game.dart';
 import '../../world/flow_field.dart';
+import '../effects/vfx_system.dart';
 import '../sprites/directional_sheet.dart';
 import '../weapons/katana.dart';
 import '../weapons/m4_rifle.dart';
@@ -35,6 +36,9 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
     required this.m4,
     required this.katana,
     required this.flowField,
+    this.vfx,
+    this.onDamaged,
+    this.isRainEnabled,
   }) : super(
           size: Vector2.all(GameConfig.characterSize),
           anchor: const Anchor(0.5, 0.8125),
@@ -43,6 +47,9 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
   final M4Rifle m4;
   final Katana katana;
   final FlowField flowField;
+  final VfxSystem? vfx;
+  final VoidCallback? onDamaged;
+  final bool Function()? isRainEnabled;
 
   final Vector2 moveInput = Vector2.zero();
   final Vector2 aimInput = Vector2.zero();
@@ -61,6 +68,9 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
   double _dodgeCooldownTimer = 0;
   double _doubleTapTimer = 0;
   double _invincibilityTimer = 0;
+  double _footstepTimer = 0;
+  double _rollElapsed = 0;
+  int _afterimageMask = 0;
   final Vector2 _dodgeDir = Vector2.zero();
 
   Map<RoninAnimState, List<SpriteAnimation>>? _animBank;
@@ -157,6 +167,14 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
     if (isInvincible || health <= 0) return;
     health = (health - dmg).clamp(0.0, maxHealth);
     _hitFlashTimer = 0.14;
+    vfx?.spawn(
+      'combat/player_hit',
+      position: Vector2(position.x, position.y - 6),
+      displaySize: 28,
+      priority: VfxPriority.playerDamage,
+    );
+    vfx?.triggerShake(2.0, 0.10);
+    onDamaged?.call();
   }
 
   /// Handles a tap on the Dodge button:
@@ -170,11 +188,36 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
       _doubleTapTimer = 0;
       dodgeState = DodgeState.roll;
       _dodgeTimer = GameConfig.rollDuration;
+      _rollElapsed = 0;
+      _afterimageMask = 0;
       _dodgeSpeed =
           (GameConfig.rollDistanceTiles * GameConfig.tileSize) / GameConfig.rollDuration;
       _invincibilityTimer = GameConfig.rollInvincibilityDuration;
       _dodgeCooldownTimer = GameConfig.dodgeCooldown;
       m4.cancelReload();
+      vfx?.spawn(
+        'movement/dash_trail',
+        position: position,
+        displaySize: 36,
+        angle: math.atan2(_dodgeDir.y, _dodgeDir.x),
+        priority: VfxPriority.playerCombat,
+        usePlayerTime: true,
+      );
+      vfx?.spawn(
+        'movement/roll_dust',
+        position: position,
+        displaySize: 28,
+        priority: VfxPriority.ambient,
+        usePlayerTime: true,
+      );
+      vfx?.spawn(
+        'movement/invulnerable_ring',
+        position: Vector2(position.x, position.y - 4),
+        displaySize: 32,
+        priority: VfxPriority.playerCombat,
+        usePlayerTime: true,
+        durationSec: GameConfig.rollInvincibilityDuration,
+      );
       return true;
     }
 
@@ -196,6 +239,14 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
     _dodgeCooldownTimer = GameConfig.dodgeCooldown;
     _doubleTapTimer = GameConfig.dodgeDoubleTapWindow;
     m4.cancelReload();
+    vfx?.spawn(
+      'movement/sidestep_trail',
+      position: position,
+      displaySize: 28,
+      angle: math.atan2(_dodgeDir.y, _dodgeDir.x),
+      priority: VfxPriority.playerCombat,
+      usePlayerTime: true,
+    );
     return true;
   }
 
@@ -238,7 +289,58 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
         _dodgeDir.y * _dodgeSpeed * pDt,
       );
 
+      if (dodgeState == DodgeState.roll) {
+        _rollElapsed += pDt;
+        final ms = _rollElapsed * 1000.0;
+        final row = DirectionalSheet.directionRow(_dodgeDir);
+        if (ms >= 0 && (_afterimageMask & 1) == 0) {
+          _afterimageMask |= 1;
+          vfx?.spawn(
+            'movement/m4_afterimage',
+            position: position,
+            displaySize: GameConfig.characterSize,
+            row: row,
+            opacity: 0.55,
+            priority: VfxPriority.playerCombat,
+            usePlayerTime: true,
+          );
+        }
+        if (ms >= 80 && (_afterimageMask & 2) == 0) {
+          _afterimageMask |= 2;
+          vfx?.spawn(
+            'movement/m4_afterimage',
+            position: position,
+            displaySize: GameConfig.characterSize,
+            row: row,
+            opacity: 0.45,
+            priority: VfxPriority.playerCombat,
+            usePlayerTime: true,
+          );
+        }
+        if (ms >= 160 && (_afterimageMask & 4) == 0) {
+          _afterimageMask |= 4;
+          vfx?.spawn(
+            'movement/m4_afterimage',
+            position: position,
+            displaySize: GameConfig.characterSize,
+            row: row,
+            opacity: 0.35,
+            priority: VfxPriority.playerCombat,
+            usePlayerTime: true,
+          );
+        }
+      }
+
       if (_dodgeTimer <= 0) {
+        if (dodgeState == DodgeState.roll) {
+          vfx?.spawn(
+            'movement/roll_landing',
+            position: position,
+            displaySize: 24,
+            priority: VfxPriority.ambient,
+            usePlayerTime: true,
+          );
+        }
         dodgeState = DodgeState.none;
       }
     } else if (moveInput.length2 > 0) {
@@ -249,6 +351,19 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
           speedMultiplier *
           moveInput.length.clamp(0.0, 1.0);
       _moveWithCollision(dir.x * speed * dt, dir.y * speed * dt);
+
+      _footstepTimer -= dt * speedMultiplier;
+      if (_footstepTimer <= 0) {
+        _footstepTimer = 0.14;
+        final wet = isRainEnabled?.call() ?? false;
+        vfx?.spawn(
+          wet ? 'movement/wet_footstep' : 'movement/walk_footstep',
+          position: position,
+          displaySize: 18,
+          priority: VfxPriority.ambient,
+          usePlayerTime: true,
+        );
+      }
     }
 
     // Independent aim vector (Zomboid aim-strafe): aimInput overrides facing

@@ -1,0 +1,1461 @@
+{
+  "version": "1.0",
+  "compatibility": "Ronin V3 world and V4 animation upgrade",
+  "coordinateSystem": "east-facing directional assets at rotation=0; rotate by atan2(y,x). Render effects relative to feet, muzzle, sword tip or HUD as events specify. Do not multiply all effect sizes by character atlas scale automatically.",
+  "effects": {
+    "movement/contact_shadow": {
+      "path": "assets/vfx/movement/contact_shadow.png",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 6,
+      "rows": 1,
+      "frameDurationMs": 120,
+      "durationMs": 720,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_ground",
+      "blend": "normal",
+      "event": "actor.visible",
+      "maxActive": 128,
+      "notes": ""
+    },
+    "movement/idle_breath_aura": {
+      "path": "assets/vfx/movement/idle_breath_aura.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 150,
+      "durationMs": 1200,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_ground",
+      "blend": "normal",
+      "event": "player.idle.focusReady",
+      "maxActive": 1,
+      "notes": "Optional subtle aura only when focus ready; do not emit while ordinary idle."
+    },
+    "movement/walk_footstep": {
+      "path": "assets/vfx/movement/walk_footstep.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 6,
+      "rows": 1,
+      "frameDurationMs": 55,
+      "durationMs": 330,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_ground",
+      "blend": "normal",
+      "event": "actor.walk.footContact",
+      "maxActive": 30,
+      "notes": ""
+    },
+    "movement/run_footstep": {
+      "path": "assets/vfx/movement/run_footstep.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 7,
+      "rows": 1,
+      "frameDurationMs": 50,
+      "durationMs": 350,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_ground",
+      "blend": "normal",
+      "event": "player.run.footContact",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "movement/run_start": {
+      "path": "assets/vfx/movement/run_start.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 7,
+      "rows": 1,
+      "frameDurationMs": 45,
+      "durationMs": 315,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "east",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "player.run.start",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "movement/run_stop": {
+      "path": "assets/vfx/movement/run_stop.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 7,
+      "rows": 1,
+      "frameDurationMs": 55,
+      "durationMs": 385,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_ground",
+      "blend": "normal",
+      "event": "player.run.stop",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "movement/sidestep_trail": {
+      "path": "assets/vfx/movement/sidestep_trail.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "frameDurationMs": 35,
+      "durationMs": 210,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "east",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "player.sidestep.start",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "movement/dash_trail": {
+      "path": "assets/vfx/movement/dash_trail.png",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 9,
+      "rows": 1,
+      "frameDurationMs": 45,
+      "durationMs": 405,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "east",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "player.dodge.roll.start",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "movement/roll_dust": {
+      "path": "assets/vfx/movement/roll_dust.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 55,
+      "durationMs": 440,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_ground",
+      "blend": "normal",
+      "event": "player.roll.start",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "movement/roll_landing": {
+      "path": "assets/vfx/movement/roll_landing.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 6,
+      "rows": 1,
+      "frameDurationMs": 55,
+      "durationMs": 330,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_ground",
+      "blend": "normal",
+      "event": "player.roll.end",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "movement/invulnerable_ring": {
+      "path": "assets/vfx/movement/invulnerable_ring.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 1,
+      "frameDurationMs": 50,
+      "durationMs": 300,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_ground",
+      "blend": "normal",
+      "event": "player.roll.invulnerability",
+      "maxActive": 1,
+      "notes": ""
+    },
+    "movement/wet_footstep": {
+      "path": "assets/vfx/movement/wet_footstep.png",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 6,
+      "rows": 1,
+      "frameDurationMs": 60,
+      "durationMs": 360,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_ground",
+      "blend": "normal",
+      "event": "actor.footContact.rain",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "m4/muzzle_flash": {
+      "path": "assets/vfx/m4/muzzle_flash.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 5,
+      "rows": 1,
+      "frameDurationMs": 35,
+      "durationMs": 175,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "east",
+      "layer": "world_above",
+      "blend": "add",
+      "event": "m4.shot",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "m4/bullet_tracer": {
+      "path": "assets/vfx/m4/bullet_tracer.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 1,
+      "frameDurationMs": 30,
+      "durationMs": 120,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "east",
+      "layer": "world_above",
+      "blend": "add",
+      "event": "m4.bullet.visible",
+      "maxActive": 40,
+      "notes": ""
+    },
+    "m4/ejected_casing": {
+      "path": "assets/vfx/m4/ejected_casing.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 45,
+      "durationMs": 360,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "m4.shot",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "m4/barrel_smoke": {
+      "path": "assets/vfx/m4/barrel_smoke.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 9,
+      "rows": 1,
+      "frameDurationMs": 60,
+      "durationMs": 540,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "east",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "m4.shot.smoke",
+      "maxActive": 16,
+      "notes": ""
+    },
+    "m4/stone_impact": {
+      "path": "assets/vfx/m4/stone_impact.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 7,
+      "rows": 1,
+      "frameDurationMs": 50,
+      "durationMs": 350,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "m4.hit.wall",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "m4/enemy_impact": {
+      "path": "assets/vfx/m4/enemy_impact.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 7,
+      "rows": 1,
+      "frameDurationMs": 60,
+      "durationMs": 420,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "m4.hit.enemy",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "m4/empty_magazine": {
+      "path": "assets/vfx/m4/empty_magazine.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 65,
+      "durationMs": 520,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "m4.reload.magOut",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "m4/mag_insert_glint": {
+      "path": "assets/vfx/m4/mag_insert_glint.png",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 6,
+      "rows": 1,
+      "frameDurationMs": 45,
+      "durationMs": 270,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "m4.reload.magIn",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "m4/bolt_release": {
+      "path": "assets/vfx/m4/bolt_release.png",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 5,
+      "rows": 1,
+      "frameDurationMs": 35,
+      "durationMs": 175,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "m4.reload.bolt",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "m4/reload_ready": {
+      "path": "assets/vfx/m4/reload_ready.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 7,
+      "rows": 1,
+      "frameDurationMs": 60,
+      "durationMs": 420,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "m4.reload.complete",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "m4/dry_fire": {
+      "path": "assets/vfx/m4/dry_fire.png",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "frameDurationMs": 50,
+      "durationMs": 200,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "m4.empty",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "m4/rifle_butt": {
+      "path": "assets/vfx/m4/rifle_butt.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 7,
+      "rows": 1,
+      "frameDurationMs": 50,
+      "durationMs": 350,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "east",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "m4.butt.active",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "m4/recoil_air": {
+      "path": "assets/vfx/m4/recoil_air.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 5,
+      "rows": 1,
+      "frameDurationMs": 35,
+      "durationMs": 175,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "east",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "m4.shot.recoil",
+      "maxActive": 8,
+      "notes": "Optional subtle accent; character animation supplies recoil."
+    },
+    "m4/suppressor_flash": {
+      "path": "assets/vfx/m4/suppressor_flash.png",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 1,
+      "frameDurationMs": 30,
+      "durationMs": 120,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "east",
+      "layer": "world_above",
+      "blend": "add",
+      "event": "m4.shot.suppressed",
+      "maxActive": 24,
+      "notes": "Render at reduced opacity, not simultaneously with regular flash."
+    },
+    "katana/blade_glint": {
+      "path": "assets/vfx/katana/blade_glint.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 60,
+      "durationMs": 480,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "katana.draw",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "katana/swing_arc": {
+      "path": "assets/vfx/katana/swing_arc.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 55,
+      "durationMs": 440,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "east",
+      "layer": "world_above",
+      "blend": "add",
+      "event": "katana.swing.active",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "katana/traveling_crescent": {
+      "path": "assets/vfx/katana/traveling_crescent.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 65,
+      "durationMs": 520,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "east",
+      "layer": "world_above",
+      "blend": "add",
+      "event": "katana.slice.flight",
+      "maxActive": 5,
+      "notes": "Translate projectile in world for configured 3 tiles. Rotate to aim; animation never controls damage."
+    },
+    "katana/slice_impact": {
+      "path": "assets/vfx/katana/slice_impact.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 55,
+      "durationMs": 440,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "add",
+      "event": "katana.slice.hit",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "katana/slice_end": {
+      "path": "assets/vfx/katana/slice_end.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 7,
+      "rows": 1,
+      "frameDurationMs": 50,
+      "durationMs": 350,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "add",
+      "event": "katana.slice.expire",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "katana/weapon_switch": {
+      "path": "assets/vfx/katana/weapon_switch.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 6,
+      "rows": 1,
+      "frameDurationMs": 50,
+      "durationMs": 300,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "player.weaponSwitch.commit",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "katana/shrine_blade_arc": {
+      "path": "assets/vfx/katana/shrine_blade_arc.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 10,
+      "rows": 1,
+      "frameDurationMs": 55,
+      "durationMs": 550,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "east",
+      "layer": "world_above",
+      "blend": "add",
+      "event": "shrineBlade.swing.active",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "combat/player_hit": {
+      "path": "assets/vfx/combat/player_hit.png",
+      "frameWidth": 56,
+      "frameHeight": 56,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 65,
+      "durationMs": 520,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "player.damage",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "combat/damage_sparks": {
+      "path": "assets/vfx/combat/damage_sparks.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 6,
+      "rows": 1,
+      "frameDurationMs": 50,
+      "durationMs": 300,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "actor.hit.critical",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "combat/player_death": {
+      "path": "assets/vfx/combat/player_death.png",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 15,
+      "rows": 1,
+      "frameDurationMs": 75,
+      "durationMs": 1125,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "player.death",
+      "maxActive": 1,
+      "notes": ""
+    },
+    "combat/zombie_attack": {
+      "path": "assets/vfx/combat/zombie_attack.png",
+      "frameWidth": 56,
+      "frameHeight": 56,
+      "columns": 6,
+      "rows": 1,
+      "frameDurationMs": 50,
+      "durationMs": 300,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "east",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "zombie.attack.active",
+      "maxActive": 16,
+      "notes": ""
+    },
+    "combat/zombie_hit": {
+      "path": "assets/vfx/combat/zombie_hit.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 6,
+      "rows": 1,
+      "frameDurationMs": 55,
+      "durationMs": 330,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "zombie.damage",
+      "maxActive": 35,
+      "notes": ""
+    },
+    "combat/zombie_death": {
+      "path": "assets/vfx/combat/zombie_death.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 11,
+      "rows": 1,
+      "frameDurationMs": 65,
+      "durationMs": 715,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "zombie.death",
+      "maxActive": 25,
+      "notes": ""
+    },
+    "combat/zombie_spawn": {
+      "path": "assets/vfx/combat/zombie_spawn.png",
+      "frameWidth": 72,
+      "frameHeight": 72,
+      "columns": 10,
+      "rows": 1,
+      "frameDurationMs": 65,
+      "durationMs": 650,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_ground",
+      "blend": "normal",
+      "event": "zombie.spawn",
+      "maxActive": 14,
+      "notes": ""
+    },
+    "boss/boss_warning": {
+      "path": "assets/vfx/boss/boss_warning.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 12,
+      "rows": 1,
+      "frameDurationMs": 70,
+      "durationMs": 840,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_ground",
+      "blend": "normal",
+      "event": "boss.telegraph",
+      "maxActive": 3,
+      "notes": ""
+    },
+    "boss/boss_phase_shift": {
+      "path": "assets/vfx/boss/boss_phase_shift.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 14,
+      "rows": 1,
+      "frameDurationMs": 70,
+      "durationMs": 980,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "add",
+      "event": "boss.phaseShift",
+      "maxActive": 2,
+      "notes": ""
+    },
+    "boss/boss_slam": {
+      "path": "assets/vfx/boss/boss_slam.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 12,
+      "rows": 1,
+      "frameDurationMs": 55,
+      "durationMs": 660,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_ground",
+      "blend": "normal",
+      "event": "boss.slam.active",
+      "maxActive": 3,
+      "notes": ""
+    },
+    "boss/boss_death": {
+      "path": "assets/vfx/boss/boss_death.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 18,
+      "rows": 1,
+      "frameDurationMs": 75,
+      "durationMs": 1350,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "boss.death",
+      "maxActive": 1,
+      "notes": ""
+    },
+    "focus/focus_ready": {
+      "path": "assets/vfx/focus/focus_ready.png",
+      "frameWidth": 72,
+      "frameHeight": 72,
+      "columns": 12,
+      "rows": 1,
+      "frameDurationMs": 90,
+      "durationMs": 1080,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_ground",
+      "blend": "normal",
+      "event": "focus.ready",
+      "maxActive": 1,
+      "notes": ""
+    },
+    "focus/focus_enter": {
+      "path": "assets/vfx/focus/focus_enter.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 12,
+      "rows": 1,
+      "frameDurationMs": 60,
+      "durationMs": 720,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "add",
+      "event": "focus.start",
+      "maxActive": 1,
+      "notes": ""
+    },
+    "focus/focus_active": {
+      "path": "assets/vfx/focus/focus_active.png",
+      "frameWidth": 88,
+      "frameHeight": 88,
+      "columns": 12,
+      "rows": 1,
+      "frameDurationMs": 85,
+      "durationMs": 1020,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_ground",
+      "blend": "normal",
+      "event": "focus.active",
+      "maxActive": 1,
+      "notes": ""
+    },
+    "focus/focus_exit": {
+      "path": "assets/vfx/focus/focus_exit.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 10,
+      "rows": 1,
+      "frameDurationMs": 60,
+      "durationMs": 600,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "add",
+      "event": "focus.end",
+      "maxActive": 1,
+      "notes": ""
+    },
+    "focus/focus_kill_charge": {
+      "path": "assets/vfx/focus/focus_kill_charge.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 45,
+      "durationMs": 360,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "add",
+      "event": "focus.killCharge",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "pickups/ammo_glint": {
+      "path": "assets/vfx/pickups/ammo_glint.png",
+      "frameWidth": 40,
+      "frameHeight": 40,
+      "columns": 10,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "durationMs": 1000,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "pickup.ammo.visible",
+      "maxActive": 35,
+      "notes": ""
+    },
+    "pickups/xp_orb": {
+      "path": "assets/vfx/pickups/xp_orb.png",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 12,
+      "rows": 1,
+      "frameDurationMs": 80,
+      "durationMs": 960,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "add",
+      "event": "pickup.xp.visible",
+      "maxActive": 50,
+      "notes": ""
+    },
+    "pickups/ammo_collect": {
+      "path": "assets/vfx/pickups/ammo_collect.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 7,
+      "rows": 1,
+      "frameDurationMs": 50,
+      "durationMs": 350,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "pickup.ammo.collect",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "pickups/xp_collect": {
+      "path": "assets/vfx/pickups/xp_collect.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 7,
+      "rows": 1,
+      "frameDurationMs": 50,
+      "durationMs": 350,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "add",
+      "event": "pickup.xp.collect",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "pickups/magnet_pull": {
+      "path": "assets/vfx/pickups/magnet_pull.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 50,
+      "durationMs": 400,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "pickup.magnet.start",
+      "maxActive": 16,
+      "notes": ""
+    },
+    "pickups/special_drop_aura": {
+      "path": "assets/vfx/pickups/special_drop_aura.png",
+      "frameWidth": 80,
+      "frameHeight": 80,
+      "columns": 12,
+      "rows": 1,
+      "frameDurationMs": 85,
+      "durationMs": 1020,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_ground",
+      "blend": "normal",
+      "event": "pickup.special.visible",
+      "maxActive": 1,
+      "notes": ""
+    },
+    "pickups/special_collect": {
+      "path": "assets/vfx/pickups/special_collect.png",
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "columns": 14,
+      "rows": 1,
+      "frameDurationMs": 65,
+      "durationMs": 910,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "add",
+      "event": "pickup.special.collect",
+      "maxActive": 1,
+      "notes": ""
+    },
+    "pickups/level_up": {
+      "path": "assets/vfx/pickups/level_up.png",
+      "frameWidth": 112,
+      "frameHeight": 112,
+      "columns": 14,
+      "rows": 1,
+      "frameDurationMs": 65,
+      "durationMs": 910,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "add",
+      "event": "player.levelUp",
+      "maxActive": 1,
+      "notes": ""
+    },
+    "environment/rain_streaks": {
+      "path": "assets/vfx/environment/rain_streaks.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 60,
+      "durationMs": 480,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "weather",
+      "blend": "normal",
+      "event": "weather.rain.enabled",
+      "maxActive": 12,
+      "notes": ""
+    },
+    "environment/rain_impact": {
+      "path": "assets/vfx/environment/rain_impact.png",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 6,
+      "rows": 1,
+      "frameDurationMs": 65,
+      "durationMs": 390,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_ground",
+      "blend": "normal",
+      "event": "weather.rain.impact",
+      "maxActive": 18,
+      "notes": ""
+    },
+    "environment/lantern_glow": {
+      "path": "assets/vfx/environment/lantern_glow.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 12,
+      "rows": 1,
+      "frameDurationMs": 110,
+      "durationMs": 1320,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "add",
+      "event": "lantern.visible",
+      "maxActive": 12,
+      "notes": ""
+    },
+    "environment/mist_wisp": {
+      "path": "assets/vfx/environment/mist_wisp.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 12,
+      "rows": 1,
+      "frameDurationMs": 125,
+      "durationMs": 1500,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "weather.mist.visible",
+      "maxActive": 8,
+      "notes": ""
+    },
+    "environment/wind_leaves": {
+      "path": "assets/vfx/environment/wind_leaves.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 10,
+      "rows": 1,
+      "frameDurationMs": 100,
+      "durationMs": 1000,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "world_ground",
+      "blend": "normal",
+      "event": "weather.wind",
+      "maxActive": 6,
+      "notes": ""
+    },
+    "ui/button_press": {
+      "path": "assets/vfx/ui/button_press.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 6,
+      "rows": 1,
+      "frameDurationMs": 40,
+      "durationMs": 240,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "hud",
+      "blend": "normal",
+      "event": "hud.button.press",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "ui/button_ready": {
+      "path": "assets/vfx/ui/button_ready.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 12,
+      "rows": 1,
+      "frameDurationMs": 95,
+      "durationMs": 1140,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "hud",
+      "blend": "normal",
+      "event": "hud.action.ready",
+      "maxActive": 4,
+      "notes": ""
+    },
+    "ui/focus_ready_pulse": {
+      "path": "assets/vfx/ui/focus_ready_pulse.png",
+      "frameWidth": 56,
+      "frameHeight": 56,
+      "columns": 12,
+      "rows": 1,
+      "frameDurationMs": 85,
+      "durationMs": 1020,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "hud",
+      "blend": "normal",
+      "event": "hud.focus.ready",
+      "maxActive": 1,
+      "notes": ""
+    },
+    "ui/reload_complete": {
+      "path": "assets/vfx/ui/reload_complete.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 7,
+      "rows": 1,
+      "frameDurationMs": 55,
+      "durationMs": 385,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "hud",
+      "blend": "normal",
+      "event": "hud.reload.complete",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "ui/katana_ready": {
+      "path": "assets/vfx/ui/katana_ready.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 7,
+      "rows": 1,
+      "frameDurationMs": 60,
+      "durationMs": 420,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "hud",
+      "blend": "normal",
+      "event": "hud.katana.ready",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "ui/damage_border_ping": {
+      "path": "assets/vfx/ui/damage_border_ping.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 65,
+      "durationMs": 520,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "hud",
+      "blend": "normal",
+      "event": "hud.damage",
+      "maxActive": 1,
+      "notes": "Use with screen edge tint, not as full-screen ring."
+    },
+    "ui/xp_level_ping": {
+      "path": "assets/vfx/ui/xp_level_ping.png",
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "columns": 8,
+      "rows": 1,
+      "frameDurationMs": 70,
+      "durationMs": 560,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "orientation": "none",
+      "layer": "hud",
+      "blend": "normal",
+      "event": "hud.levelUp",
+      "maxActive": 24,
+      "notes": ""
+    },
+    "movement/m4_afterimage": {
+      "path": "assets/vfx/movement/m4_afterimage.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 45,
+      "durationMs": 270,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "orientation": "rows",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "player.dodge.afterimage",
+      "maxActive": 6,
+      "notes": "Place at past world-space player position, use 32px display canvas (same as actor), choose current weapon; optional alternative is tint snapshot of current frame in engine."
+    },
+    "movement/katana_afterimage": {
+      "path": "assets/vfx/movement/katana_afterimage.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 45,
+      "durationMs": 270,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "orientation": "rows",
+      "layer": "world_above",
+      "blend": "normal",
+      "event": "player.dodge.afterimage",
+      "maxActive": 6,
+      "notes": "Place at past world-space player position, use 32px display canvas (same as actor), choose current weapon; optional alternative is tint snapshot of current frame in engine."
+    }
+  },
+  "overlays": {
+    "focus": "assets/vfx/ui/focus_vignette.png",
+    "damage": "assets/vfx/ui/damage_vignette.png"
+  },
+  "particles": {
+    "rain": "assets/vfx/environment/rain_particle.png"
+  },
+  "technical": {
+    "worldEffectsUseWorldTime": true,
+    "hudUsesRealTime": true,
+    "alphaFades": true,
+    "collisionIndependent": true,
+    "poolingRequired": true
+  }
+}

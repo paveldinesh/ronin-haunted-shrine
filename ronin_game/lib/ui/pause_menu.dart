@@ -1,19 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Pause menu overlay with Resume, Rain toggle, Restart, and Main Menu.
+/// Pause menu overlay with Resume, Rain toggle, Reduce Flashes toggle, Restart, and Main Menu.
 class PauseMenu extends StatelessWidget {
   const PauseMenu({
     super.key,
     required this.rainEnabled,
+    required this.reduceFlashes,
     required this.onResume,
     required this.onToggleRain,
+    required this.onToggleReduceFlashes,
     required this.onRestart,
     required this.onMainMenu,
   });
 
   final bool rainEnabled;
+  final bool reduceFlashes;
   final VoidCallback onResume;
   final VoidCallback onToggleRain;
+  final VoidCallback onToggleReduceFlashes;
   final VoidCallback onRestart;
   final VoidCallback onMainMenu;
 
@@ -49,6 +53,12 @@ class PauseMenu extends StatelessWidget {
                 label: rainEnabled ? 'RAIN: ON' : 'RAIN: OFF',
                 color: const Color(0xFF143138),
                 onTap: onToggleRain,
+              ),
+              const SizedBox(height: 8),
+              _MenuBtn(
+                label: reduceFlashes ? 'REDUCE FLASHES: ON' : 'REDUCE FLASHES: OFF',
+                color: const Color(0xFF143138),
+                onTap: onToggleReduceFlashes,
               ),
               const SizedBox(height: 8),
               _MenuBtn(label: 'RESTART', color: const Color(0xFF263238), onTap: onRestart),

@@ -38,13 +38,19 @@ Future<void> main() async {
                 }
                 return Stack(
                   children: [
-                    FocusOverlay(active: game.isFocusActive),
+                    FocusOverlay(
+                      focusActive: game.isFocusActive,
+                      damageFlashOpacity: game.damageFlashOpacity,
+                      reduceFlashes: game.reduceFlashes,
+                    ),
                     HudOverlay(game: game),
                     if (game.isPaused)
                       PauseMenu(
                         rainEnabled: game.rainEnabled,
+                        reduceFlashes: game.reduceFlashes,
                         onResume: game.togglePause,
                         onToggleRain: game.toggleRain,
+                        onToggleReduceFlashes: game.toggleReduceFlashes,
                         onRestart: game.startRun,
                         onMainMenu: game.returnToMainMenu,
                       ),

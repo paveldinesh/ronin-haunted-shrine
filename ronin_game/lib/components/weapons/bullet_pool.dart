@@ -98,8 +98,11 @@ class BulletPool extends Component {
     final g = findGame();
     if (g != null) {
       try {
+        final img = await g.images.load('vfx/m4/bullet_tracer.png');
         tracerSprite = Sprite(
-          await g.images.load('sprites/effects/bullet_tracer.png'),
+          img,
+          srcPosition: Vector2.zero(),
+          srcSize: Vector2.all(64),
         );
       } catch (_) {}
     }

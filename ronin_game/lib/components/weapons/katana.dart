@@ -4,12 +4,14 @@ import 'dart:ui';
 import 'package:flame/components.dart';
 import '../../config/game_config.dart';
 import '../effects/slice_arc.dart';
+import '../effects/vfx_system.dart';
 
-/// Special Katana melee weapon: 1.5s cooldown, spawns a crescent SliceArc.
+/// Special Katana melee weapon: 1.5s cooldown, spawns a crescent SliceArc & VFX.
 class Katana extends Component {
-  Katana({required this.slicePool});
+  Katana({required this.slicePool, this.vfx});
 
   final SliceArcPool slicePool;
+  final VfxSystem? vfx;
 
   static const double swingDuration = 0.22;
 
@@ -23,7 +25,6 @@ class Katana extends Component {
   bool get isReady => _cooldownTimer <= 0;
   bool get isSwinging => _swingTimer > 0;
 
-  /// 0.0 when ready, 1.0 immediately after swing.
   double get cooldownProgress =>
       (_cooldownTimer / GameConfig.katanaCooldown).clamp(0.0, 1.0);
 
@@ -46,6 +47,16 @@ class Katana extends Component {
       distance: sliceDistanceTiles * GameConfig.tileSize,
       damage: damage,
     );
+
+    vfx?.spawn(
+      'katana/swing_arc',
+      position: Vector2(origin.x + _swingDir.x * 10, origin.y - 6 + _swingDir.y * 10),
+      displaySize: 60,
+      angle: math.atan2(_swingDir.y, _swingDir.x),
+      priority: VfxPriority.playerCombat,
+      usePlayerTime: true,
+    );
+    vfx?.triggerShake(1.3, 0.07);
     return true;
   }
 
@@ -58,27 +69,7 @@ class Katana extends Component {
     }
   }
 
-  static final Paint _slashPaint = Paint()
-    ..color = const Color(0xFFE0F7FA)
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 2.5
-    ..strokeCap = StrokeCap.round;
-
   void renderSwingFx(Canvas canvas, Vector2 playerPos) {
-    if (!isSwinging) return;
-    final baseAngle = math.atan2(_swingDir.y, _swingDir.x);
-    final t = 1.0 - (_swingTimer / swingDuration);
-    final startAngle = baseAngle - 0.9 + t * 0.4;
-    canvas.drawArc(
-      Rect.fromCenter(
-        center: Offset(playerPos.x, playerPos.y),
-        width: 34,
-        height: 34,
-      ),
-      startAngle,
-      1.3,
-      false,
-      _slashPaint,
-    );
+    // Handled by VfxSystem ('katana/swing_arc') to prevent overlapping old/new FX
   }
 }

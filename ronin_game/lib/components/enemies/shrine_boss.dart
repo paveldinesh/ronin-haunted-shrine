@@ -4,6 +4,7 @@ import 'package:flame/components.dart';
 import '../../config/game_config.dart';
 import '../../game/ronin_game.dart';
 import '../../world/flow_field.dart';
+import '../effects/vfx_system.dart';
 import '../sprites/directional_sheet.dart';
 
 enum BossPhase { phase1, phase2 }
@@ -52,9 +53,12 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
     ..style = PaintingStyle.stroke
     ..strokeWidth = 2.0;
 
+  VfxSystem? _vfx;
+
   @override
   Future<void> onLoad() async {
     final rg = game as RoninGame;
+    _vfx = rg.vfxSystem;
     final manifest = rg.spriteManifest;
     _animBank = {
       BossAnimState.idle: await DirectionalSheet.loadFromManifest(
@@ -119,9 +123,22 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
     if (health <= maxHealth * 0.5 && phase == BossPhase.phase1) {
       phase = BossPhase.phase2;
       _phaseShiftTimer = 0.8;
+      _vfx?.spawn(
+        'boss/boss_phase_shift',
+        position: position,
+        displaySize: 80,
+        priority: VfxPriority.bossTelegraph,
+      );
+      _vfx?.triggerShake(2.5, 0.14);
     }
     if (health <= 0) {
       active = false;
+      _vfx?.spawn(
+        'boss/boss_death',
+        position: position,
+        displaySize: 88,
+        priority: VfxPriority.bossTelegraph,
+      );
       return true;
     }
     return false;
@@ -156,6 +173,13 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
         _lungeCooldown = 4.0;
         _lungeTimer = 0.35;
         _attackAnimTimer = 0.5;
+        _vfx?.spawn(
+          'boss/boss_warning',
+          position: position,
+          displaySize: 64,
+          priority: VfxPriority.bossTelegraph,
+          durationSec: 0.45,
+        );
         _lungeDir
           ..setFrom(playerPos)
           ..sub(position);
@@ -191,6 +215,13 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
     if (dxP * dxP + dyP * dyP <= hitRange * hitRange && _attackCooldown <= 0) {
       _attackCooldown = isPhase2 ? 0.75 : 1.05;
       _attackAnimTimer = 0.5;
+      _vfx?.spawn(
+        'boss/boss_slam',
+        position: position,
+        displaySize: 72,
+        priority: VfxPriority.bossTelegraph,
+      );
+      _vfx?.triggerShake(2.0, 0.10);
       onAttackPlayer(isPhase2 ? 22.0 : 16.0);
     }
 

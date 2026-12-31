@@ -74,6 +74,15 @@ flutter:
     - assets/pickups/
     - assets/ui/
     - assets/animated_ui/
+    - assets/vfx/ui/
+    - assets/vfx/environment/
+    - assets/vfx/pickups/
+    - assets/vfx/focus/
+    - assets/vfx/boss/
+    - assets/vfx/combat/
+    - assets/vfx/katana/
+    - assets/vfx/m4/
+    - assets/vfx/movement/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

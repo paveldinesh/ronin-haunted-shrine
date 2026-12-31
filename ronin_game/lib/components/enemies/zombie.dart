@@ -5,6 +5,7 @@ import 'package:flame/components.dart';
 import '../../config/game_config.dart';
 import '../../game/ronin_game.dart';
 import '../../world/flow_field.dart';
+import '../effects/vfx_system.dart';
 import '../sprites/directional_sheet.dart';
 
 enum ZombieAnimState { idle, walk, attack, hit, death }
@@ -43,9 +44,12 @@ class Zombie extends SpriteAnimationComponent with HasGameReference {
 
   bool get isAlive => active && !_isDying;
 
+  VfxSystem? _vfx;
+
   @override
   Future<void> onLoad() async {
     final rg = game as RoninGame;
+    _vfx = rg.vfxSystem;
     final manifest = rg.spriteManifest;
     _animBank = {
       ZombieAnimState.idle: await DirectionalSheet.loadFromManifest(
@@ -95,6 +99,12 @@ class Zombie extends SpriteAnimationComponent with HasGameReference {
     priority = position.y.toInt();
     // Randomize animation starting phase so hordes don't step in lockstep
     animationTicker?.update(id * 0.13 + math.Random().nextDouble() * 0.5);
+    _vfx?.spawn(
+      'combat/zombie_spawn',
+      position: position,
+      displaySize: 28,
+      priority: VfxPriority.ambient,
+    );
   }
 
   void deactivate() {
@@ -110,8 +120,20 @@ class Zombie extends SpriteAnimationComponent with HasGameReference {
       _isDying = true;
       _dyingTimer = 1.0;
       _setAnim(ZombieAnimState.death, _dirRow);
+      _vfx?.spawn(
+        'combat/zombie_death',
+        position: Vector2(position.x, position.y - 4),
+        displaySize: 28,
+        priority: VfxPriority.enemyCombat,
+      );
       return true;
     }
+    _vfx?.spawn(
+      'combat/zombie_hit',
+      position: Vector2(position.x, position.y - 6),
+      displaySize: 22,
+      priority: VfxPriority.enemyCombat,
+    );
     return false;
   }
 
@@ -190,6 +212,12 @@ class Zombie extends SpriteAnimationComponent with HasGameReference {
         _attackCooldown <= 0) {
       _attackCooldown = GameConfig.zombieAttackCooldown;
       _attackAnimTimer = 0.55;
+      _vfx?.spawn(
+        'combat/zombie_attack',
+        position: Vector2((position.x + playerPos.x) * 0.5, (position.y + playerPos.y) * 0.5 - 4),
+        displaySize: 24,
+        priority: VfxPriority.enemyCombat,
+      );
       onAttackPlayer(GameConfig.zombieBaseDamage);
     }
 

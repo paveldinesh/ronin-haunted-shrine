@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 import '../../config/game_config.dart';
+import '../effects/vfx_system.dart';
 
 enum PickupType { ammo, xp, shrineBlade }
 
@@ -12,6 +13,7 @@ class Pickup extends PositionComponent {
 
   final PickupPool pool;
   bool active = false;
+  bool magnetTriggered = false;
   PickupType type = PickupType.ammo;
   double amount = 0;
 
@@ -28,6 +30,7 @@ class Pickup extends PositionComponent {
     position.setFrom(pos);
     type = pickupType;
     amount = value;
+    magnetTriggered = false;
     active = true;
     priority = position.y.toInt();
   }
@@ -64,9 +67,10 @@ class Pickup extends PositionComponent {
 
 /// Pre-allocated pool of pickups for zero-allocation drops.
 class PickupPool extends Component {
-  PickupPool({this.poolSize = 128});
+  PickupPool({this.poolSize = 128, this.vfx});
 
   final int poolSize;
+  final VfxSystem? vfx;
   late final List<Pickup> pickups;
   int _nextIndex = 0;
 
@@ -144,6 +148,15 @@ class PickupPool extends Component {
       }
 
       if (d2 <= magnetR2 && d2 > 0.001) {
+        if (!p.magnetTriggered) {
+          p.magnetTriggered = true;
+          vfx?.spawn(
+            'pickups/magnet_pull',
+            position: p.position,
+            displaySize: 22,
+            priority: VfxPriority.pickups,
+          );
+        }
         final invDist = 1.0 / math.sqrt(d2);
         final step = GameConfig.pickupMagnetSpeed * worldDt;
         p.position.x += dx * invDist * step;
