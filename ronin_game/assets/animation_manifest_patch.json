@@ -1,0 +1,701 @@
+{
+  "version": "4-motion-upgrade",
+  "applyTo": "V3 original sprite_manifest.json",
+  "directionOrder": [
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE",
+    "E",
+    "SE"
+  ],
+  "animations": {
+    "ronin/m4_idle": {
+      "path": "assets/sprites/ronin/m4_idle.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 12,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 100,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/m4_walk": {
+      "path": "assets/sprites/ronin/m4_walk.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 95,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [
+        "S",
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/m4_run_aim": {
+      "path": "assets/sprites/ronin/m4_run_aim.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 75,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [
+        "S",
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/m4_run_fire": {
+      "path": "assets/sprites/ronin/m4_run_fire.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 75,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [
+        "S",
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/fire": {
+      "path": "assets/sprites/ronin/fire.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 45,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/reload": {
+      "path": "assets/sprites/ronin/reload.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 12,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 125,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [
+        "S"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/butt": {
+      "path": "assets/sprites/ronin/butt.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 60,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [
+        "S"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/katana_idle": {
+      "path": "assets/sprites/ronin/katana_idle.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 12,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 100,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/katana_walk": {
+      "path": "assets/sprites/ronin/katana_walk.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 90,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/katana_run": {
+      "path": "assets/sprites/ronin/katana_run.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 75,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/katana_swing": {
+      "path": "assets/sprites/ronin/katana_swing.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 75,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/switch": {
+      "path": "assets/sprites/ronin/switch.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 60,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/sidestep": {
+      "path": "assets/sprites/ronin/sidestep.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 50,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/dash": {
+      "path": "assets/sprites/ronin/dash.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 10,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 45,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/roll": {
+      "path": "assets/sprites/ronin/roll.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 10,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 50,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [
+        "S"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/hit": {
+      "path": "assets/sprites/ronin/hit.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 10,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 60,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/death": {
+      "path": "assets/sprites/ronin/death.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 10,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 90,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "zombie/idle": {
+      "path": "assets/sprites/zombie/idle.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 12,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 130,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "zombie/walk": {
+      "path": "assets/sprites/zombie/walk.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 125,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "zombie/attack": {
+      "path": "assets/sprites/zombie/attack.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 85,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "zombie/hit": {
+      "path": "assets/sprites/zombie/hit.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 65,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "zombie/death": {
+      "path": "assets/sprites/zombie/death.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 10,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 100,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    }
+  },
+  "notes": {
+    "bow": "used only as idle motion reference; no bow weapon added",
+    "firing": "m4_run_fire is body movement/recoil; trigger existing muzzle flash on actual fire event, not loop frame",
+    "dash": "optional fast locomotion pose for existing sidestep/dodge; no new gameplay ability",
+    "focus": "keep V3 focus atlas",
+    "boss": "keep V3 boss atlases",
+    "sourceArt": "S/E generated keyframes; W mirrored E; all other directions provisional layered movement. Not all frames are uniquely hand-authored."
+  }
+}

@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 import '../../config/game_config.dart';
+import '../../game/ronin_game.dart';
 import '../../world/flow_field.dart';
 import '../sprites/directional_sheet.dart';
 import '../weapons/katana.dart';
@@ -10,11 +11,24 @@ import '../weapons/m4_rifle.dart';
 
 enum DodgeState { none, sidestep, roll }
 
-enum RoninAnimState { idle, walk, fire, reload, butt, katana, sidestep, roll }
+enum RoninAnimState {
+  idle,
+  walk,
+  runAim,
+  runFire,
+  fire,
+  reload,
+  butt,
+  katana,
+  dash,
+  roll,
+  hit,
+  death,
+}
 
 /// The masterless samurai (Ronin) player component.
 /// Uses independent movement + aim vectors (Project Zomboid aim-strafe style)
-/// and 8-direction sprite sheets from `assets/sprites/ronin/`.
+/// and V4 manifest-driven 8-direction sprite sheets.
 class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
   RoninPlayer({
     required super.position,
@@ -49,7 +63,6 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
   double _invincibilityTimer = 0;
   final Vector2 _dodgeDir = Vector2.zero();
 
-  // 8-direction animation bank: [state] -> list of 8 directional animations
   Map<RoninAnimState, List<SpriteAnimation>>? _animBank;
   RoninAnimState _currentState = RoninAnimState.idle;
   int _currentDirRow = 0;
@@ -67,71 +80,73 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
   static final Paint _iframePaint = Paint()
     ..filterQuality = FilterQuality.none
     ..colorFilter = const ColorFilter.mode(Color(0x8880CBC4), BlendMode.srcATop);
+  static final Paint _shadowPaint = Paint()..color = const Color(0x77040D10);
 
   @override
   Future<void> onLoad() async {
-    final fg = game;
+    final rg = game as RoninGame;
+    final manifest = rg.spriteManifest;
     _animBank = {
-      RoninAnimState.idle: await DirectionalSheet.load8Dir(
-        fg,
-        'sprites/ronin/m4_idle.png',
-        columns: 4,
-        frameSize: 64,
-        stepTime: 0.18,
+      RoninAnimState.idle: await DirectionalSheet.loadFromManifest(
+        rg,
+        manifest,
+        'ronin/m4_idle',
       ),
-      RoninAnimState.walk: await DirectionalSheet.load8Dir(
-        fg,
-        'sprites/ronin/m4_walk.png',
-        columns: 8,
-        frameSize: 64,
-        stepTime: 0.095,
+      RoninAnimState.walk: await DirectionalSheet.loadFromManifest(
+        rg,
+        manifest,
+        'ronin/m4_walk',
       ),
-      RoninAnimState.fire: await DirectionalSheet.load8Dir(
-        fg,
-        'sprites/ronin/fire.png',
-        columns: 4,
-        frameSize: 64,
-        stepTime: 0.075,
+      RoninAnimState.runAim: await DirectionalSheet.loadFromManifest(
+        rg,
+        manifest,
+        'ronin/m4_run_aim',
       ),
-      RoninAnimState.reload: await DirectionalSheet.load8Dir(
-        fg,
-        'sprites/ronin/reload.png',
-        columns: 12,
-        frameSize: 64,
-        stepTime: 0.125,
-        loop: false,
+      RoninAnimState.runFire: await DirectionalSheet.loadFromManifest(
+        rg,
+        manifest,
+        'ronin/m4_run_fire',
       ),
-      RoninAnimState.butt: await DirectionalSheet.load8Dir(
-        fg,
-        'sprites/ronin/butt.png',
-        columns: 6,
-        frameSize: 64,
-        stepTime: 0.065,
-        loop: false,
+      RoninAnimState.fire: await DirectionalSheet.loadFromManifest(
+        rg,
+        manifest,
+        'ronin/fire',
+        overrideLoop: true,
       ),
-      RoninAnimState.katana: await DirectionalSheet.load8Dir(
-        fg,
-        'sprites/ronin/katana_swing.png',
-        columns: 8,
-        frameSize: 64,
-        stepTime: 0.075,
-        loop: false,
+      RoninAnimState.reload: await DirectionalSheet.loadFromManifest(
+        rg,
+        manifest,
+        'ronin/reload',
       ),
-      RoninAnimState.sidestep: await DirectionalSheet.load8Dir(
-        fg,
-        'sprites/ronin/sidestep.png',
-        columns: 4,
-        frameSize: 64,
-        stepTime: 0.05,
-        loop: false,
+      RoninAnimState.butt: await DirectionalSheet.loadFromManifest(
+        rg,
+        manifest,
+        'ronin/butt',
       ),
-      RoninAnimState.roll: await DirectionalSheet.load8Dir(
-        fg,
-        'sprites/ronin/roll.png',
-        columns: 8,
-        frameSize: 64,
-        stepTime: 0.0625,
-        loop: false,
+      RoninAnimState.katana: await DirectionalSheet.loadFromManifest(
+        rg,
+        manifest,
+        'ronin/katana_swing',
+      ),
+      RoninAnimState.dash: await DirectionalSheet.loadFromManifest(
+        rg,
+        manifest,
+        'ronin/dash',
+      ),
+      RoninAnimState.roll: await DirectionalSheet.loadFromManifest(
+        rg,
+        manifest,
+        'ronin/roll',
+      ),
+      RoninAnimState.hit: await DirectionalSheet.loadFromManifest(
+        rg,
+        manifest,
+        'ronin/hit',
+      ),
+      RoninAnimState.death: await DirectionalSheet.loadFromManifest(
+        rg,
+        manifest,
+        'ronin/death',
       ),
     };
     animation = _animBank![RoninAnimState.idle]![0];
@@ -139,9 +154,9 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
   }
 
   void takeDamage(double dmg) {
-    if (isInvincible) return;
+    if (isInvincible || health <= 0) return;
     health = (health - dmg).clamp(0.0, maxHealth);
-    _hitFlashTimer = 0.12;
+    _hitFlashTimer = 0.14;
   }
 
   /// Handles a tap on the Dodge button:
@@ -149,7 +164,7 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
   /// - Double tap within 250ms: upgrades to a 2-tile roll (0.5s) with 0.3s i-frames.
   /// - Cancels reload, but never interrupts a katana swing in progress.
   bool triggerDodgeTap() {
-    if (katana.isSwinging) return false;
+    if (katana.isSwinging || health <= 0) return false;
 
     if (_doubleTapTimer > 0 && dodgeState == DodgeState.sidestep) {
       _doubleTapTimer = 0;
@@ -187,6 +202,11 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
   @override
   void update(double dt) {
     super.update(dt);
+
+    if (health <= 0) {
+      _updateAnimationState(false);
+      return;
+    }
 
     if (_dodgeCooldownTimer > 0) {
       _dodgeCooldownTimer =
@@ -258,10 +278,12 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
     if (bank == null) return;
 
     RoninAnimState nextState;
-    if (dodgeState == DodgeState.roll) {
+    if (health <= 0) {
+      nextState = RoninAnimState.death;
+    } else if (dodgeState == DodgeState.roll) {
       nextState = RoninAnimState.roll;
     } else if (dodgeState == DodgeState.sidestep) {
-      nextState = RoninAnimState.sidestep;
+      nextState = RoninAnimState.dash;
     } else if (katana.isSwinging) {
       nextState = RoninAnimState.katana;
     } else if (m4.isMeleeing) {
@@ -269,9 +291,11 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
     } else if (m4.isReloading) {
       nextState = RoninAnimState.reload;
     } else if (m4.isFiring) {
-      nextState = RoninAnimState.fire;
+      nextState = isMoving ? RoninAnimState.runFire : RoninAnimState.fire;
     } else if (isMoving) {
-      nextState = RoninAnimState.walk;
+      nextState = aimInput.length2 > 0.04
+          ? RoninAnimState.runAim
+          : RoninAnimState.walk;
     } else {
       nextState = RoninAnimState.idle;
     }
@@ -280,10 +304,19 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
     final dirRow = DirectionalSheet.directionRow(dirVec);
 
     if (nextState != _currentState || dirRow != _currentDirRow) {
+      final prevState = _currentState;
       _currentState = nextState;
       _currentDirRow = dirRow;
       animation = bank[nextState]![dirRow];
-      animationTicker?.reset();
+      if (nextState != prevState &&
+          (nextState == RoninAnimState.reload ||
+              nextState == RoninAnimState.butt ||
+              nextState == RoninAnimState.katana ||
+              nextState == RoninAnimState.dash ||
+              nextState == RoninAnimState.roll ||
+              nextState == RoninAnimState.death)) {
+        animationTicker?.reset();
+      }
     }
   }
 
@@ -301,8 +334,6 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
     position.x = position.x.clamp(half, GameConfig.worldWidth - half);
     position.y = position.y.clamp(half, GameConfig.worldHeight - half);
   }
-
-  static final Paint _shadowPaint = Paint()..color = const Color(0x77040D10);
 
   @override
   void render(Canvas canvas) {

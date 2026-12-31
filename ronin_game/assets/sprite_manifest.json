@@ -24,7 +24,7 @@
       "path": "assets/sprites/ronin/m4_idle.png",
       "frameWidth": 64,
       "frameHeight": 64,
-      "columns": 4,
+      "columns": 12,
       "rows": 8,
       "directions": [
         "S",
@@ -36,14 +36,18 @@
         "E",
         "SE"
       ],
-      "frameDurationMs": 180,
+      "frameDurationMs": 100,
       "loop": true,
       "anchor": [
         0.5,
         0.8125
       ],
-      "artSource": "generated directional concept poses normalized to pixel grid",
-      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+      "sourceKeyframeDirections": [],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
     },
     "ronin/m4_walk": {
       "path": "assets/sprites/ronin/m4_walk.png",
@@ -67,14 +71,22 @@
         0.5,
         0.8125
       ],
-      "artSource": "generated directional concept poses normalized to pixel grid",
-      "animationQuality": "South row uses generated action key poses; other directions provisional"
+      "sourceKeyframeDirections": [
+        "S",
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
     },
     "ronin/fire": {
       "path": "assets/sprites/ronin/fire.png",
       "frameWidth": 64,
       "frameHeight": 64,
-      "columns": 4,
+      "columns": 8,
       "rows": 8,
       "directions": [
         "S",
@@ -86,14 +98,21 @@
         "E",
         "SE"
       ],
-      "frameDurationMs": 75,
+      "frameDurationMs": 45,
       "loop": false,
       "anchor": [
         0.5,
         0.8125
       ],
-      "artSource": "generated directional concept poses normalized to pixel grid",
-      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+      "sourceKeyframeDirections": [
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
     },
     "ronin/reload": {
       "path": "assets/sprites/ronin/reload.png",
@@ -117,14 +136,20 @@
         0.5,
         0.8125
       ],
-      "artSource": "generated directional concept poses normalized to pixel grid",
-      "animationQuality": "South row uses generated action key poses; other directions provisional"
+      "sourceKeyframeDirections": [
+        "S"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
     },
     "ronin/butt": {
       "path": "assets/sprites/ronin/butt.png",
       "frameWidth": 64,
       "frameHeight": 64,
-      "columns": 6,
+      "columns": 8,
       "rows": 8,
       "directions": [
         "S",
@@ -136,20 +161,26 @@
         "E",
         "SE"
       ],
-      "frameDurationMs": 65,
+      "frameDurationMs": 60,
       "loop": false,
       "anchor": [
         0.5,
         0.8125
       ],
-      "artSource": "generated directional concept poses normalized to pixel grid",
-      "animationQuality": "South row uses generated action key poses; other directions provisional"
+      "sourceKeyframeDirections": [
+        "S"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
     },
     "ronin/katana_idle": {
       "path": "assets/sprites/ronin/katana_idle.png",
       "frameWidth": 64,
       "frameHeight": 64,
-      "columns": 4,
+      "columns": 12,
       "rows": 8,
       "directions": [
         "S",
@@ -161,14 +192,21 @@
         "E",
         "SE"
       ],
-      "frameDurationMs": 180,
+      "frameDurationMs": 100,
       "loop": true,
       "anchor": [
         0.5,
         0.8125
       ],
-      "artSource": "generated directional concept poses normalized to pixel grid",
-      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+      "sourceKeyframeDirections": [
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
     },
     "ronin/katana_walk": {
       "path": "assets/sprites/ronin/katana_walk.png",
@@ -186,14 +224,21 @@
         "E",
         "SE"
       ],
-      "frameDurationMs": 95,
+      "frameDurationMs": 90,
       "loop": true,
       "anchor": [
         0.5,
         0.8125
       ],
-      "artSource": "generated directional concept poses normalized to pixel grid",
-      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+      "sourceKeyframeDirections": [
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
     },
     "ronin/katana_swing": {
       "path": "assets/sprites/ronin/katana_swing.png",
@@ -217,14 +262,21 @@
         0.5,
         0.8125
       ],
-      "artSource": "generated directional concept poses normalized to pixel grid",
-      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+      "sourceKeyframeDirections": [
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
     },
     "ronin/switch": {
       "path": "assets/sprites/ronin/switch.png",
       "frameWidth": 64,
       "frameHeight": 64,
-      "columns": 6,
+      "columns": 8,
       "rows": 8,
       "directions": [
         "S",
@@ -236,14 +288,18 @@
         "E",
         "SE"
       ],
-      "frameDurationMs": 75,
+      "frameDurationMs": 60,
       "loop": false,
       "anchor": [
         0.5,
         0.8125
       ],
-      "artSource": "generated directional concept poses normalized to pixel grid",
-      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+      "sourceKeyframeDirections": [],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
     },
     "ronin/sidestep": {
       "path": "assets/sprites/ronin/sidestep.png",
@@ -267,14 +323,18 @@
         0.5,
         0.8125
       ],
-      "artSource": "generated directional concept poses normalized to pixel grid",
-      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+      "sourceKeyframeDirections": [],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
     },
     "ronin/roll": {
       "path": "assets/sprites/ronin/roll.png",
       "frameWidth": 64,
       "frameHeight": 64,
-      "columns": 8,
+      "columns": 10,
       "rows": 8,
       "directions": [
         "S",
@@ -286,20 +346,26 @@
         "E",
         "SE"
       ],
-      "frameDurationMs": 62.5,
+      "frameDurationMs": 50,
       "loop": false,
       "anchor": [
         0.5,
         0.8125
       ],
-      "artSource": "generated directional concept poses normalized to pixel grid",
-      "animationQuality": "South row uses generated action key poses; other directions provisional"
+      "sourceKeyframeDirections": [
+        "S"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
     },
     "ronin/hit": {
       "path": "assets/sprites/ronin/hit.png",
       "frameWidth": 64,
       "frameHeight": 64,
-      "columns": 3,
+      "columns": 10,
       "rows": 8,
       "directions": [
         "S",
@@ -311,20 +377,27 @@
         "E",
         "SE"
       ],
-      "frameDurationMs": 80,
+      "frameDurationMs": 60,
       "loop": false,
       "anchor": [
         0.5,
         0.8125
       ],
-      "artSource": "generated directional concept poses normalized to pixel grid",
-      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+      "sourceKeyframeDirections": [
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
     },
     "ronin/death": {
       "path": "assets/sprites/ronin/death.png",
       "frameWidth": 64,
       "frameHeight": 64,
-      "columns": 8,
+      "columns": 10,
       "rows": 8,
       "directions": [
         "S",
@@ -336,14 +409,18 @@
         "E",
         "SE"
       ],
-      "frameDurationMs": 110,
+      "frameDurationMs": 90,
       "loop": false,
       "anchor": [
         0.5,
         0.8125
       ],
-      "artSource": "generated directional concept poses normalized to pixel grid",
-      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+      "sourceKeyframeDirections": [],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
     },
     "ronin/focus": {
       "path": "assets/sprites/ronin/focus.png",
@@ -367,7 +444,7 @@
       "path": "assets/sprites/zombie/idle.png",
       "frameWidth": 64,
       "frameHeight": 64,
-      "columns": 4,
+      "columns": 12,
       "rows": 8,
       "directions": [
         "S",
@@ -379,92 +456,21 @@
         "E",
         "SE"
       ],
-      "frameDurationMs": 200,
+      "frameDurationMs": 130,
       "loop": true,
       "anchor": [
         0.5,
         0.8125
       ],
-      "artSource": "generated directional concept poses normalized to pixel grid",
-      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+      "sourceKeyframeDirections": [],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
     },
     "zombie/walk": {
       "path": "assets/sprites/zombie/walk.png",
-      "frameWidth": 64,
-      "frameHeight": 64,
-      "columns": 6,
-      "rows": 8,
-      "directions": [
-        "S",
-        "SW",
-        "W",
-        "NW",
-        "N",
-        "NE",
-        "E",
-        "SE"
-      ],
-      "frameDurationMs": 120,
-      "loop": true,
-      "anchor": [
-        0.5,
-        0.8125
-      ],
-      "artSource": "generated directional concept poses normalized to pixel grid",
-      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
-    },
-    "zombie/attack": {
-      "path": "assets/sprites/zombie/attack.png",
-      "frameWidth": 64,
-      "frameHeight": 64,
-      "columns": 6,
-      "rows": 8,
-      "directions": [
-        "S",
-        "SW",
-        "W",
-        "NW",
-        "N",
-        "NE",
-        "E",
-        "SE"
-      ],
-      "frameDurationMs": 110,
-      "loop": false,
-      "anchor": [
-        0.5,
-        0.8125
-      ],
-      "artSource": "generated directional concept poses normalized to pixel grid",
-      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
-    },
-    "zombie/hit": {
-      "path": "assets/sprites/zombie/hit.png",
-      "frameWidth": 64,
-      "frameHeight": 64,
-      "columns": 3,
-      "rows": 8,
-      "directions": [
-        "S",
-        "SW",
-        "W",
-        "NW",
-        "N",
-        "NE",
-        "E",
-        "SE"
-      ],
-      "frameDurationMs": 80,
-      "loop": false,
-      "anchor": [
-        0.5,
-        0.8125
-      ],
-      "artSource": "generated directional concept poses normalized to pixel grid",
-      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
-    },
-    "zombie/death": {
-      "path": "assets/sprites/zombie/death.png",
       "frameWidth": 64,
       "frameHeight": 64,
       "columns": 8,
@@ -479,14 +485,105 @@
         "E",
         "SE"
       ],
-      "frameDurationMs": 110,
+      "frameDurationMs": 125,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "zombie/attack": {
+      "path": "assets/sprites/zombie/attack.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 85,
       "loop": false,
       "anchor": [
         0.5,
         0.8125
       ],
-      "artSource": "generated directional concept poses normalized to pixel grid",
-      "animationQuality": "provisional procedural motion; replace with authored keyframes for final"
+      "sourceKeyframeDirections": [],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "zombie/hit": {
+      "path": "assets/sprites/zombie/hit.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 65,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "zombie/death": {
+      "path": "assets/sprites/zombie/death.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 10,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 100,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
     },
     "boss/idle": {
       "path": "assets/sprites/boss/idle.png",
@@ -796,6 +893,136 @@
       "anchor": [
         0.5,
         0.8125
+      ]
+    },
+    "ronin/m4_run_aim": {
+      "path": "assets/sprites/ronin/m4_run_aim.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 75,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [
+        "S",
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/m4_run_fire": {
+      "path": "assets/sprites/ronin/m4_run_fire.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 75,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [
+        "S",
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/katana_run": {
+      "path": "assets/sprites/ronin/katana_run.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 75,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
+      ]
+    },
+    "ronin/dash": {
+      "path": "assets/sprites/ronin/dash.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 10,
+      "rows": 8,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "frameDurationMs": 45,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8125
+      ],
+      "sourceKeyframeDirections": [
+        "W",
+        "E"
+      ],
+      "otherDirections": "directional pose-based layered motion, provisional",
+      "nativeSize": [
+        64,
+        64
       ]
     }
   },

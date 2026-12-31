@@ -13,6 +13,7 @@ import '../components/enemies/shrine_boss.dart';
 import '../components/enemies/zombie_spawner.dart';
 import '../components/pickups/pickup.dart';
 import '../components/player/ronin_player.dart';
+import '../components/sprites/directional_sheet.dart';
 import '../components/weapons/bullet_pool.dart';
 import '../components/weapons/katana.dart';
 import '../components/weapons/m4_rifle.dart';
@@ -25,6 +26,7 @@ enum GameResult { playing, victory, defeat }
 
 /// Main FlameGame coordinator for the Ronin Zombie game.
 class RoninGame extends FlameGame {
+  late final SpriteManifest spriteManifest;
   late final FlowField flowField;
   late final ShrineWorld shrineWorld;
   late final BulletPool bulletPool;
@@ -92,6 +94,7 @@ class RoninGame extends FlameGame {
   Future<void> onLoad() async {
     images.prefix = 'assets/';
     FlameAudio.audioCache.prefix = 'assets/audio/';
+    spriteManifest = await SpriteManifest.load();
 
     camera.viewport = FixedResolutionViewport(
       resolution: Vector2(viewportWidth, viewportHeight),

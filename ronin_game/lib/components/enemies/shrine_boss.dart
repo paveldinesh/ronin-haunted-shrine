@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 import '../../config/game_config.dart';
+import '../../game/ronin_game.dart';
 import '../../world/flow_field.dart';
 import '../sprites/directional_sheet.dart';
 
@@ -53,52 +54,38 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
 
   @override
   Future<void> onLoad() async {
+    final rg = game as RoninGame;
+    final manifest = rg.spriteManifest;
     _animBank = {
-      BossAnimState.idle: await DirectionalSheet.load8Dir(
-        game,
-        'sprites/boss/idle.png',
-        columns: 4,
-        frameSize: 96,
-        stepTime: 0.20,
+      BossAnimState.idle: await DirectionalSheet.loadFromManifest(
+        rg,
+        manifest,
+        'boss/idle',
       ),
-      BossAnimState.walk: await DirectionalSheet.load8Dir(
-        game,
-        'sprites/boss/walk.png',
-        columns: 6,
-        frameSize: 96,
-        stepTime: 0.12,
+      BossAnimState.walk: await DirectionalSheet.loadFromManifest(
+        rg,
+        manifest,
+        'boss/walk',
       ),
-      BossAnimState.attack: await DirectionalSheet.load8Dir(
-        game,
-        'sprites/boss/attack.png',
-        columns: 8,
-        frameSize: 96,
-        stepTime: 0.10,
-        loop: false,
+      BossAnimState.attack: await DirectionalSheet.loadFromManifest(
+        rg,
+        manifest,
+        'boss/attack',
       ),
-      BossAnimState.hit: await DirectionalSheet.load8Dir(
-        game,
-        'sprites/boss/hit.png',
-        columns: 3,
-        frameSize: 96,
-        stepTime: 0.08,
-        loop: false,
+      BossAnimState.hit: await DirectionalSheet.loadFromManifest(
+        rg,
+        manifest,
+        'boss/hit',
       ),
-      BossAnimState.phaseShift: await DirectionalSheet.load8Dir(
-        game,
-        'sprites/boss/phase_shift.png',
-        columns: 8,
-        frameSize: 96,
-        stepTime: 0.10,
-        loop: false,
+      BossAnimState.phaseShift: await DirectionalSheet.loadFromManifest(
+        rg,
+        manifest,
+        'boss/phase_shift',
       ),
-      BossAnimState.death: await DirectionalSheet.load8Dir(
-        game,
-        'sprites/boss/death.png',
-        columns: 8,
-        frameSize: 96,
-        stepTime: 0.13,
-        loop: false,
+      BossAnimState.death: await DirectionalSheet.loadFromManifest(
+        rg,
+        manifest,
+        'boss/death',
       ),
     };
     animation = _animBank![BossAnimState.walk]![0];
