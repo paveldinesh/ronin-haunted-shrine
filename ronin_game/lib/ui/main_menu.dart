@@ -34,14 +34,19 @@ class MainMenu extends StatefulWidget {
 class _MainMenuState extends State<MainMenu> {
   bool _showSettings = false;
   double _phase = 0;
+  Offset _pointerOffset = Offset.zero;
   Timer? _timer;
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(const Duration(milliseconds: 33), (_) {
+    _timer = Timer.periodic(const Duration(milliseconds: 16), (_) {
       if (!mounted || widget.reduceFlashes) return;
-      setState(() => _phase += 0.02);
+      setState(() {
+        _phase += 0.016;
+        // Smoothly ease pointer offset back toward center
+        _pointerOffset = Offset.lerp(_pointerOffset, Offset.zero, 0.04)!;
+      });
     });
   }
 
@@ -53,34 +58,55 @@ class _MainMenuState extends State<MainMenu> {
 
   @override
   Widget build(BuildContext context) {
-    final dx = widget.reduceFlashes ? 0.0 : math.sin(_phase) * 8.0;
+    final baseDx = widget.reduceFlashes
+        ? 0.0
+        : math.sin(_phase) * 18.0 + _pointerOffset.dx;
+    final baseDy = widget.reduceFlashes
+        ? 0.0
+        : math.cos(_phase * 0.7) * 5.0 + _pointerOffset.dy;
 
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        // 3-layer parallax background (sky -> shrine -> foreground)
-        _ParallaxLayer(
-          path: 'assets/menu/menu_bg_sky.png',
-          offsetX: dx * 0.25,
-        ),
-        _ParallaxLayer(
-          path: 'assets/menu/menu_bg_shrine.png',
-          offsetX: dx * 0.6,
-        ),
-        _ParallaxLayer(
-          path: 'assets/menu/menu_bg_foreground.png',
-          offsetX: dx,
-        ),
-        Container(color: const Color(0x44050E12)),
-        SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-              child: _showSettings ? _buildSettings() : _buildMain(),
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onPanUpdate: widget.reduceFlashes
+          ? null
+          : (d) {
+              setState(() {
+                _pointerOffset = Offset(
+                  (_pointerOffset.dx + d.delta.dx * 0.35).clamp(-22.0, 22.0),
+                  (_pointerOffset.dy + d.delta.dy * 0.25).clamp(-10.0, 10.0),
+                );
+              });
+            },
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          // 3-layer parallax background (sky -> shrine -> foreground)
+          _ParallaxLayer(
+            path: 'assets/menu/menu_bg_sky.png',
+            offsetX: baseDx * 0.2,
+            offsetY: baseDy * 0.2,
+          ),
+          _ParallaxLayer(
+            path: 'assets/menu/menu_bg_shrine.png',
+            offsetX: baseDx * 0.55,
+            offsetY: baseDy * 0.55,
+          ),
+          _ParallaxLayer(
+            path: 'assets/menu/menu_bg_foreground.png',
+            offsetX: baseDx,
+            offsetY: baseDy,
+          ),
+          Container(color: const Color(0x44050E12)),
+          SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                child: _showSettings ? _buildSettings() : _buildMain(),
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -214,17 +240,22 @@ class _MainMenuState extends State<MainMenu> {
 }
 
 class _ParallaxLayer extends StatelessWidget {
-  const _ParallaxLayer({required this.path, required this.offsetX});
+  const _ParallaxLayer({
+    required this.path,
+    required this.offsetX,
+    required this.offsetY,
+  });
 
   final String path;
   final double offsetX;
+  final double offsetY;
 
   @override
   Widget build(BuildContext context) {
     return Transform.translate(
-      offset: Offset(offsetX, 0),
+      offset: Offset(offsetX, offsetY),
       child: Transform.scale(
-        scale: 1.06,
+        scale: 1.12,
         child: Image.asset(
           path,
           fit: BoxFit.cover,
