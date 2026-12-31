@@ -79,15 +79,21 @@ class LevelUpMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       color: const Color(0xCC071317),
-      child: Center(
-        child: Container(
-          constraints: const BoxConstraints(maxWidth: 560),
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: const Color(0xEE0E2329),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0xFF4DB6AC), width: 2),
-          ),
+      child: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(14),
+            child: Container(
+              constraints: const BoxConstraints(maxWidth: 560),
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                image: const DecorationImage(
+                  image: AssetImage('assets/panels/level_up_panel.png'),
+                  fit: BoxFit.fill,
+                  filterQuality: FilterQuality.none,
+                ),
+                borderRadius: BorderRadius.circular(10),
+              ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -114,9 +120,12 @@ class LevelUpMenu extends StatelessWidget {
                         child: Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF143138),
+                            image: const DecorationImage(
+                              image: AssetImage('assets/panels/level_up_card_normal.png'),
+                              fit: BoxFit.fill,
+                              filterQuality: FilterQuality.none,
+                            ),
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: opt.accent, width: 1.5),
                           ),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
@@ -159,6 +168,8 @@ class LevelUpMenu extends StatelessWidget {
           ),
         ),
       ),
+    ),
+    ),
     );
   }
 }

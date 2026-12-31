@@ -48,6 +48,7 @@ class RoninGame extends FlameGame {
   // Progression & Boss state
   bool isStarted = false;
   bool isPaused = false;
+  bool hasSavedRun = false;
   bool rainEnabled = true;
   bool reduceFlashes = false;
   double damageFlashOpacity = 0.0;
@@ -84,13 +85,17 @@ class RoninGame extends FlameGame {
   void onGameResize(Vector2 size) {
     super.onGameResize(size);
     if (size.y > 0 && size.x > 0) {
-      viewportHeight = GameConfig.viewportHeight;
-      viewportWidth = (viewportHeight * (size.x / size.y))
+      final nextH = GameConfig.viewportHeight;
+      final nextW = (nextH * (size.x / size.y))
           .roundToDouble()
           .clamp(GameConfig.viewportWidth, 760.0);
-      camera.viewport = FixedResolutionViewport(
-        resolution: Vector2(viewportWidth, viewportHeight),
-      );
+      if (nextW != viewportWidth || nextH != viewportHeight) {
+        viewportHeight = nextH;
+        viewportWidth = nextW;
+        camera.viewport = FixedResolutionViewport(
+          resolution: Vector2(viewportWidth, viewportHeight),
+        );
+      }
     }
   }
 
@@ -543,6 +548,14 @@ class RoninGame extends FlameGame {
     restartRun();
     isStarted = true;
     isPaused = false;
+    hasSavedRun = true;
+    hudTick.value++;
+  }
+
+  void continueRun() {
+    if (!hasSavedRun || gameResult != GameResult.playing) return;
+    isStarted = true;
+    isPaused = false;
     hudTick.value++;
   }
 
@@ -557,9 +570,10 @@ class RoninGame extends FlameGame {
   }
 
   void returnToMainMenu() {
-    restartRun();
     isStarted = false;
     isPaused = false;
+    m4Rifle.isFiring = false;
+    player.moveInput.setZero();
     hudTick.value++;
   }
 

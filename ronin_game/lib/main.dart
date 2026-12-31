@@ -32,8 +32,12 @@ Future<void> main() async {
                 if (!game.isStarted) {
                   return MainMenu(
                     rainEnabled: game.rainEnabled,
+                    reduceFlashes: game.reduceFlashes,
+                    hasActiveRun: game.hasSavedRun && game.gameResult == GameResult.playing,
                     onStart: game.startRun,
+                    onContinue: game.continueRun,
                     onToggleRain: game.toggleRain,
+                    onToggleReduceFlashes: game.toggleReduceFlashes,
                   );
                 }
                 return Stack(

@@ -2,7 +2,7 @@ import 'package:flame/components.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../config/game_config.dart';
 
-/// Left-side on-screen virtual joystick for 8-direction movement.
+/// Left-side on-screen virtual joystick using V4/Menu UI pixel-art graphics.
 class JoystickPad extends StatefulWidget {
   const JoystickPad({super.key, required this.onChanged});
 
@@ -44,34 +44,38 @@ class _JoystickPadState extends State<JoystickPad> {
   @override
   Widget build(BuildContext context) {
     const size = GameConfig.joystickRadius * 2;
-    const knobSize = 36.0;
+    const knobSize = 38.0;
 
     return GestureDetector(
       onPanStart: (d) => _updateInput(d.localPosition),
       onPanUpdate: (d) => _updateInput(d.localPosition),
       onPanEnd: (_) => _resetInput(),
       onPanCancel: _resetInput,
-      child: Container(
+      child: SizedBox(
         width: size,
         height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: const Color(0x33143138),
-          border: Border.all(color: const Color(0x6680CBC4), width: 2),
-        ),
-        child: Center(
-          child: Transform.translate(
-            offset: _knobOffset,
-            child: Container(
-              width: knobSize,
-              height: knobSize,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: const Color(0x884DB6AC),
-                border: Border.all(color: const Color(0xCCFFFFFF), width: 1.5),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Opacity(
+              opacity: 0.85,
+              child: Image.asset(
+                'assets/controls/joystick_base.png',
+                width: size,
+                height: size,
+                filterQuality: FilterQuality.none,
               ),
             ),
-          ),
+            Transform.translate(
+              offset: _knobOffset,
+              child: Image.asset(
+                'assets/controls/joystick_knob.png',
+                width: knobSize,
+                height: knobSize,
+                filterQuality: FilterQuality.none,
+              ),
+            ),
+          ],
         ),
       ),
     );

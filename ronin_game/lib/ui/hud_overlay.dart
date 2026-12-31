@@ -5,8 +5,8 @@ import '../components/weapons/m4_rifle.dart';
 import '../config/game_config.dart';
 import '../game/ronin_game.dart';
 
-/// Compact pixel-art HUD with weapon, dodge, reload, and focus icons,
-/// animated press feedback, and cooldown overlays.
+/// Compact pixel-art HUD using Menu UI Graphics bars, control states,
+/// and SafeArea responsive layout.
 class HudOverlay extends StatelessWidget {
   const HudOverlay({super.key, required this.game});
 
@@ -14,234 +14,196 @@ class HudOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        // Top-left compact survival HUD panel
-        Positioned(
-          left: 14,
-          top: 12,
-          child: ValueListenableBuilder<int>(
-            valueListenable: game.hudTick,
-            builder: (context, _, _) {
-              final m4 = game.m4Rifle;
-              final katana = game.katana;
-              final player = game.player;
-              final hpFrac = (player.health / player.maxHealth).clamp(0.0, 1.0);
-              final stageLabel = switch (m4.reloadStage) {
-                ReloadStage.magOut => 'OUT',
-                ReloadStage.magIn => 'IN',
-                ReloadStage.boltRelease => 'BOLT',
-                ReloadStage.none => '',
-              };
+    return SafeArea(
+      child: Stack(
+        children: [
+          // Top-left compact survival HUD panel
+          Positioned(
+            left: 12,
+            top: 10,
+            child: ValueListenableBuilder<int>(
+              valueListenable: game.hudTick,
+              builder: (context, _, _) {
+                final m4 = game.m4Rifle;
+                final player = game.player;
+                final hpFrac = (player.health / player.maxHealth).clamp(0.0, 1.0);
+                final stageLabel = switch (m4.reloadStage) {
+                  ReloadStage.magOut => 'OUT',
+                  ReloadStage.magIn => 'IN',
+                  ReloadStage.boltRelease => 'BOLT',
+                  ReloadStage.none => '',
+                };
 
-              return Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-                decoration: BoxDecoration(
-                  color: const Color(0xBB09181D),
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: const Color(0xAA3A6B6E), width: 1.5),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x66000000),
-                      blurRadius: 6,
-                      offset: Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // HP + Level + Kills row
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Image.asset(
-                          'assets/icons/health.png',
-                          width: 14,
-                          height: 14,
-                          filterQuality: FilterQuality.none,
-                        ),
-                        const SizedBox(width: 5),
-                        SizedBox(
-                          width: 82,
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(2),
-                            child: LinearProgressIndicator(
-                              value: hpFrac,
-                              backgroundColor: const Color(0xFF1C2D33),
-                              color: hpFrac > 0.35
-                                  ? const Color(0xFFEF5350)
-                                  : const Color(0xFFFF1744),
-                              minHeight: 7,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          'LV ${game.level}',
-                          style: const TextStyle(
-                            color: Color(0xFF4DD0E1),
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: 'monospace',
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          'K:${game.kills}',
-                          style: const TextStyle(
-                            color: Color(0xFFB2DFDB),
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: 'monospace',
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 5),
-                    // XP bar
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Image.asset(
-                          'assets/icons/xp.png',
-                          width: 12,
-                          height: 12,
-                          filterQuality: FilterQuality.none,
-                        ),
-                        const SizedBox(width: 6),
-                        SizedBox(
-                          width: 148,
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(2),
-                            child: LinearProgressIndicator(
-                              value: game.xpProgress,
-                              backgroundColor: const Color(0xFF1C2D33),
-                              color: const Color(0xFF4DD0E1),
-                              minHeight: 4,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 6),
-                    // M4 Ammo + Katana + Focus compact strip
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Image.asset(
-                          'assets/icons/ammo.png',
-                          width: 13,
-                          height: 13,
-                          filterQuality: FilterQuality.none,
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          '${m4.ammoInMag}/${m4.magSize}',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: 'monospace',
-                          ),
-                        ),
-                        Text(
-                          ' +${m4.reserveAmmo}',
-                          style: const TextStyle(
-                            color: Color(0xFF80CBC4),
-                            fontSize: 10,
-                            fontFamily: 'monospace',
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Image.asset(
-                          'assets/icons/focus.png',
-                          width: 13,
-                          height: 13,
-                          filterQuality: FilterQuality.none,
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          game.isFocusActive
-                              ? '${game.focusRemaining.toStringAsFixed(1)}s'
-                              : '${game.focusCharge}/${GameConfig.focusKillsRequired}',
-                          style: const TextStyle(
-                            color: Color(0xFF64B5F6),
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: 'monospace',
-                          ),
-                        ),
-                      ],
-                    ),
-                    if (m4.isReloading) ...[
-                      const SizedBox(height: 5),
+                return Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                  decoration: BoxDecoration(
+                    color: const Color(0xBB09181D),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: const Color(0xAA3A6B6E), width: 1.5),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Health bar (fill clipped under frame) + Level + Kills
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          SizedBox(
-                            width: 112,
-                            child: LinearProgressIndicator(
-                              value: m4.reloadProgress,
-                              backgroundColor: const Color(0xFF1C2D33),
-                              color: const Color(0xFFFFB74D),
-                              minHeight: 4,
+                          Image.asset(
+                            'assets/icons/health.png',
+                            width: 14,
+                            height: 14,
+                            filterQuality: FilterQuality.none,
+                          ),
+                          const SizedBox(width: 4),
+                          _ClippedHudBar(
+                            width: 96,
+                            height: 12,
+                            progress: hpFrac,
+                            fillPath: 'assets/hud/health_bar_fill.png',
+                            framePath: 'assets/hud/health_bar_frame.png',
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            'LV ${game.level}',
+                            style: const TextStyle(
+                              color: Color(0xFF4DD0E1),
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              fontFamily: 'monospace',
                             ),
                           ),
                           const SizedBox(width: 6),
                           Text(
-                            stageLabel,
+                            'K:${game.kills}',
                             style: const TextStyle(
-                              color: Color(0xFFFFE082),
-                              fontSize: 9,
+                              color: Color(0xFFB2DFDB),
+                              fontSize: 11,
                               fontWeight: FontWeight.bold,
                               fontFamily: 'monospace',
                             ),
                           ),
                         ],
                       ),
-                    ],
-                    if (!katana.isReady) ...[
                       const SizedBox(height: 4),
-                      SizedBox(
-                        width: 158,
-                        child: LinearProgressIndicator(
-                          value: 1.0 - katana.cooldownProgress,
-                          backgroundColor: const Color(0xFF1C2D33),
-                          color: const Color(0xFF4DB6AC),
-                          minHeight: 3,
-                        ),
+                      // XP bar (fill clipped under frame)
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Image.asset(
+                            'assets/icons/xp.png',
+                            width: 12,
+                            height: 12,
+                            filterQuality: FilterQuality.none,
+                          ),
+                          const SizedBox(width: 6),
+                          _ClippedHudBar(
+                            width: 148,
+                            height: 9,
+                            progress: game.xpProgress,
+                            fillPath: 'assets/hud/xp_bar_fill.png',
+                            framePath: 'assets/hud/xp_bar_frame.png',
+                          ),
+                        ],
                       ),
+                      const SizedBox(height: 5),
+                      // M4 Ammo + Focus meter
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Image.asset(
+                            'assets/icons/ammo.png',
+                            width: 13,
+                            height: 13,
+                            filterQuality: FilterQuality.none,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            '${m4.ammoInMag}/${m4.magSize}',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              fontFamily: 'monospace',
+                            ),
+                          ),
+                          Text(
+                            ' +${m4.reserveAmmo}',
+                            style: const TextStyle(
+                              color: Color(0xFF80CBC4),
+                              fontSize: 10,
+                              fontFamily: 'monospace',
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Image.asset(
+                            'assets/icons/focus.png',
+                            width: 13,
+                            height: 13,
+                            filterQuality: FilterQuality.none,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            game.isFocusActive
+                                ? '${game.focusRemaining.toStringAsFixed(1)}s'
+                                : '${game.focusCharge}/${GameConfig.focusKillsRequired}',
+                            style: const TextStyle(
+                              color: Color(0xFF64B5F6),
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                              fontFamily: 'monospace',
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (m4.isReloading) ...[
+                        const SizedBox(height: 4),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SizedBox(
+                              width: 112,
+                              child: LinearProgressIndicator(
+                                value: m4.reloadProgress,
+                                backgroundColor: const Color(0xFF1C2D33),
+                                color: const Color(0xFFFFB74D),
+                                minHeight: 4,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              stageLabel,
+                              style: const TextStyle(
+                                color: Color(0xFFFFE082),
+                                fontSize: 9,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: 'monospace',
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ],
-                  ],
-                ),
-              );
-            },
-          ),
-        ),
-        // Top-center Boss Health Bar
-        Positioned(
-          top: 12,
-          left: 0,
-          right: 0,
-          child: Center(
-            child: ValueListenableBuilder<int>(
-              valueListenable: game.hudTick,
-              builder: (context, _, _) {
-                final boss = game.shrineBoss;
-                if (!boss.active && !(game.bossDefeated && !game.hasShrineBlade)) {
-                  return const SizedBox.shrink();
-                }
-                return Container(
-                  width: 240,
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: const Color(0xCC1A0909),
-                    borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: const Color(0xFFE53935), width: 1.5),
                   ),
-                  child: Column(
+                );
+              },
+            ),
+          ),
+          // Top-center Boss Health Bar
+          Positioned(
+            top: 10,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: ValueListenableBuilder<int>(
+                valueListenable: game.hudTick,
+                builder: (context, _, _) {
+                  final boss = game.shrineBoss;
+                  if (!boss.active && !(game.bossDefeated && !game.hasShrineBlade)) {
+                    return const SizedBox.shrink();
+                  }
+                  final bossFrac = (boss.health / boss.maxHealth).clamp(0.0, 1.0);
+                  return Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
@@ -253,165 +215,199 @@ class HudOverlay extends StatelessWidget {
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
                           fontFamily: 'monospace',
+                          shadows: [Shadow(color: Colors.black, offset: Offset(1, 1))],
                         ),
                       ),
                       if (boss.active) ...[
                         const SizedBox(height: 3),
-                        LinearProgressIndicator(
-                          value: (boss.health / boss.maxHealth).clamp(0.0, 1.0),
-                          backgroundColor: Colors.white24,
-                          color: const Color(0xFFE53935),
-                          minHeight: 6,
+                        _ClippedHudBar(
+                          width: 210,
+                          height: 14,
+                          progress: bossFrac,
+                          fillPath: 'assets/hud/boss_bar_fill.png',
+                          framePath: 'assets/hud/boss_bar_frame.png',
                         ),
                       ],
                     ],
-                  ),
+                  );
+                },
+              ),
+            ),
+          ),
+          // Top-right Pause control
+          Positioned(
+            right: 12,
+            top: 10,
+            child: _SpriteActionButton(
+              size: 40,
+              normalPath: 'assets/controls/pause_normal.png',
+              pressedPath: 'assets/controls/pause_pressed.png',
+              cooldownProgress: 0,
+              onTapDown: game.togglePause,
+            ),
+          ),
+          // Left-side Joystick
+          Positioned(
+            left: 14,
+            bottom: 14,
+            child: JoystickPad(onChanged: game.setMoveInput),
+          ),
+          // Right-side Pixel-Art Control Buttons
+          Positioned(
+            right: 14,
+            bottom: 14,
+            child: ValueListenableBuilder<int>(
+              valueListenable: game.hudTick,
+              builder: (context, _, _) {
+                final katana = game.katana;
+                final player = game.player;
+                final focusReady = game.isFocusReady;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _SpriteActionButton(
+                          size: 46,
+                          normalPath: focusReady || game.isFocusActive
+                              ? 'assets/controls/special_ready.png'
+                              : 'assets/controls/special_empty.png',
+                          pressedPath: 'assets/controls/special_normal.png',
+                          cooldownProgress: game.isFocusActive
+                              ? (game.focusRemaining / GameConfig.focusDuration)
+                              : (1.0 - game.focusChargeProgress),
+                          onTapDown: () => game.activateFocusMode(),
+                        ),
+                        const SizedBox(width: 8),
+                        _SpriteActionButton(
+                          size: 46,
+                          normalPath: 'assets/controls/reload_normal.png',
+                          pressedPath: 'assets/controls/reload_pressed.png',
+                          cooldownProgress: game.m4Rifle.isReloading
+                              ? game.m4Rifle.reloadProgress
+                              : 0.0,
+                          onTapDown: () => game.triggerReload(),
+                        ),
+                        const SizedBox(width: 8),
+                        _SpriteActionButton(
+                          size: 52,
+                          normalPath: katana.isReady
+                              ? 'assets/controls/katana_normal.png'
+                              : 'assets/controls/katana_cooldown.png',
+                          pressedPath: 'assets/controls/katana_pressed.png',
+                          cooldownProgress: katana.cooldownProgress,
+                          onTapDown: () => game.triggerKatana(),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        _SpriteActionButton(
+                          size: 48,
+                          normalPath: 'assets/controls/dodge_normal.png',
+                          pressedPath: 'assets/controls/dodge_pressed.png',
+                          cooldownProgress: player.dodgeCooldownProgress,
+                          onTapDown: () => game.triggerDodge(),
+                        ),
+                        const SizedBox(width: 8),
+                        _MeleeFallbackButton(
+                          size: 44,
+                          onTapDown: () => game.triggerRifleMelee(),
+                        ),
+                        const SizedBox(width: 10),
+                        _AimFireButton(
+                          size: 64,
+                          onFireChanged: game.setFiring,
+                          onAimChanged: game.setAimInput,
+                        ),
+                      ],
+                    ),
+                  ],
                 );
               },
             ),
           ),
-        ),
-        // Top-right Pause icon button
-        Positioned(
-          right: 14,
-          top: 12,
-          child: GestureDetector(
-            onTap: game.togglePause,
-            child: Container(
-              width: 38,
-              height: 38,
-              decoration: BoxDecoration(
-                color: const Color(0xBB09181D),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: const Color(0xAA3A6B6E), width: 1.5),
-              ),
-              child: Center(
-                child: Image.asset(
-                  'assets/icons/pause.png',
-                  width: 20,
-                  height: 20,
-                  filterQuality: FilterQuality.none,
-                ),
-              ),
-            ),
-          ),
-        ),
-        // Left-side Joystick
-        Positioned(
-          left: 16,
-          bottom: 16,
-          child: JoystickPad(onChanged: game.setMoveInput),
-        ),
-        // Right-side Icon Combat Controls with cooldown & press feedback
-        Positioned(
-          right: 16,
-          bottom: 16,
-          child: ValueListenableBuilder<int>(
-            valueListenable: game.hudTick,
-            builder: (context, _, _) {
-              final katana = game.katana;
-              final player = game.player;
-              final focusReady = game.isFocusReady;
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      _IconActionButton(
-                        iconPath: 'assets/icons/focus.png',
-                        size: 46,
-                        accent: focusReady
-                            ? const Color(0xFF42A5F5)
-                            : const Color(0xFF1E4E79),
-                        cooldownProgress: game.isFocusActive
-                            ? (game.focusRemaining / GameConfig.focusDuration)
-                            : (1.0 - game.focusChargeProgress),
-                        highlight: focusReady || game.isFocusActive,
-                        onTapDown: () => game.activateFocusMode(),
-                      ),
-                      const SizedBox(width: 8),
-                      _IconActionButton(
-                        iconPath: 'assets/icons/reload.png',
-                        size: 44,
-                        accent: const Color(0xFF4DB6AC),
-                        cooldownProgress:
-                            game.m4Rifle.isReloading ? game.m4Rifle.reloadProgress : 0.0,
-                        onTapDown: () => game.triggerReload(),
-                      ),
-                      const SizedBox(width: 8),
-                      _IconActionButton(
-                        iconPath: 'assets/icons/katana.png',
-                        size: 50,
-                        accent: const Color(0xFF26A69A),
-                        cooldownProgress: katana.cooldownProgress,
-                        highlight: katana.isReady,
-                        onTapDown: () => game.triggerKatana(),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      _IconActionButton(
-                        iconPath: 'assets/icons/dodge.png',
-                        size: 48,
-                        accent: const Color(0xFF00ACC1),
-                        cooldownProgress: player.dodgeCooldownProgress,
-                        highlight: player.canDodge,
-                        onTapDown: () => game.triggerDodge(),
-                      ),
-                      const SizedBox(width: 8),
-                      _IconActionButton(
-                        iconPath: 'assets/icons/m4.png',
-                        size: 44,
-                        accent: const Color(0xFF78909C),
-                        cooldownProgress: 0.0,
-                        onTapDown: () => game.triggerRifleMelee(),
-                      ),
-                      const SizedBox(width: 10),
-                      _AimFireButton(
-                        size: 64,
-                        onFireChanged: game.setFiring,
-                        onAimChanged: game.setAimInput,
-                      ),
-                    ],
-                  ),
-                ],
-              );
-            },
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
 
-class _IconActionButton extends StatefulWidget {
-  const _IconActionButton({
-    required this.iconPath,
-    required this.size,
-    required this.accent,
-    required this.cooldownProgress,
-    required this.onTapDown,
-    this.highlight = false,
+class _ClippedHudBar extends StatelessWidget {
+  const _ClippedHudBar({
+    required this.width,
+    required this.height,
+    required this.progress,
+    required this.fillPath,
+    required this.framePath,
   });
 
-  final String iconPath;
-  final double size;
-  final Color accent;
-  final double cooldownProgress;
-  final VoidCallback onTapDown;
-  final bool highlight;
+  final double width;
+  final double height;
+  final double progress;
+  final String fillPath;
+  final String framePath;
 
   @override
-  State<_IconActionButton> createState() => _IconActionButtonState();
+  Widget build(BuildContext context) {
+    final p = progress.clamp(0.0, 1.0);
+    return SizedBox(
+      width: width,
+      height: height,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          ClipRect(
+            child: Align(
+              alignment: Alignment.centerLeft,
+              widthFactor: p,
+              child: Image.asset(
+                fillPath,
+                width: width,
+                height: height,
+                fit: BoxFit.fill,
+                filterQuality: FilterQuality.none,
+              ),
+            ),
+          ),
+          Image.asset(
+            framePath,
+            width: width,
+            height: height,
+            fit: BoxFit.fill,
+            filterQuality: FilterQuality.none,
+          ),
+        ],
+      ),
+    );
+  }
 }
 
-class _IconActionButtonState extends State<_IconActionButton> {
+class _SpriteActionButton extends StatefulWidget {
+  const _SpriteActionButton({
+    required this.size,
+    required this.normalPath,
+    required this.pressedPath,
+    required this.cooldownProgress,
+    required this.onTapDown,
+  });
+
+  final double size;
+  final String normalPath;
+  final String pressedPath;
+  final double cooldownProgress;
+  final VoidCallback onTapDown;
+
+  @override
+  State<_SpriteActionButton> createState() => _SpriteActionButtonState();
+}
+
+class _SpriteActionButtonState extends State<_SpriteActionButton> {
   bool _pressed = false;
 
   @override
@@ -425,44 +421,32 @@ class _IconActionButtonState extends State<_IconActionButton> {
       onTapUp: (_) => setState(() => _pressed = false),
       onTapCancel: () => setState(() => _pressed = false),
       child: AnimatedScale(
-        scale: _pressed ? 0.90 : 1.0,
-        duration: const Duration(milliseconds: 70),
+        scale: _pressed ? 0.92 : 1.0,
+        duration: const Duration(milliseconds: 60),
         child: SizedBox(
           width: widget.size,
           height: widget.size,
           child: Stack(
             alignment: Alignment.center,
             children: [
-              Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: const Color(0xCC0B1C22),
-                  border: Border.all(
-                    color: widget.highlight ? widget.accent : const Color(0x883A6B6E),
-                    width: widget.highlight ? 2.2 : 1.5,
-                  ),
-                ),
+              Image.asset(
+                _pressed ? widget.pressedPath : widget.normalPath,
+                width: widget.size,
+                height: widget.size,
+                fit: BoxFit.contain,
+                filterQuality: FilterQuality.none,
               ),
-              if (cd > 0)
+              if (cd > 0.01)
                 SizedBox(
                   width: widget.size - 4,
                   height: widget.size - 4,
                   child: CircularProgressIndicator(
                     value: 1.0 - cd,
-                    strokeWidth: 3,
-                    backgroundColor: const Color(0x44000000),
-                    color: widget.accent,
+                    strokeWidth: 2.5,
+                    backgroundColor: const Color(0x33000000),
+                    color: const Color(0xCC80CBC4),
                   ),
                 ),
-              Opacity(
-                opacity: cd > 0.05 ? 0.55 : 1.0,
-                child: Image.asset(
-                  widget.iconPath,
-                  width: widget.size * 0.52,
-                  height: widget.size * 0.52,
-                  filterQuality: FilterQuality.none,
-                ),
-              ),
             ],
           ),
         ),
@@ -471,8 +455,54 @@ class _IconActionButtonState extends State<_IconActionButton> {
   }
 }
 
-/// Twin-stick Fire & Aim button with M4 icon: hold to fire, drag to aim independently
-/// while moving (Project Zomboid aim-strafe style).
+class _MeleeFallbackButton extends StatefulWidget {
+  const _MeleeFallbackButton({required this.size, required this.onTapDown});
+
+  final double size;
+  final VoidCallback onTapDown;
+
+  @override
+  State<_MeleeFallbackButton> createState() => _MeleeFallbackButtonState();
+}
+
+class _MeleeFallbackButtonState extends State<_MeleeFallbackButton> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTapDown: (_) {
+        setState(() => _pressed = true);
+        widget.onTapDown();
+      },
+      onTapUp: (_) => setState(() => _pressed = false),
+      onTapCancel: () => setState(() => _pressed = false),
+      child: AnimatedScale(
+        scale: _pressed ? 0.92 : 1.0,
+        duration: const Duration(milliseconds: 60),
+        child: Container(
+          width: widget.size,
+          height: widget.size,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: const Color(0xCC0B1C22),
+            border: Border.all(color: const Color(0xAA4DB6AC), width: 1.5),
+          ),
+          child: Center(
+            child: Image.asset(
+              'assets/icons/m4.png',
+              width: widget.size * 0.54,
+              height: widget.size * 0.54,
+              filterQuality: FilterQuality.none,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Twin-stick Fire & Aim button using `fire_normal.png` / `fire_pressed.png`.
 class _AimFireButton extends StatefulWidget {
   const _AimFireButton({
     required this.size,
@@ -525,27 +555,20 @@ class _AimFireButtonState extends State<_AimFireButton> {
       onPanCancel: _end,
       child: AnimatedScale(
         scale: _firing ? 0.94 : 1.0,
-        duration: const Duration(milliseconds: 70),
-        child: Container(
+        duration: const Duration(milliseconds: 60),
+        child: SizedBox(
           width: widget.size,
           height: widget.size,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: _firing ? const Color(0xEEE65100) : const Color(0xCCBF360C),
-            border: Border.all(
-              color: _firing ? const Color(0xFFFFE082) : Colors.white70,
-              width: 2.2,
-            ),
-          ),
-          child: Center(
-            child: Transform.translate(
-              offset: _knob * 0.42,
-              child: Image.asset(
-                'assets/icons/m4.png',
-                width: widget.size * 0.52,
-                height: widget.size * 0.52,
-                filterQuality: FilterQuality.none,
-              ),
+          child: Transform.translate(
+            offset: _knob * 0.25,
+            child: Image.asset(
+              _firing
+                  ? 'assets/controls/fire_pressed.png'
+                  : 'assets/controls/fire_normal.png',
+              width: widget.size,
+              height: widget.size,
+              fit: BoxFit.contain,
+              filterQuality: FilterQuality.none,
             ),
           ),
         ),

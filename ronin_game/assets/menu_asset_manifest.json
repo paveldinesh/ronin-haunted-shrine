@@ -1,0 +1,742 @@
+{
+  "version": "1.0",
+  "assetCount": 83,
+  "checklistFiles": 82,
+  "sourcePalette": [
+    "#0E1A1F",
+    "#1F4A4F",
+    "#3C5A3A",
+    "#E8F4E6",
+    "#F2A03D",
+    "#B8402A",
+    "#D8B25A",
+    "#8FA3A6"
+  ],
+  "assets": {
+    "assets/menu/menu_bg_sky.png": {
+      "id": "M01",
+      "width": 1920,
+      "height": 1080
+    },
+    "assets/menu/menu_bg_shrine.png": {
+      "id": "M02",
+      "width": 1920,
+      "height": 1080
+    },
+    "assets/menu/menu_bg_foreground.png": {
+      "id": "M03",
+      "width": 1920,
+      "height": 1080
+    },
+    "assets/splash/splash_background.png": {
+      "id": "S01",
+      "width": 1920,
+      "height": 1080
+    },
+    "assets/splash/splash_logo.png": {
+      "id": "S02",
+      "width": 800,
+      "height": 400
+    },
+    "assets/splash/splash_loading_frame.png": {
+      "id": "S03",
+      "width": 600,
+      "height": 48
+    },
+    "assets/splash/splash_loading_fill.png": {
+      "id": "S04",
+      "width": 600,
+      "height": 48
+    },
+    "assets/menu/menu_title_plate.png": {
+      "id": "M04",
+      "width": 900,
+      "height": 220,
+      "nineSlicePx": 24
+    },
+    "assets/menu/menu_panel.png": {
+      "id": "M05",
+      "width": 960,
+      "height": 720,
+      "nineSlicePx": 32
+    },
+    "assets/buttons/btn_play_normal.png": {
+      "id": "BT01",
+      "width": 480,
+      "height": 120,
+      "nineSlicePx": 24,
+      "state": "normal"
+    },
+    "assets/buttons/btn_play_pressed.png": {
+      "id": "BT02",
+      "width": 480,
+      "height": 120,
+      "nineSlicePx": 24,
+      "state": "pressed"
+    },
+    "assets/buttons/btn_play_disabled.png": {
+      "id": "BT03",
+      "width": 480,
+      "height": 120,
+      "nineSlicePx": 24,
+      "state": "disabled"
+    },
+    "assets/buttons/btn_continue_normal.png": {
+      "id": "BT04",
+      "width": 480,
+      "height": 120,
+      "nineSlicePx": 24,
+      "state": "normal"
+    },
+    "assets/buttons/btn_continue_pressed.png": {
+      "id": "BT05",
+      "width": 480,
+      "height": 120,
+      "nineSlicePx": 24,
+      "state": "pressed"
+    },
+    "assets/buttons/btn_continue_disabled.png": {
+      "id": "BT06",
+      "width": 480,
+      "height": 120,
+      "nineSlicePx": 24,
+      "state": "disabled"
+    },
+    "assets/buttons/btn_settings_normal.png": {
+      "id": "BT07",
+      "width": 480,
+      "height": 120,
+      "nineSlicePx": 24,
+      "state": "normal"
+    },
+    "assets/buttons/btn_settings_pressed.png": {
+      "id": "BT08",
+      "width": 480,
+      "height": 120,
+      "nineSlicePx": 24,
+      "state": "pressed"
+    },
+    "assets/buttons/btn_settings_disabled.png": {
+      "id": "BT09",
+      "width": 480,
+      "height": 120,
+      "nineSlicePx": 24,
+      "state": "disabled"
+    },
+    "assets/buttons/btn_quit_normal.png": {
+      "id": "BT10",
+      "width": 480,
+      "height": 120,
+      "nineSlicePx": 24,
+      "state": "normal"
+    },
+    "assets/buttons/btn_quit_pressed.png": {
+      "id": "BT11",
+      "width": 480,
+      "height": 120,
+      "nineSlicePx": 24,
+      "state": "pressed"
+    },
+    "assets/buttons/btn_quit_disabled.png": {
+      "id": "BT12",
+      "width": 480,
+      "height": 120,
+      "nineSlicePx": 24,
+      "state": "disabled"
+    },
+    "assets/buttons/btn_back_normal.png": {
+      "id": "BT13",
+      "width": 480,
+      "height": 120,
+      "nineSlicePx": 24,
+      "state": "normal"
+    },
+    "assets/buttons/btn_back_pressed.png": {
+      "id": "BT14",
+      "width": 480,
+      "height": 120,
+      "nineSlicePx": 24,
+      "state": "pressed"
+    },
+    "assets/buttons/btn_back_disabled.png": {
+      "id": "BT15",
+      "width": 480,
+      "height": 120,
+      "nineSlicePx": 24,
+      "state": "disabled"
+    },
+    "assets/icons/health.png": {
+      "id": "I01",
+      "width": 32,
+      "height": 32,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/ammo.png": {
+      "id": "I02",
+      "width": 32,
+      "height": 32,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/xp.png": {
+      "id": "I03",
+      "width": 32,
+      "height": 32,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/focus.png": {
+      "id": "I04",
+      "width": 32,
+      "height": 32,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/reload.png": {
+      "id": "I05",
+      "width": 32,
+      "height": 32,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/katana.png": {
+      "id": "I06",
+      "width": 32,
+      "height": 32,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/m4.png": {
+      "id": "I07",
+      "width": 32,
+      "height": 32,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/dodge.png": {
+      "id": "I08",
+      "width": 32,
+      "height": 32,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/pause.png": {
+      "id": "I09",
+      "width": 32,
+      "height": 32,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/settings.png": {
+      "id": "I10",
+      "width": 128,
+      "height": 128,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/sound_on.png": {
+      "id": "I11",
+      "width": 128,
+      "height": 128,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/sound_off.png": {
+      "id": "I12",
+      "width": 128,
+      "height": 128,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/close.png": {
+      "id": "I13",
+      "width": 128,
+      "height": 128,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/back.png": {
+      "id": "I14",
+      "width": 128,
+      "height": 128,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/check.png": {
+      "id": "I15",
+      "width": 128,
+      "height": 128,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/lock.png": {
+      "id": "I16",
+      "width": 128,
+      "height": 128,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/rain.png": {
+      "id": "I17",
+      "width": 32,
+      "height": 32,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/scope.png": {
+      "id": "I18",
+      "width": 32,
+      "height": 32,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/suppressor.png": {
+      "id": "I19",
+      "width": 32,
+      "height": 32,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/extended_magazine.png": {
+      "id": "I20",
+      "width": 32,
+      "height": 32,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/damage.png": {
+      "id": "I21",
+      "width": 32,
+      "height": 32,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/slice_distance.png": {
+      "id": "I22",
+      "width": 32,
+      "height": 32,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/icons/shrine_blade.png": {
+      "id": "I23",
+      "width": 32,
+      "height": 32,
+      "sourceSize": [
+        128,
+        128
+      ],
+      "nativeIconSize": [
+        32,
+        32
+      ]
+    },
+    "assets/controls/fire_normal.png": {
+      "id": "C01",
+      "width": 128,
+      "height": 128,
+      "state": "normal"
+    },
+    "assets/controls/fire_pressed.png": {
+      "id": "C01",
+      "width": 128,
+      "height": 128,
+      "state": "pressed"
+    },
+    "assets/controls/reload_normal.png": {
+      "id": "C02",
+      "width": 128,
+      "height": 128,
+      "state": "normal"
+    },
+    "assets/controls/reload_pressed.png": {
+      "id": "C02",
+      "width": 128,
+      "height": 128,
+      "state": "pressed"
+    },
+    "assets/controls/dodge_normal.png": {
+      "id": "C03",
+      "width": 128,
+      "height": 128,
+      "state": "normal"
+    },
+    "assets/controls/dodge_pressed.png": {
+      "id": "C03",
+      "width": 128,
+      "height": 128,
+      "state": "pressed"
+    },
+    "assets/controls/special_normal.png": {
+      "id": "C04",
+      "width": 128,
+      "height": 128,
+      "state": "normal"
+    },
+    "assets/controls/special_ready.png": {
+      "id": "C04",
+      "width": 128,
+      "height": 128,
+      "state": "ready"
+    },
+    "assets/controls/special_empty.png": {
+      "id": "C04",
+      "width": 128,
+      "height": 128,
+      "state": "empty"
+    },
+    "assets/controls/katana_normal.png": {
+      "id": "C05",
+      "width": 128,
+      "height": 128,
+      "state": "normal"
+    },
+    "assets/controls/katana_pressed.png": {
+      "id": "C05",
+      "width": 128,
+      "height": 128,
+      "state": "pressed"
+    },
+    "assets/controls/katana_cooldown.png": {
+      "id": "C05",
+      "width": 128,
+      "height": 128,
+      "state": "cooldown"
+    },
+    "assets/controls/pause_normal.png": {
+      "id": "C06",
+      "width": 128,
+      "height": 128,
+      "state": "normal"
+    },
+    "assets/controls/pause_pressed.png": {
+      "id": "C06",
+      "width": 128,
+      "height": 128,
+      "state": "pressed"
+    },
+    "assets/controls/joystick_base.png": {
+      "id": "C07",
+      "width": 256,
+      "height": 256
+    },
+    "assets/controls/joystick_knob.png": {
+      "id": "C08",
+      "width": 128,
+      "height": 128
+    },
+    "assets/hud/health_bar_frame.png": {
+      "id": "H01",
+      "width": 512,
+      "height": 64,
+      "fill": false
+    },
+    "assets/hud/health_bar_fill.png": {
+      "id": "H01",
+      "width": 512,
+      "height": 64,
+      "fill": true
+    },
+    "assets/hud/xp_bar_frame.png": {
+      "id": "H02",
+      "width": 512,
+      "height": 48,
+      "fill": false
+    },
+    "assets/hud/xp_bar_fill.png": {
+      "id": "H02",
+      "width": 512,
+      "height": 48,
+      "fill": true
+    },
+    "assets/hud/boss_bar_frame.png": {
+      "id": "H03",
+      "width": 768,
+      "height": 64,
+      "fill": false
+    },
+    "assets/panels/level_up_panel.png": {
+      "id": "P01",
+      "width": 1200,
+      "height": 700,
+      "nineSlicePx": 32
+    },
+    "assets/panels/level_up_card_normal.png": {
+      "id": "P02",
+      "width": 360,
+      "height": 500,
+      "nineSlicePx": 32
+    },
+    "assets/panels/level_up_card_highlight.png": {
+      "id": "P03",
+      "width": 360,
+      "height": 500,
+      "nineSlicePx": 32
+    },
+    "assets/panels/game_over_panel.png": {
+      "id": "P04",
+      "width": 900,
+      "height": 600,
+      "nineSlicePx": 32
+    },
+    "assets/panels/pause_panel.png": {
+      "id": "P05",
+      "width": 640,
+      "height": 560,
+      "nineSlicePx": 32
+    },
+    "assets/hud/boss_bar_fill.png": {
+      "id": "EXTRA",
+      "width": 768,
+      "height": 64,
+      "fill": true
+    },
+    "assets/animations/title_glow.png": {
+      "id": "A01",
+      "width": 1920,
+      "height": 360,
+      "columns": 4,
+      "rows": 2,
+      "frameWidth": 480,
+      "frameHeight": 180,
+      "frames": 8,
+      "frameDurationMs": 100,
+      "loop": true
+    },
+    "assets/animations/lantern_flicker.png": {
+      "id": "A02",
+      "width": 384,
+      "height": 96,
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 64,
+      "frameHeight": 96,
+      "frames": 6,
+      "frameDurationMs": 110,
+      "loop": true
+    },
+    "assets/animations/moon_pulse.png": {
+      "id": "A03",
+      "width": 1024,
+      "height": 128,
+      "columns": 8,
+      "rows": 1,
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 8,
+      "frameDurationMs": 120,
+      "loop": true
+    },
+    "assets/animations/button_hover_glow.png": {
+      "id": "A04",
+      "width": 1440,
+      "height": 60,
+      "columns": 6,
+      "rows": 1,
+      "frameWidth": 240,
+      "frameHeight": 60,
+      "frames": 6,
+      "frameDurationMs": 70,
+      "loop": true
+    },
+    "assets/animations/level_up_burst.png": {
+      "id": "A05",
+      "width": 1024,
+      "height": 512,
+      "columns": 4,
+      "rows": 2,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 8,
+      "frameDurationMs": 65,
+      "loop": false
+    },
+    "assets/animations/focus_activate.png": {
+      "id": "A06",
+      "width": 1024,
+      "height": 512,
+      "columns": 4,
+      "rows": 2,
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 8,
+      "frameDurationMs": 65,
+      "loop": false
+    },
+    "assets/animations/mist_loop.png": {
+      "id": "A07",
+      "width": 2880,
+      "height": 540,
+      "columns": 6,
+      "rows": 2,
+      "frameWidth": 480,
+      "frameHeight": 270,
+      "frames": 12,
+      "frameDurationMs": 120,
+      "loop": true
+    },
+    "assets/animations/boss_warning.png": {
+      "id": "A08",
+      "width": 3840,
+      "height": 360,
+      "columns": 4,
+      "rows": 2,
+      "frameWidth": 960,
+      "frameHeight": 180,
+      "frames": 8,
+      "frameDurationMs": 90,
+      "loop": true
+    },
+    "assets/splash/splash_reveal.png": {
+      "id": "S05",
+      "width": 1920,
+      "height": 540,
+      "columns": 4,
+      "rows": 2,
+      "frameWidth": 480,
+      "frameHeight": 270,
+      "frames": 8,
+      "frameDurationMs": 110,
+      "loop": false
+    }
+  },
+  "parallaxDrawOrder": [
+    "assets/menu/menu_bg_sky.png",
+    "assets/menu/menu_bg_shrine.png",
+    "assets/menu/menu_bg_foreground.png"
+  ],
+  "notes": "All labels rendered in Flutter. True-alpha transparent graphics. Background layers already aligned; animate modest horizontal translations and overscan. Render at nearest-neighbor scaling."
+}

@@ -74,6 +74,13 @@ flutter:
     - assets/pickups/
     - assets/ui/
     - assets/animated_ui/
+    - assets/menu/
+    - assets/splash/
+    - assets/panels/
+    - assets/hud/
+    - assets/controls/
+    - assets/buttons/
+    - assets/animations/
     - assets/vfx/ui/
     - assets/vfx/environment/
     - assets/vfx/pickups/
