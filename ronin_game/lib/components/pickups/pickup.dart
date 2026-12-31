@@ -8,18 +8,17 @@ enum PickupType { ammo, xp, shrineBlade }
 
 /// Pooled pickup item (ammo, XP orb, or Shrine Blade) with 2-tile magnet pull.
 class Pickup extends PositionComponent {
-  Pickup() : super(size: Vector2.all(10), anchor: Anchor.center);
+  Pickup({required this.pool}) : super(size: Vector2.all(14), anchor: Anchor.center);
 
+  final PickupPool pool;
   bool active = false;
   PickupType type = PickupType.ammo;
   double amount = 0;
 
-  static final Paint _ammoPaint = Paint()..color = const Color(0xFFFFB300);
-  static final Paint _ammoTrim = Paint()..color = const Color(0xFFFFE082);
-  static final Paint _xpPaint = Paint()..color = const Color(0xFF4DD0E1);
-  static final Paint _xpCore = Paint()..color = const Color(0xFFE0F7FA);
-  static final Paint _bladePaint = Paint()..color = const Color(0xFFAB47BC);
-  static final Paint _bladeCore = Paint()..color = const Color(0xFFF3E5F5);
+  static final Paint _spritePaint = Paint()..filterQuality = FilterQuality.none;
+  static final Paint _fallbackAmmo = Paint()..color = const Color(0xFFFFB300);
+  static final Paint _fallbackXp = Paint()..color = const Color(0xFF4DD0E1);
+  static final Paint _fallbackBlade = Paint()..color = const Color(0xFFAB47BC);
 
   void spawn({
     required Vector2 pos,
@@ -40,16 +39,25 @@ class Pickup extends PositionComponent {
   @override
   void render(Canvas canvas) {
     if (!active) return;
+    final sprite = pool.spriteFor(type);
+    if (sprite != null) {
+      final sz = type == PickupType.shrineBlade ? 20.0 : 14.0;
+      sprite.render(
+        canvas,
+        position: Vector2(-sz * 0.5, -sz * 0.5),
+        size: Vector2.all(sz),
+        overridePaint: _spritePaint,
+      );
+      return;
+    }
+
     switch (type) {
       case PickupType.ammo:
-        canvas.drawRect(const Rect.fromLTWH(-4, -3, 8, 6), _ammoPaint);
-        canvas.drawRect(const Rect.fromLTWH(-3, -2, 6, 2), _ammoTrim);
+        canvas.drawRect(const Rect.fromLTWH(-4, -3, 8, 6), _fallbackAmmo);
       case PickupType.xp:
-        canvas.drawCircle(Offset.zero, 3.5, _xpPaint);
-        canvas.drawCircle(Offset.zero, 1.5, _xpCore);
+        canvas.drawCircle(Offset.zero, 3.5, _fallbackXp);
       case PickupType.shrineBlade:
-        canvas.drawRect(const Rect.fromLTWH(-2, -8, 4, 16), _bladePaint);
-        canvas.drawRect(const Rect.fromLTWH(-1, -6, 2, 12), _bladeCore);
+        canvas.drawRect(const Rect.fromLTWH(-2, -8, 4, 16), _fallbackBlade);
     }
   }
 }
@@ -62,9 +70,34 @@ class PickupPool extends Component {
   late final List<Pickup> pickups;
   int _nextIndex = 0;
 
+  Sprite? _ammoSprite;
+  Sprite? _xpSprite;
+  Sprite? _bladeSprite;
+
+  Sprite? spriteFor(PickupType type) => switch (type) {
+        PickupType.ammo => _ammoSprite,
+        PickupType.xp => _xpSprite,
+        PickupType.shrineBlade => _bladeSprite,
+      };
+
   @override
   Future<void> onLoad() async {
-    pickups = List<Pickup>.generate(poolSize, (_) => Pickup(), growable: false);
+    final g = findGame();
+    if (g != null) {
+      try {
+        _ammoSprite = Sprite(await g.images.load('pickups/ammo.png'));
+        _xpSprite = Sprite(await g.images.load('pickups/xp.png'));
+        _bladeSprite = Sprite(await g.images.load('pickups/shrine_blade.png'));
+      } catch (_) {
+        // Headless test fallback
+      }
+    }
+
+    pickups = List<Pickup>.generate(
+      poolSize,
+      (_) => Pickup(pool: this),
+      growable: false,
+    );
     for (final p in pickups) {
       await add(p);
     }

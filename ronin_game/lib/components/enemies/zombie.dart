@@ -5,7 +5,9 @@ import '../../config/game_config.dart';
 import '../../world/flow_field.dart';
 import '../sprites/directional_sheet.dart';
 
-/// Pooled Zombie Samurai enemy with 8-direction walk animations.
+enum ZombieAnimState { idle, walk, attack, hit, death }
+
+/// Pooled Zombie Samurai enemy with full 8-direction animation states.
 class Zombie extends SpriteAnimationComponent with HasGameReference {
   Zombie({required this.id})
       : super(
@@ -15,16 +17,20 @@ class Zombie extends SpriteAnimationComponent with HasGameReference {
 
   final int id;
   bool active = false;
+  bool _isDying = false;
+  double _dyingTimer = 0;
   double health = GameConfig.zombieBaseHealth;
   double maxHealth = GameConfig.zombieBaseHealth;
   double speed = GameConfig.zombieBaseSpeed;
   double _attackCooldown = 0;
+  double _attackAnimTimer = 0;
   double _hitFlashTimer = 0;
 
   final Vector2 _flowDir = Vector2.zero();
   final Vector2 _sepForce = Vector2.zero();
 
-  List<SpriteAnimation>? _walkAnims;
+  Map<ZombieAnimState, List<SpriteAnimation>>? _animBank;
+  ZombieAnimState _state = ZombieAnimState.walk;
   int _dirRow = 0;
 
   static final Paint _normalPaint = Paint()..filterQuality = FilterQuality.none;
@@ -32,16 +38,51 @@ class Zombie extends SpriteAnimationComponent with HasGameReference {
     ..filterQuality = FilterQuality.none
     ..colorFilter = const ColorFilter.mode(Color(0xAAFFFFFF), BlendMode.srcATop);
 
+  bool get isAlive => active && !_isDying;
+
   @override
   Future<void> onLoad() async {
-    _walkAnims = await DirectionalSheet.load8Dir(
-      game,
-      'sprites/zombie/walk.png',
-      columns: 6,
-      frameSize: 64,
-      stepTime: 0.12,
-    );
-    animation = _walkAnims![0];
+    _animBank = {
+      ZombieAnimState.idle: await DirectionalSheet.load8Dir(
+        game,
+        'sprites/zombie/idle.png',
+        columns: 4,
+        frameSize: 64,
+        stepTime: 0.20,
+      ),
+      ZombieAnimState.walk: await DirectionalSheet.load8Dir(
+        game,
+        'sprites/zombie/walk.png',
+        columns: 6,
+        frameSize: 64,
+        stepTime: 0.12,
+      ),
+      ZombieAnimState.attack: await DirectionalSheet.load8Dir(
+        game,
+        'sprites/zombie/attack.png',
+        columns: 6,
+        frameSize: 64,
+        stepTime: 0.11,
+        loop: false,
+      ),
+      ZombieAnimState.hit: await DirectionalSheet.load8Dir(
+        game,
+        'sprites/zombie/hit.png',
+        columns: 3,
+        frameSize: 64,
+        stepTime: 0.08,
+        loop: false,
+      ),
+      ZombieAnimState.death: await DirectionalSheet.load8Dir(
+        game,
+        'sprites/zombie/death.png',
+        columns: 8,
+        frameSize: 64,
+        stepTime: 0.085,
+        loop: false,
+      ),
+    };
+    animation = _animBank![ZombieAnimState.walk]![0];
     paint = _normalPaint;
   }
 
@@ -54,21 +95,28 @@ class Zombie extends SpriteAnimationComponent with HasGameReference {
     health = maxHealth;
     speed = GameConfig.zombieBaseSpeed * (1.0 + (difficulty - 1.0) * 0.25);
     _attackCooldown = 0;
+    _attackAnimTimer = 0;
     _hitFlashTimer = 0;
+    _isDying = false;
+    _dyingTimer = 0;
     active = true;
     priority = position.y.toInt();
   }
 
   void deactivate() {
     active = false;
+    _isDying = false;
   }
 
+  /// Returns true if this hit killed the zombie.
   bool takeDamage(double dmg) {
-    if (!active) return false;
+    if (!isAlive) return false;
     health -= dmg;
-    _hitFlashTimer = 0.08;
+    _hitFlashTimer = 0.10;
     if (health <= 0) {
-      deactivate();
+      _isDying = true;
+      _dyingTimer = 0.65;
+      _setAnim(ZombieAnimState.death, _dirRow);
       return true;
     }
     return false;
@@ -83,7 +131,16 @@ class Zombie extends SpriteAnimationComponent with HasGameReference {
   }) {
     if (!active) return;
 
+    if (_isDying) {
+      _dyingTimer -= dt;
+      if (_dyingTimer <= 0) {
+        deactivate();
+      }
+      return;
+    }
+
     if (_attackCooldown > 0) _attackCooldown -= dt;
+    if (_attackAnimTimer > 0) _attackAnimTimer -= dt;
     if (_hitFlashTimer > 0) {
       _hitFlashTimer -= dt;
       paint = _hitFlashTimer > 0 ? _flashPaint : _normalPaint;
@@ -104,7 +161,7 @@ class Zombie extends SpriteAnimationComponent with HasGameReference {
     const sepR2 = sepR * sepR;
     for (int i = 0; i < allZombies.length; i++) {
       final other = allZombies[i];
-      if (!other.active || identical(other, this)) continue;
+      if (!other.isAlive || identical(other, this)) continue;
       final dx = position.x - other.position.x;
       final dy = position.y - other.position.y;
       final d2 = dx * dx + dy * dy;
@@ -127,14 +184,6 @@ class Zombie extends SpriteAnimationComponent with HasGameReference {
       position.y = nextY;
     }
 
-    if (_walkAnims != null && _flowDir.length2 > 0) {
-      final row = DirectionalSheet.directionRow(_flowDir);
-      if (row != _dirRow) {
-        _dirRow = row;
-        animation = _walkAnims![row];
-      }
-    }
-
     final half = GameConfig.zombieSize * 0.4;
     position.x = position.x.clamp(half, GameConfig.worldWidth - half);
     position.y = position.y.clamp(half, GameConfig.worldHeight - half);
@@ -147,7 +196,31 @@ class Zombie extends SpriteAnimationComponent with HasGameReference {
             GameConfig.zombieAttackRange * GameConfig.zombieAttackRange &&
         _attackCooldown <= 0) {
       _attackCooldown = GameConfig.zombieAttackCooldown;
+      _attackAnimTimer = 0.45;
       onAttackPlayer(GameConfig.zombieBaseDamage);
+    }
+
+    final row = _flowDir.length2 > 0
+        ? DirectionalSheet.directionRow(_flowDir)
+        : _dirRow;
+    final nextState = _hitFlashTimer > 0
+        ? ZombieAnimState.hit
+        : (_attackAnimTimer > 0 ? ZombieAnimState.attack : ZombieAnimState.walk);
+    _setAnim(nextState, row);
+  }
+
+  void _setAnim(ZombieAnimState nextState, int row) {
+    final bank = _animBank;
+    if (bank == null) return;
+    if (nextState != _state || row != _dirRow) {
+      _state = nextState;
+      _dirRow = row;
+      animation = bank[nextState]![row];
+      if (nextState == ZombieAnimState.attack ||
+          nextState == ZombieAnimState.hit ||
+          nextState == ZombieAnimState.death) {
+        animationTicker?.reset();
+      }
     }
   }
 

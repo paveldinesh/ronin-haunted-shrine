@@ -43,6 +43,27 @@ class M4Rifle extends Component {
       isReloading ? (_reloadTimer / GameConfig.m4ReloadDuration).clamp(0.0, 1.0) : 0.0;
 
   bool get canMelee => _meleeCooldownTimer <= 0;
+  bool get isMeleeing => _meleeFlashTimer > 0;
+  List<Sprite>? _muzzleFrames;
+
+  @override
+  Future<void> onLoad() async {
+    final g = findGame();
+    if (g != null) {
+      try {
+        final img = await g.images.load('sprites/effects/muzzle_flash.png');
+        _muzzleFrames = List<Sprite>.generate(
+          4,
+          (i) => Sprite(
+            img,
+            srcPosition: Vector2(i * 64.0, 0),
+            srcSize: Vector2.all(64),
+          ),
+          growable: false,
+        );
+      } catch (_) {}
+    }
+  }
 
   void startReload() {
     if (isReloading || ammoInMag >= magSize || reserveAmmo <= 0) return;
@@ -190,11 +211,22 @@ class M4Rifle extends Component {
     }
 
     if (_muzzleFlashTimer > 0) {
-      canvas.drawCircle(
-        Offset(_lastShotOrigin.x, _lastShotOrigin.y - 4),
-        3.5,
-        _muzzlePaint,
-      );
+      final frames = _muzzleFrames;
+      if (frames != null && frames.isNotEmpty) {
+        final idx = ((0.045 - _muzzleFlashTimer) / 0.012).floor().clamp(0, 3);
+        frames[idx].render(
+          canvas,
+          position: Vector2(_lastShotOrigin.x - 10, _lastShotOrigin.y - 14),
+          size: Vector2.all(20),
+          overridePaint: Paint()..filterQuality = FilterQuality.none,
+        );
+      } else {
+        canvas.drawCircle(
+          Offset(_lastShotOrigin.x, _lastShotOrigin.y - 4),
+          3.5,
+          _muzzlePaint,
+        );
+      }
     }
 
     if (_meleeFlashTimer > 0) {

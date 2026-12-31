@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
@@ -5,16 +6,17 @@ import '../../config/game_config.dart';
 
 /// A single pooled bullet. Reused across shots to avoid per-frame allocations.
 class Bullet extends PositionComponent {
-  Bullet() : super(size: Vector2(6, 2), anchor: Anchor.center);
+  Bullet({required this.pool}) : super(size: Vector2(14, 14), anchor: Anchor.center);
 
+  final BulletPool pool;
   bool active = false;
   final Vector2 velocity = Vector2.zero();
   double distanceTraveled = 0;
   double maxRange = GameConfig.m4BulletRange;
   double damage = GameConfig.m4Damage;
 
+  static final Paint _spritePaint = Paint()..filterQuality = FilterQuality.none;
   static final Paint _corePaint = Paint()..color = const Color(0xFFFFE082);
-  static final Paint _trailPaint = Paint()..color = const Color(0x88FF8F00);
 
   void spawn({
     required Vector2 origin,
@@ -28,7 +30,7 @@ class Bullet extends PositionComponent {
       ..setFrom(direction)
       ..normalize()
       ..scale(speed);
-    angle = velocity.screenAngle() - 1.5707963267948966;
+    angle = math.atan2(velocity.y, velocity.x);
     distanceTraveled = 0;
     maxRange = range;
     damage = dmg;
@@ -43,10 +45,8 @@ class Bullet extends PositionComponent {
   void step(double dt) {
     if (!active) return;
 
-    final stepX = velocity.x * dt;
-    final stepY = velocity.y * dt;
-    position.x += stepX;
-    position.y += stepY;
+    position.x += velocity.x * dt;
+    position.y += velocity.y * dt;
     distanceTraveled += velocity.length * dt;
     priority = position.y.toInt() + 1;
 
@@ -62,8 +62,17 @@ class Bullet extends PositionComponent {
   @override
   void render(Canvas canvas) {
     if (!active) return;
-    canvas.drawRect(const Rect.fromLTWH(-2, -1, 5, 2), _trailPaint);
-    canvas.drawRect(const Rect.fromLTWH(0, -1, 4, 2), _corePaint);
+    final tracer = pool.tracerSprite;
+    if (tracer != null) {
+      tracer.render(
+        canvas,
+        position: Vector2.zero(),
+        size: size,
+        overridePaint: _spritePaint,
+      );
+      return;
+    }
+    canvas.drawRect(const Rect.fromLTWH(4, 6, 5, 2), _corePaint);
   }
 }
 
@@ -74,6 +83,7 @@ class BulletPool extends Component {
   final int poolSize;
   late final List<Bullet> _bullets;
   int _nextIndex = 0;
+  Sprite? tracerSprite;
 
   List<Bullet> get bullets => _bullets;
 
@@ -85,7 +95,20 @@ class BulletPool extends Component {
 
   @override
   Future<void> onLoad() async {
-    _bullets = List<Bullet>.generate(poolSize, (_) => Bullet(), growable: false);
+    final g = findGame();
+    if (g != null) {
+      try {
+        tracerSprite = Sprite(
+          await g.images.load('sprites/effects/bullet_tracer.png'),
+        );
+      } catch (_) {}
+    }
+
+    _bullets = List<Bullet>.generate(
+      poolSize,
+      (_) => Bullet(pool: this),
+      growable: false,
+    );
     for (final b in _bullets) {
       await add(b);
     }

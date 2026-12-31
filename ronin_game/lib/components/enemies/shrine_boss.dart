@@ -7,7 +7,9 @@ import '../sprites/directional_sheet.dart';
 
 enum BossPhase { phase1, phase2 }
 
-/// Level 5 multi-phase Shrine Boss with 8-direction sprite animations.
+enum BossAnimState { idle, walk, attack, hit, phaseShift, death }
+
+/// Level 5 multi-phase Shrine Boss with full 8-direction animation states.
 class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
   ShrineBoss({required this.flowField})
       : super(
@@ -23,6 +25,8 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
   BossPhase phase = BossPhase.phase1;
 
   double _attackCooldown = 0;
+  double _attackAnimTimer = 0;
+  double _phaseShiftTimer = 0;
   double _lungeCooldown = 3.5;
   double _lungeTimer = 0;
   double _summonCooldown = 6.0;
@@ -31,7 +35,8 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
   final Vector2 _lungeDir = Vector2.zero();
   final Vector2 _moveDir = Vector2.zero();
 
-  List<SpriteAnimation>? _walkAnims;
+  Map<BossAnimState, List<SpriteAnimation>>? _animBank;
+  BossAnimState _state = BossAnimState.walk;
   int _dirRow = 0;
 
   static final Paint _phase1Paint = Paint()..filterQuality = FilterQuality.none;
@@ -48,14 +53,55 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
 
   @override
   Future<void> onLoad() async {
-    _walkAnims = await DirectionalSheet.load8Dir(
-      game,
-      'sprites/boss/walk.png',
-      columns: 6,
-      frameSize: 96,
-      stepTime: 0.12,
-    );
-    animation = _walkAnims![0];
+    _animBank = {
+      BossAnimState.idle: await DirectionalSheet.load8Dir(
+        game,
+        'sprites/boss/idle.png',
+        columns: 4,
+        frameSize: 96,
+        stepTime: 0.20,
+      ),
+      BossAnimState.walk: await DirectionalSheet.load8Dir(
+        game,
+        'sprites/boss/walk.png',
+        columns: 6,
+        frameSize: 96,
+        stepTime: 0.12,
+      ),
+      BossAnimState.attack: await DirectionalSheet.load8Dir(
+        game,
+        'sprites/boss/attack.png',
+        columns: 8,
+        frameSize: 96,
+        stepTime: 0.10,
+        loop: false,
+      ),
+      BossAnimState.hit: await DirectionalSheet.load8Dir(
+        game,
+        'sprites/boss/hit.png',
+        columns: 3,
+        frameSize: 96,
+        stepTime: 0.08,
+        loop: false,
+      ),
+      BossAnimState.phaseShift: await DirectionalSheet.load8Dir(
+        game,
+        'sprites/boss/phase_shift.png',
+        columns: 8,
+        frameSize: 96,
+        stepTime: 0.10,
+        loop: false,
+      ),
+      BossAnimState.death: await DirectionalSheet.load8Dir(
+        game,
+        'sprites/boss/death.png',
+        columns: 8,
+        frameSize: 96,
+        stepTime: 0.13,
+        loop: false,
+      ),
+    };
+    animation = _animBank![BossAnimState.walk]![0];
     paint = _phase1Paint;
   }
 
@@ -65,6 +111,8 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
     health = maxHealth;
     phase = BossPhase.phase1;
     _attackCooldown = 0;
+    _attackAnimTimer = 0;
+    _phaseShiftTimer = 0;
     _lungeCooldown = 3.0;
     _lungeTimer = 0;
     _summonCooldown = 5.0;
@@ -83,6 +131,7 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
     _hitFlashTimer = 0.08;
     if (health <= maxHealth * 0.5 && phase == BossPhase.phase1) {
       phase = BossPhase.phase2;
+      _phaseShiftTimer = 0.8;
     }
     if (health <= 0) {
       active = false;
@@ -100,6 +149,8 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
     if (!active) return;
 
     if (_attackCooldown > 0) _attackCooldown -= worldDt;
+    if (_attackAnimTimer > 0) _attackAnimTimer -= worldDt;
+    if (_phaseShiftTimer > 0) _phaseShiftTimer -= worldDt;
     if (_hitFlashTimer > 0) {
       _hitFlashTimer -= worldDt;
       paint = _hitFlashTimer > 0
@@ -117,6 +168,7 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
       if (_lungeCooldown <= 0 && _lungeTimer <= 0) {
         _lungeCooldown = 4.0;
         _lungeTimer = 0.35;
+        _attackAnimTimer = 0.5;
         _lungeDir
           ..setFrom(playerPos)
           ..sub(position);
@@ -144,14 +196,6 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
       _moveWithCollision(_moveDir.x * baseSpeed * worldDt, _moveDir.y * baseSpeed * worldDt);
     }
 
-    if (_walkAnims != null && _moveDir.length2 > 0) {
-      final row = DirectionalSheet.directionRow(_moveDir);
-      if (row != _dirRow) {
-        _dirRow = row;
-        animation = _walkAnims![row];
-      }
-    }
-
     priority = position.y.toInt();
 
     final dxP = playerPos.x - position.x;
@@ -159,7 +203,30 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
     const hitRange = 28.0;
     if (dxP * dxP + dyP * dyP <= hitRange * hitRange && _attackCooldown <= 0) {
       _attackCooldown = isPhase2 ? 0.75 : 1.05;
+      _attackAnimTimer = 0.5;
       onAttackPlayer(isPhase2 ? 22.0 : 16.0);
+    }
+
+    final row = _moveDir.length2 > 0
+        ? DirectionalSheet.directionRow(_moveDir)
+        : _dirRow;
+    final nextState = _phaseShiftTimer > 0
+        ? BossAnimState.phaseShift
+        : (_attackAnimTimer > 0 ? BossAnimState.attack : BossAnimState.walk);
+    _setAnim(nextState, row);
+  }
+
+  void _setAnim(BossAnimState nextState, int row) {
+    final bank = _animBank;
+    if (bank == null) return;
+    if (nextState != _state || row != _dirRow) {
+      _state = nextState;
+      _dirRow = row;
+      animation = bank[nextState]![row];
+      if (nextState == BossAnimState.attack ||
+          nextState == BossAnimState.phaseShift) {
+        animationTicker?.reset();
+      }
     }
   }
 

@@ -264,6 +264,8 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
       nextState = RoninAnimState.sidestep;
     } else if (katana.isSwinging) {
       nextState = RoninAnimState.katana;
+    } else if (m4.isMeleeing) {
+      nextState = RoninAnimState.butt;
     } else if (m4.isReloading) {
       nextState = RoninAnimState.reload;
     } else if (m4.isFiring) {

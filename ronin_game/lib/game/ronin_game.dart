@@ -324,7 +324,7 @@ class RoninGame extends FlameGame {
       }
       for (int zi = 0; zi < zombies.length; zi++) {
         final z = zombies[zi];
-        if (!z.active) continue;
+        if (!z.isAlive) continue;
         final dx = b.position.x - z.position.x;
         final dy = b.position.y - z.position.y;
         if (dx * dx + dy * dy <= zombieHitR2) {
@@ -355,7 +355,7 @@ class RoninGame extends FlameGame {
       }
       for (int zi = 0; zi < zombies.length; zi++) {
         final z = zombies[zi];
-        if (!z.active || arc.hitIds.contains(z.id)) continue;
+        if (!z.isAlive || arc.hitIds.contains(z.id)) continue;
         final dx = arc.position.x - z.position.x;
         final dy = arc.position.y - z.position.y;
         if (dx * dx + dy * dy <= hitR2) {
@@ -410,7 +410,7 @@ class RoninGame extends FlameGame {
     const range2 = GameConfig.m4MeleeRange * GameConfig.m4MeleeRange;
     for (int i = 0; i < zombies.length; i++) {
       final z = zombies[i];
-      if (!z.active) continue;
+      if (!z.isAlive) continue;
       final dx = z.position.x - player.position.x;
       final dy = z.position.y - player.position.y;
       final d2 = dx * dx + dy * dy;

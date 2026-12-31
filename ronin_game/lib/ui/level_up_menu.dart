@@ -13,12 +13,14 @@ class UpgradeOption {
     required this.upgrade,
     required this.title,
     required this.description,
+    required this.iconPath,
     required this.accent,
   });
 
   final WeaponUpgrade upgrade;
   final String title;
   final String description;
+  final String iconPath;
   final Color accent;
 }
 
@@ -27,30 +29,35 @@ const List<UpgradeOption> allUpgradeOptions = [
     upgrade: WeaponUpgrade.m4Scope,
     title: 'M4 SCOPE',
     description: '+70 px bullet range',
+    iconPath: 'assets/weapons/m4_scope.png',
     accent: Color(0xFF4DD0E1),
   ),
   UpgradeOption(
     upgrade: WeaponUpgrade.m4Suppressor,
     title: 'SUPPRESSOR',
     description: '+60 bullet speed & +5 dmg',
+    iconPath: 'assets/weapons/m4_suppressor.png',
     accent: Color(0xFF80CBC4),
   ),
   UpgradeOption(
     upgrade: WeaponUpgrade.extendedMag,
     title: 'EXTENDED MAG',
     description: '+10 mag capacity & ammo',
+    iconPath: 'assets/weapons/m4_extended_mag.png',
     accent: Color(0xFFFFB74D),
   ),
   UpgradeOption(
     upgrade: WeaponUpgrade.damageBoost,
     title: 'DAMAGE BOOST',
     description: '+20% M4 & Katana damage',
+    iconPath: 'assets/weapons/m4.png',
     accent: Color(0xFFFF7043),
   ),
   UpgradeOption(
     upgrade: WeaponUpgrade.katanaSliceDistance,
     title: 'KATANA REACH',
     description: '+1 tile crescent slice range',
+    iconPath: 'assets/weapons/katana.png',
     accent: Color(0xFFA5D6A7),
   ),
 ];
@@ -114,6 +121,13 @@ class LevelUpMenu extends StatelessWidget {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
+                              Image.asset(
+                                opt.iconPath,
+                                width: 32,
+                                height: 32,
+                                filterQuality: FilterQuality.none,
+                              ),
+                              const SizedBox(height: 6),
                               Text(
                                 opt.title,
                                 textAlign: TextAlign.center,
@@ -124,7 +138,7 @@ class LevelUpMenu extends StatelessWidget {
                                   fontFamily: 'monospace',
                                 ),
                               ),
-                              const SizedBox(height: 6),
+                              const SizedBox(height: 4),
                               Text(
                                 opt.description,
                                 textAlign: TextAlign.center,
