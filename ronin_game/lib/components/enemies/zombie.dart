@@ -3,7 +3,6 @@ import 'dart:ui';
 
 import 'package:flame/components.dart';
 import '../../config/game_config.dart';
-import '../../game/ronin_game.dart';
 import '../../world/flow_field.dart';
 import '../effects/vfx_system.dart';
 import '../sprites/directional_sheet.dart';
@@ -46,39 +45,20 @@ class Zombie extends SpriteAnimationComponent with HasGameReference {
 
   VfxSystem? _vfx;
 
+  void bindSharedAnimations(
+    Map<ZombieAnimState, List<SpriteAnimation>> sharedBank,
+    VfxSystem? vfx,
+  ) {
+    _animBank = sharedBank;
+    _vfx = vfx;
+    animation = sharedBank[ZombieAnimState.walk]![0];
+    paint = _normalPaint;
+  }
+
   @override
   Future<void> onLoad() async {
-    final rg = game as RoninGame;
-    _vfx = rg.vfxSystem;
-    final manifest = rg.spriteManifest;
-    _animBank = {
-      ZombieAnimState.idle: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'zombie/idle',
-      ),
-      ZombieAnimState.walk: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'zombie/walk',
-      ),
-      ZombieAnimState.attack: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'zombie/attack',
-      ),
-      ZombieAnimState.hit: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'zombie/hit',
-      ),
-      ZombieAnimState.death: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'zombie/death',
-      ),
-    };
-    animation = _animBank![ZombieAnimState.walk]![0];
+    // Animations are loaded once in ZombieSpawner and bound via bindSharedAnimations
+    // to avoid 500 redundant async asset loads for 100 pooled zombies.
     paint = _normalPaint;
   }
 

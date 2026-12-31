@@ -2,7 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flame/components.dart';
 import '../../config/game_config.dart';
+import '../../game/ronin_game.dart';
 import '../../world/flow_field.dart';
+import '../sprites/directional_sheet.dart';
 import 'zombie.dart';
 
 /// Manages the pre-allocated Zombie pool and spawns waves just outside the
@@ -33,12 +35,48 @@ class ZombieSpawner extends Component {
 
   @override
   Future<void> onLoad() async {
+    final rg = findGame() as RoninGame?;
+    Map<ZombieAnimState, List<SpriteAnimation>>? sharedBank;
+    if (rg != null) {
+      final manifest = rg.spriteManifest;
+      sharedBank = {
+        ZombieAnimState.idle: await DirectionalSheet.loadFromManifest(
+          rg,
+          manifest,
+          'zombie/idle',
+        ),
+        ZombieAnimState.walk: await DirectionalSheet.loadFromManifest(
+          rg,
+          manifest,
+          'zombie/walk',
+        ),
+        ZombieAnimState.attack: await DirectionalSheet.loadFromManifest(
+          rg,
+          manifest,
+          'zombie/attack',
+        ),
+        ZombieAnimState.hit: await DirectionalSheet.loadFromManifest(
+          rg,
+          manifest,
+          'zombie/hit',
+        ),
+        ZombieAnimState.death: await DirectionalSheet.loadFromManifest(
+          rg,
+          manifest,
+          'zombie/death',
+        ),
+      };
+    }
+
     zombies = List<Zombie>.generate(
       GameConfig.maxActiveZombies,
       (i) => Zombie(id: i),
       growable: false,
     );
     for (final z in zombies) {
+      if (sharedBank != null) {
+        z.bindSharedAnimations(sharedBank, rg?.vfxSystem);
+      }
       await add(z);
     }
   }

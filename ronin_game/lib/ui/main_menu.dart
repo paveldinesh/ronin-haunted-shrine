@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 class MainMenu extends StatefulWidget {
   const MainMenu({
     super.key,
+    required this.isReady,
     required this.rainEnabled,
     required this.reduceFlashes,
     required this.hasActiveRun,
@@ -17,6 +18,7 @@ class MainMenu extends StatefulWidget {
     required this.onToggleReduceFlashes,
   });
 
+  final bool isReady;
   final bool rainEnabled;
   final bool reduceFlashes;
   final bool hasActiveRun;
@@ -130,11 +132,11 @@ class _MainMenuState extends State<MainMenu> {
         ),
         const SizedBox(height: 16),
         _PixelMenuButton(
-          label: 'PLAY',
+          label: widget.isReady ? 'PLAY' : 'LOADING...',
           normalPath: 'assets/buttons/btn_play_normal.png',
           pressedPath: 'assets/buttons/btn_play_pressed.png',
           disabledPath: 'assets/buttons/btn_play_disabled.png',
-          enabled: true,
+          enabled: widget.isReady,
           onTap: widget.onStart,
         ),
         const SizedBox(height: 8),

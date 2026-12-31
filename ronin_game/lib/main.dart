@@ -31,6 +31,7 @@ Future<void> main() async {
               builder: (context, _, _) {
                 if (!game.isStarted) {
                   return MainMenu(
+                    isReady: game.isLoadedReady,
                     rainEnabled: game.rainEnabled,
                     reduceFlashes: game.reduceFlashes,
                     hasActiveRun: game.hasSavedRun && game.gameResult == GameResult.playing,

@@ -46,6 +46,7 @@ class RoninGame extends FlameGame {
   int kills = 0;
 
   // Progression & Boss state
+  bool isLoadedReady = false;
   bool isStarted = false;
   bool isPaused = false;
   bool hasSavedRun = false;
@@ -167,6 +168,8 @@ class RoninGame extends FlameGame {
 
     camera.viewfinder.position = startPos;
     camera.viewfinder.anchor = Anchor.center;
+    isLoadedReady = true;
+    hudTick.value++;
   }
 
   @override
@@ -534,7 +537,9 @@ class RoninGame extends FlameGame {
 
   void toggleRain() {
     rainEnabled = !rainEnabled;
-    rainSystem.enabled = rainEnabled;
+    if (isLoadedReady) {
+      rainSystem.enabled = rainEnabled;
+    }
     hudTick.value++;
   }
 
@@ -545,6 +550,7 @@ class RoninGame extends FlameGame {
   }
 
   void startRun() {
+    if (!isLoadedReady) return;
     restartRun();
     isStarted = true;
     isPaused = false;
@@ -553,7 +559,7 @@ class RoninGame extends FlameGame {
   }
 
   void continueRun() {
-    if (!hasSavedRun || gameResult != GameResult.playing) return;
+    if (!isLoadedReady || !hasSavedRun || gameResult != GameResult.playing) return;
     isStarted = true;
     isPaused = false;
     hudTick.value++;
