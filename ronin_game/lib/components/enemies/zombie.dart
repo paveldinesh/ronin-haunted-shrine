@@ -38,6 +38,8 @@ class Zombie extends SpriteAnimationComponent with HasGameReference {
   double attackDamage = GameConfig.zombieBaseDamage;
   double _attackCooldown = 0;
   double _attackAnimTimer = 0;
+  double _pendingAttackTimer = 0;
+  double _pendingAttackDamage = 0;
   double _hitFlashTimer = 0;
   double _hurtAnimTimer = 0;
   double _burnTimer = 0;
@@ -141,6 +143,8 @@ class Zombie extends SpriteAnimationComponent with HasGameReference {
 
     _attackCooldown = 0;
     _attackAnimTimer = 0;
+    _pendingAttackTimer = 0;
+    _pendingAttackDamage = 0;
     _hitFlashTimer = 0;
     _hurtAnimTimer = 0;
     _burnTimer = 0;
@@ -269,6 +273,27 @@ class Zombie extends SpriteAnimationComponent with HasGameReference {
     if (_attackCooldown > 0) _attackCooldown -= dt;
     if (_attackAnimTimer > 0) _attackAnimTimer -= dt;
     if (_hurtAnimTimer > 0) _hurtAnimTimer -= dt;
+    if (_pendingAttackTimer > 0) {
+      _pendingAttackTimer -= dt;
+      if (_pendingAttackTimer <= 0) {
+        final dxHit = playerPos.x - position.x;
+        final dyHit = playerPos.y - position.y;
+        const strikeRange = GameConfig.zombieAttackRange + 4.0;
+        if (dxHit * dxHit + dyHit * dyHit <= strikeRange * strikeRange &&
+            _stunTimer <= 0) {
+          _vfx?.spawn(
+            'combat/zombie_attack',
+            position: Vector2(
+              (position.x + playerPos.x) * 0.5,
+              (position.y + playerPos.y) * 0.5 - 4,
+            ),
+            displaySize: 24,
+            priority: VfxPriority.enemyCombat,
+          );
+          onAttackPlayer(_pendingAttackDamage);
+        }
+      }
+    }
     if (_slowTimer > 0) _slowTimer -= dt;
     if (_stunTimer > 0) _stunTimer -= dt;
     if (_burnTimer > 0) {
@@ -357,16 +382,8 @@ class Zombie extends SpriteAnimationComponent with HasGameReference {
         _attackCooldown <= 0) {
       _attackCooldown = GameConfig.zombieAttackCooldown;
       _attackAnimTimer = 0.55;
-      _vfx?.spawn(
-        'combat/zombie_attack',
-        position: Vector2(
-          (position.x + playerPos.x) * 0.5,
-          (position.y + playerPos.y) * 0.5 - 4,
-        ),
-        displaySize: 24,
-        priority: VfxPriority.enemyCombat,
-      );
-      onAttackPlayer(attackDamage);
+      _pendingAttackTimer = 0.24;
+      _pendingAttackDamage = attackDamage;
     }
 
     if (_flowDir.x < -0.01) {

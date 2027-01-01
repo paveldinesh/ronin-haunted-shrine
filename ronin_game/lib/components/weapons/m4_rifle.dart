@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui';
 
 import 'package:flame/components.dart';
 import '../../config/game_config.dart';
@@ -201,12 +200,14 @@ class M4Rifle extends Component {
     dir.rotate(jitter);
 
     _lastShotDir.setFrom(dir);
-    _lastShotOrigin
-      ..setFrom(origin)
-      ..addScaled(dir, 12);
+    final muzzlePos = Vector2(
+      origin.x + dir.x * 13,
+      origin.y - 12.5 + dir.y * 13,
+    );
+    _lastShotOrigin.setFrom(muzzlePos);
 
     bulletPool.spawn(
-      origin: _lastShotOrigin,
+      origin: muzzlePos,
       direction: dir,
       speed: bulletSpeed,
       range: bulletRange,
@@ -214,7 +215,6 @@ class M4Rifle extends Component {
     );
 
     final shotAngle = math.atan2(dir.y, dir.x);
-    final muzzlePos = Vector2(_lastShotOrigin.x, _lastShotOrigin.y - 6);
     if (hasSuppressor) {
       vfx?.spawn(
         'm4/suppressor_flash',
@@ -253,21 +253,6 @@ class M4Rifle extends Component {
 
     if (ammoInMag == 0 && reserveAmmo > 0) {
       startReload();
-    }
-  }
-
-  static final Paint _aimLinePaint = Paint()
-    ..color = const Color(0x3380CBC4)
-    ..strokeWidth = 1.0;
-
-  /// Renders subtle Zomboid-style aim sightline.
-  void renderWorldFx(Canvas canvas, Vector2 playerPos, Vector2 aimDir) {
-    if (aimDir.length2 > 0) {
-      canvas.drawLine(
-        Offset(playerPos.x + aimDir.x * 10, playerPos.y - 6 + aimDir.y * 10),
-        Offset(playerPos.x + aimDir.x * 46, playerPos.y - 6 + aimDir.y * 46),
-        _aimLinePaint,
-      );
     }
   }
 }

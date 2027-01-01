@@ -29,7 +29,7 @@ enum RoninAnimState {
 
 /// The masterless samurai (Ronin) player component.
 /// Uses independent movement + aim vectors (Project Zomboid aim-strafe style)
-/// and V4 manifest-driven 8-direction sprite sheets.
+/// and the `characters/ronin_ghost_64px.png` sprite sheet.
 class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
   RoninPlayer({
     required super.position,
@@ -102,6 +102,13 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
   Future<void> onLoad() async {
     final rg = game as RoninGame;
     final sheet = await rg.images.load('characters/ronin_ghost_64px.png');
+    final walkAnim = DirectionalSheet.loadRowFromImage(
+      sheet,
+      row: 1,
+      frames: 8,
+      fps: 10,
+      loop: true,
+    );
     final runAnim = DirectionalSheet.loadRowFromImage(
       sheet,
       row: 1,
@@ -116,18 +123,25 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
       fps: 16,
       loop: true,
     );
+    final buttAnim = DirectionalSheet.loadColsFromImage(
+      sheet,
+      row: 5,
+      cols: const [0, 7],
+      fps: 14,
+      loop: false,
+    );
     final katanaAnim = DirectionalSheet.loadColsFromImage(
       sheet,
       row: 4,
       cols: const [0, 1, 2, 7],
-      fps: 14,
+      fps: 18,
       loop: false,
     );
     final dashAnim = DirectionalSheet.loadColsFromImage(
       sheet,
       row: 5,
-      cols: const [0, 1, 2],
-      fps: 16,
+      cols: const [0, 6, 7],
+      fps: 15,
       loop: false,
     );
     final rollAnim = DirectionalSheet.loadRowFromImage(
@@ -145,7 +159,7 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
         fps: 8,
         loop: true,
       ),
-      RoninAnimState.walk: runAnim,
+      RoninAnimState.walk: walkAnim,
       RoninAnimState.runAim: runAnim,
       RoninAnimState.runFire: shootAnim,
       RoninAnimState.fire: shootAnim,
@@ -153,10 +167,10 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
         sheet,
         row: 3,
         frames: 8,
-        fps: 6,
+        fps: 8.0 / GameConfig.m4ReloadDuration,
         loop: false,
       ),
-      RoninAnimState.butt: katanaAnim,
+      RoninAnimState.butt: buttAnim,
       RoninAnimState.katana: katanaAnim,
       RoninAnimState.dash: dashAnim,
       RoninAnimState.roll: rollAnim,
@@ -164,7 +178,7 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
         sheet,
         row: 6,
         cols: const [1, 2, 3, 4],
-        fps: 12,
+        fps: 16,
         loop: false,
       ),
       RoninAnimState.death: DirectionalSheet.loadRowFromImage(

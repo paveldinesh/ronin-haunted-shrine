@@ -34,6 +34,8 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
 
   double _attackCooldown = 0;
   double _attackAnimTimer = 0;
+  double _pendingAttackTimer = 0;
+  double _pendingAttackDamage = 0;
   double _phaseShiftTimer = 0;
   double _lungeCooldown = 3.5;
   double _lungeTimer = 0;
@@ -177,6 +179,8 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
     phase = BossPhase.phase1;
     _attackCooldown = 0;
     _attackAnimTimer = 0;
+    _pendingAttackTimer = 0;
+    _pendingAttackDamage = 0;
     _phaseShiftTimer = 0;
     _lungeCooldown = 3.0;
     _lungeTimer = 0;
@@ -248,6 +252,24 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
     if (_attackCooldown > 0) _attackCooldown -= worldDt;
     if (_attackAnimTimer > 0) _attackAnimTimer -= worldDt;
     if (_phaseShiftTimer > 0) _phaseShiftTimer -= worldDt;
+    if (_pendingAttackTimer > 0) {
+      _pendingAttackTimer -= worldDt;
+      if (_pendingAttackTimer <= 0) {
+        final dxHit = playerPos.x - position.x;
+        final dyHit = playerPos.y - position.y;
+        const strikeRange = 30.0;
+        if (dxHit * dxHit + dyHit * dyHit <= strikeRange * strikeRange) {
+          _vfx?.spawn(
+            'boss/boss_slam',
+            position: position,
+            displaySize: 72,
+            priority: VfxPriority.bossTelegraph,
+          );
+          _vfx?.triggerShake(2.0, 0.10);
+          onAttackPlayer(_pendingAttackDamage);
+        }
+      }
+    }
     if (_hitFlashTimer > 0) {
       _hitFlashTimer -= worldDt;
       paint = _hitFlashTimer > 0
@@ -308,14 +330,8 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
     if (dxP * dxP + dyP * dyP <= hitRange * hitRange && _attackCooldown <= 0) {
       _attackCooldown = isPhase2 ? 0.75 : 1.05;
       _attackAnimTimer = 0.5;
-      _vfx?.spawn(
-        'boss/boss_slam',
-        position: position,
-        displaySize: 72,
-        priority: VfxPriority.bossTelegraph,
-      );
-      _vfx?.triggerShake(2.0, 0.10);
-      onAttackPlayer(isPhase2 ? 22.0 : 16.0);
+      _pendingAttackTimer = 0.26;
+      _pendingAttackDamage = isPhase2 ? 22.0 : 16.0;
     }
 
     if (_moveDir.x < -0.01) {

@@ -570,8 +570,8 @@ class RoninGame extends FlameGame {
       if (!b.active) continue;
       if (shrineBoss.active) {
         final bdx = b.position.x - shrineBoss.position.x;
-        final bdy = b.position.y - shrineBoss.position.y;
-        if (bdx * bdx + bdy * bdy <= 28.0 * 28.0) {
+        final bdy = b.position.y - (shrineBoss.position.y - 20.0);
+        if (bdx * bdx + bdy * bdy <= 30.0 * 30.0) {
           b.deactivate();
           if (shrineBoss.takeDamage(b.damage, hitFromPos: b.position)) {
             _onBossDefeated();
@@ -583,12 +583,12 @@ class RoninGame extends FlameGame {
         final z = zombies[zi];
         if (!z.isAlive) continue;
         final dx = b.position.x - z.position.x;
-        final dy = b.position.y - z.position.y;
+        final dy = b.position.y - (z.position.y - 10.0);
         if (dx * dx + dy * dy <= zombieHitR2) {
           b.deactivate();
           vfxSystem.spawn(
             'm4/enemy_impact',
-            position: Vector2(b.position.x, b.position.y - 4),
+            position: b.position,
             displaySize: 22,
             priority: VfxPriority.playerCombat,
           );
@@ -937,7 +937,6 @@ class _WeaponFxLayer extends Component {
 
   @override
   void render(Canvas canvas) {
-    m4.renderWorldFx(canvas, player.position, player.aimDir);
     katana.renderSwingFx(canvas, player.position);
   }
 }
