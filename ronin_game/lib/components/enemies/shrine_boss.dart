@@ -6,6 +6,7 @@ import '../../game/ronin_game.dart';
 import '../../world/flow_field.dart';
 import '../effects/vfx_system.dart';
 import '../sprites/directional_sheet.dart';
+import 'boss_catalog.dart';
 
 enum BossPhase { phase1, phase2 }
 
@@ -22,6 +23,11 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
   final FlowField flowField;
 
   bool active = false;
+  int currentBossRank = 1;
+  String currentBossName = 'Cursed Knight';
+  String currentWeakPoint = 'Helm';
+  BossWeakPointKind currentWeakPointKind = BossWeakPointKind.katanaBreak;
+  bool hasDoubledHpOnRetry = false;
   double health = GameConfig.bossBaseHealth;
   double maxHealth = GameConfig.bossBaseHealth;
   BossPhase phase = BossPhase.phase1;
@@ -37,9 +43,10 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
   final Vector2 _lungeDir = Vector2.zero();
   final Vector2 _moveDir = Vector2.zero();
 
-  Map<BossAnimState, List<SpriteAnimation>>? _animBank;
+  final Map<int, Map<BossAnimState, SpriteAnimation>> _bankCache = {};
+  Map<BossAnimState, SpriteAnimation>? _animBank;
   BossAnimState _state = BossAnimState.walk;
-  int _dirRow = 0;
+  bool _facingLeft = false;
 
   static final Paint _phase1Paint = Paint()..filterQuality = FilterQuality.none;
   static final Paint _phase2Paint = Paint()
@@ -55,50 +62,117 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
 
   VfxSystem? _vfx;
 
+  /// Shared 8x4 animation template for Boss 1 (96x96) and Bosses 2–20 (128x128).
+  static Map<BossAnimState, SpriteAnimation> buildTemplateBank(
+    Image sheet, {
+    double frameSize = 128.0,
+  }) {
+    return {
+      BossAnimState.idle: DirectionalSheet.loadColsFromImage(
+        sheet,
+        row: 0,
+        cols: const [0, 1, 2, 3, 4],
+        fps: 6,
+        loop: true,
+        frameWidth: frameSize,
+        frameHeight: frameSize,
+      ),
+      BossAnimState.walk: DirectionalSheet.loadColsFromImage(
+        sheet,
+        row: 0,
+        cols: const [5, 6, 7],
+        fps: 7,
+        loop: true,
+        frameWidth: frameSize,
+        frameHeight: frameSize,
+      ),
+      BossAnimState.attack: DirectionalSheet.loadColsFromImage(
+        sheet,
+        row: 1,
+        cols: const [2, 3, 4, 5, 6, 7],
+        fps: 10,
+        loop: false,
+        frameWidth: frameSize,
+        frameHeight: frameSize,
+      ),
+      BossAnimState.hit: DirectionalSheet.loadColsFromImage(
+        sheet,
+        row: 2,
+        cols: const [0, 1, 2, 3, 4],
+        fps: 10,
+        loop: false,
+        frameWidth: frameSize,
+        frameHeight: frameSize,
+      ),
+      BossAnimState.phaseShift: DirectionalSheet.loadColsFromImage(
+        sheet,
+        row: 2,
+        cols: const [6, 7],
+        fps: 6,
+        loop: false,
+        frameWidth: frameSize,
+        frameHeight: frameSize,
+      ),
+      BossAnimState.death: DirectionalSheet.loadColsFromImage(
+        sheet,
+        row: 3,
+        cols: const [2, 3, 4, 5],
+        fps: 6,
+        loop: false,
+        frameWidth: frameSize,
+        frameHeight: frameSize,
+      ),
+    };
+  }
+
   @override
   Future<void> onLoad() async {
     final rg = game as RoninGame;
     _vfx = rg.vfxSystem;
-    final manifest = rg.spriteManifest;
-    _animBank = {
-      BossAnimState.idle: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'boss/idle',
-      ),
-      BossAnimState.walk: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'boss/walk',
-      ),
-      BossAnimState.attack: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'boss/attack',
-      ),
-      BossAnimState.hit: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'boss/hit',
-      ),
-      BossAnimState.phaseShift: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'boss/phase_shift',
-      ),
-      BossAnimState.death: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'boss/death',
-      ),
-    };
-    animation = _animBank![BossAnimState.walk]![0];
+    final boss1 = BossCatalog.forRank(1);
+    final sheet = await rg.images.load(boss1.sheetPath);
+    final bank = buildTemplateBank(sheet, frameSize: boss1.frameSize);
+    _bankCache[1] = bank;
+    _animBank = bank;
+    animation = bank[BossAnimState.walk];
     paint = _phase1Paint;
   }
 
-  void spawn(Vector2 spawnPos) {
+  Future<void> _ensureBossBankLoaded(BossDefinition def) async {
+    final cached = _bankCache[def.rank];
+    if (cached != null) {
+      _animBank = cached;
+      animation = cached[BossAnimState.walk];
+      return;
+    }
+    try {
+      final rg = findGame() as RoninGame?;
+      if (rg == null) return;
+      final sheet = await rg.images.load(def.sheetPath);
+      final bank = buildTemplateBank(sheet, frameSize: def.frameSize);
+      _bankCache[def.rank] = bank;
+      _animBank = bank;
+      animation = bank[BossAnimState.walk];
+    } catch (_) {}
+  }
+
+  void spawn(Vector2 spawnPos, {BossDefinition? definition, bool retryAfterLoss = false}) {
+    final def = definition ?? BossCatalog.forRank(1);
+    currentBossRank = def.rank;
+    currentBossName = def.name;
+    currentWeakPoint = def.weakPoint;
+    currentWeakPointKind = def.weakPointKind;
+    _ensureBossBankLoaded(def);
     position.setFrom(spawnPos);
-    maxHealth = GameConfig.bossBaseHealth;
+    final baseHp = GameConfig.bossBaseHealth * (1.0 + (def.rank - 1) * 0.12);
+    if (retryAfterLoss) {
+      // Double HP once on first loss, then stay doubled on subsequent retries.
+      hasDoubledHpOnRetry = true;
+      maxHealth = baseHp * 2.0;
+    } else {
+      hasDoubledHpOnRetry = false;
+      maxHealth = baseHp;
+    }
     health = maxHealth;
     phase = BossPhase.phase1;
     _attackCooldown = 0;
@@ -116,9 +190,28 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
     active = false;
   }
 
-  bool takeDamage(double dmg) {
+  bool isWeakPointHit({bool fromKatana = false, Vector2? hitFromPos}) {
+    switch (currentWeakPointKind) {
+      case BossWeakPointKind.katanaBreak:
+        return fromKatana;
+      case BossWeakPointKind.flankRear:
+        if (hitFromPos == null) return false;
+        final dx = hitFromPos.x - position.x;
+        // Behind boss facing direction
+        return _facingLeft ? dx > 0 : dx < 0;
+      case BossWeakPointKind.openWindow:
+        return _attackAnimTimer > 0 || _phaseShiftTimer > 0;
+      case BossWeakPointKind.elemental:
+        return fromKatana && phase == BossPhase.phase2;
+    }
+  }
+
+  bool takeDamage(double dmg, {bool fromKatana = false, Vector2? hitFromPos}) {
     if (!active) return false;
-    health = (health - dmg).clamp(0.0, maxHealth);
+    final effectiveDmg = isWeakPointHit(fromKatana: fromKatana, hitFromPos: hitFromPos)
+        ? dmg * 1.5
+        : dmg;
+    health = (health - effectiveDmg).clamp(0.0, maxHealth);
     _hitFlashTimer = 0.08;
     if (health <= maxHealth * 0.5 && phase == BossPhase.phase1) {
       phase = BossPhase.phase2;
@@ -225,22 +318,28 @@ class ShrineBoss extends SpriteAnimationComponent with HasGameReference {
       onAttackPlayer(isPhase2 ? 22.0 : 16.0);
     }
 
-    final row = _moveDir.length2 > 0
-        ? DirectionalSheet.directionRow(_moveDir)
-        : _dirRow;
+    if (_moveDir.x < -0.01) {
+      _facingLeft = true;
+    } else if (_moveDir.x > 0.01) {
+      _facingLeft = false;
+    }
+    final desiredScaleX = _facingLeft ? -1.0 : 1.0;
+    if (scale.x != desiredScaleX) {
+      scale.x = desiredScaleX;
+    }
+
     final nextState = _phaseShiftTimer > 0
         ? BossAnimState.phaseShift
         : (_attackAnimTimer > 0 ? BossAnimState.attack : BossAnimState.walk);
-    _setAnim(nextState, row);
+    _setAnim(nextState);
   }
 
-  void _setAnim(BossAnimState nextState, int row) {
+  void _setAnim(BossAnimState nextState) {
     final bank = _animBank;
     if (bank == null) return;
-    if (nextState != _state || row != _dirRow) {
+    if (nextState != _state) {
       _state = nextState;
-      _dirRow = row;
-      animation = bank[nextState]![row];
+      animation = bank[nextState];
       if (nextState == BossAnimState.attack ||
           nextState == BossAnimState.phaseShift) {
         animationTicker?.reset();

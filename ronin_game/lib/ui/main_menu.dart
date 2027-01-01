@@ -14,6 +14,9 @@ class MainMenu extends StatefulWidget {
     required this.reduceFlashes,
     required this.hasActiveRun,
     required this.onStart,
+    required this.onStartSurvival,
+    required this.onOpenScores,
+    required this.onReplayIntro,
     required this.onContinue,
     required this.onToggleRain,
     required this.onToggleReduceFlashes,
@@ -26,6 +29,9 @@ class MainMenu extends StatefulWidget {
   final bool reduceFlashes;
   final bool hasActiveRun;
   final VoidCallback onStart;
+  final VoidCallback onStartSurvival;
+  final VoidCallback onOpenScores;
+  final VoidCallback onReplayIntro;
   final VoidCallback onContinue;
   final VoidCallback onToggleRain;
   final VoidCallback onToggleReduceFlashes;
@@ -176,12 +182,21 @@ class _MainMenuState extends State<MainMenu> {
           ),
         ],
         _PixelMenuButton(
-          label: widget.isReady ? 'PLAY' : 'LOADING...',
+          label: widget.isReady ? 'STANDARD' : 'LOADING...',
           normalPath: 'assets/buttons/btn_play_normal.png',
           pressedPath: 'assets/buttons/btn_play_pressed.png',
           disabledPath: 'assets/buttons/btn_play_disabled.png',
           enabled: widget.isReady,
           onTap: widget.onStart,
+        ),
+        const SizedBox(height: 8),
+        _PixelMenuButton(
+          label: 'SURVIVAL',
+          normalPath: 'assets/buttons/btn_play_normal.png',
+          pressedPath: 'assets/buttons/btn_play_pressed.png',
+          disabledPath: 'assets/buttons/btn_play_disabled.png',
+          enabled: widget.isReady,
+          onTap: widget.onStartSurvival,
         ),
         const SizedBox(height: 8),
         _PixelMenuButton(
@@ -191,6 +206,24 @@ class _MainMenuState extends State<MainMenu> {
           disabledPath: 'assets/buttons/btn_continue_disabled.png',
           enabled: widget.hasActiveRun,
           onTap: widget.onContinue,
+        ),
+        const SizedBox(height: 8),
+        _PixelMenuButton(
+          label: 'BEST SCORES',
+          normalPath: 'assets/buttons/btn_settings_normal.png',
+          pressedPath: 'assets/buttons/btn_settings_pressed.png',
+          disabledPath: 'assets/buttons/btn_settings_disabled.png',
+          enabled: true,
+          onTap: widget.onOpenScores,
+        ),
+        const SizedBox(height: 8),
+        _PixelMenuButton(
+          label: 'REPLAY INTRO',
+          normalPath: 'assets/buttons/btn_settings_normal.png',
+          pressedPath: 'assets/buttons/btn_settings_pressed.png',
+          disabledPath: 'assets/buttons/btn_settings_disabled.png',
+          enabled: true,
+          onTap: widget.onReplayIntro,
         ),
         const SizedBox(height: 8),
         _PixelMenuButton(

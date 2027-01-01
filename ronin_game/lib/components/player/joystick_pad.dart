@@ -4,9 +4,16 @@ import '../../config/game_config.dart';
 
 /// Left-side on-screen virtual joystick using V4/Menu UI pixel-art graphics.
 class JoystickPad extends StatefulWidget {
-  const JoystickPad({super.key, required this.onChanged});
+  const JoystickPad({
+    super.key,
+    required this.onChanged,
+    this.knobOffsetOverride,
+    this.scale = 1.0,
+  });
 
   final ValueChanged<Vector2> onChanged;
+  final Offset? knobOffsetOverride;
+  final double scale;
 
   @override
   State<JoystickPad> createState() => _JoystickPadState();
@@ -16,7 +23,7 @@ class _JoystickPadState extends State<JoystickPad> {
   Offset _knobOffset = Offset.zero;
 
   void _updateInput(Offset localPos) {
-    const r = GameConfig.joystickRadius;
+    final r = GameConfig.joystickRadius * widget.scale;
     final delta = Offset(localPos.dx - r, localPos.dy - r);
     final dist = delta.distance;
     final clamped = dist > r ? delta * (r / dist) : delta;
@@ -43,8 +50,8 @@ class _JoystickPadState extends State<JoystickPad> {
 
   @override
   Widget build(BuildContext context) {
-    const size = GameConfig.joystickRadius * 2;
-    const knobSize = 38.0;
+    final size = GameConfig.joystickRadius * 2 * widget.scale;
+    final knobSize = 38.0 * widget.scale;
 
     return GestureDetector(
       onPanStart: (d) => _updateInput(d.localPosition),
@@ -67,7 +74,7 @@ class _JoystickPadState extends State<JoystickPad> {
               ),
             ),
             Transform.translate(
-              offset: _knobOffset,
+              offset: widget.knobOffsetOverride ?? _knobOffset,
               child: Image.asset(
                 'assets/controls/joystick_knob.png',
                 width: knobSize,

@@ -4,14 +4,18 @@ import 'dart:ui';
 import 'package:flame/camera.dart';
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
-import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter/foundation.dart';
+import '../audio/game_audio.dart';
 import '../components/effects/camera_debug_overlay.dart';
 import '../components/effects/lantern_glow.dart';
 import '../components/effects/rain_system.dart';
+import '../components/effects/red_flare.dart';
 import '../components/effects/slice_arc.dart';
 import '../components/effects/vfx_system.dart';
+import '../components/effects/weather_controller.dart';
+import '../components/enemies/boss_catalog.dart';
 import '../components/enemies/shrine_boss.dart';
+import '../components/enemies/spit_pool.dart';
 import '../components/enemies/zombie_spawner.dart';
 import '../components/pickups/pickup.dart';
 import '../components/player/ronin_player.dart';
@@ -19,16 +23,20 @@ import '../components/sprites/directional_sheet.dart';
 import '../components/weapons/bullet_pool.dart';
 import '../components/weapons/katana.dart';
 import '../components/weapons/m4_rifle.dart';
+import '../components/weapons/sword_catalog.dart';
 import '../config/game_config.dart';
 import '../ui/level_up_menu.dart';
 import '../world/flow_field.dart';
 import '../world/shrine_world.dart';
 import 'camera_controller.dart';
+import 'score_manager.dart';
 
 enum GameResult { playing, victory, defeat }
 
 /// Main FlameGame coordinator for the Ronin Zombie game.
 class RoninGame extends FlameGame {
+  RoninGame({GameAudio? gameAudio}) : gameAudio = gameAudio ?? GameAudio();
+
   late final SpriteManifest spriteManifest;
   late final FlowField flowField;
   late final ShrineWorld shrineWorld;
@@ -39,12 +47,21 @@ class RoninGame extends FlameGame {
   late final Katana katana;
   late final RoninPlayer player;
   late final ZombieSpawner zombieSpawner;
+  late final SpitProjectilePool spitPool;
   late final ShrineBoss shrineBoss;
   late final LanternGlowLayer lanternGlowLayer;
   late final RainSystem rainSystem;
   late final CameraDebugOverlay cameraDebugOverlay;
   final VfxSystem vfxSystem = VfxSystem();
   final CameraController cameraController = CameraController();
+  final GameAudio gameAudio;
+  final WeatherController weatherController = WeatherController();
+  final RedFlarePool redFlarePool = RedFlarePool();
+  final ScoreManager scoreManager = ScoreManager();
+  GameMode gameMode = GameMode.standard;
+  double flareCooldown = 0.0;
+  bool get isFlareReady => flareCooldown <= 0;
+  double get flareCooldownProgress => (flareCooldown / 10.0).clamp(0.0, 1.0);
 
   final math.Random _rng = math.Random();
   int kills = 0;
@@ -61,7 +78,9 @@ class RoninGame extends FlameGame {
   bool isCustomLayoutOpen = false;
   bool _customLayoutFromMainMenu = false;
   Offset joystickOffset = Offset.zero;
-  Offset buttonsOffset = Offset.zero;
+  final Map<String, Offset> controlOffsets = {};
+  final Map<String, double> controlScales = {};
+  String? selectedLayoutControl;
   double damageFlashOpacity = 0.0;
   int level = 1;
   double xp = 0;
@@ -71,6 +90,9 @@ class RoninGame extends FlameGame {
   bool bossSpawned = false;
   bool bossDefeated = false;
   bool hasShrineBlade = false;
+  int finaleStage = 0; // 0 = none, 1 = Finale 1 (Boss 19), 2 = Finale 2 (Boss 20)
+  BossDefinition? _activeBossDef;
+  SwordDefinition? pendingSwordReward;
   GameResult gameResult = GameResult.playing;
 
   double get xpProgress => (xp / xpToNextLevel).clamp(0.0, 1.0);
@@ -134,7 +156,8 @@ class RoninGame extends FlameGame {
   Future<void> onLoad() async {
     try {
       images.prefix = 'assets/';
-      FlameAudio.audioCache.prefix = 'assets/audio/';
+      await gameAudio.init();
+      scoreManager.loadLocal();
       spriteManifest = await SpriteManifest.load();
       await vfxSystem.loadManifest(this);
 
@@ -189,6 +212,9 @@ class RoninGame extends FlameGame {
       zombieSpawner = ZombieSpawner(flowField: flowField);
       await world.add(zombieSpawner);
 
+      spitPool = SpitProjectilePool();
+      await world.add(spitPool);
+
       shrineBoss = ShrineBoss(flowField: flowField);
       await world.add(shrineBoss);
 
@@ -200,6 +226,7 @@ class RoninGame extends FlameGame {
         lanternPositions: shrineWorld.lanternPositions,
       );
       await world.add(lanternGlowLayer);
+      await world.add(redFlarePool);
 
       rainSystem = RainSystem();
       rainSystem.enabled = rainEnabled;
@@ -217,6 +244,7 @@ class RoninGame extends FlameGame {
       camera.viewfinder.anchor = Anchor.center;
       isLoadedReady = true;
       _syncViewfinder();
+      gameAudio.updateMenuMusic(shouldPlay: !isStarted);
       hudTick.value++;
     } catch (e, st) {
       loadError = '$e';
@@ -230,8 +258,10 @@ class RoninGame extends FlameGame {
     if (!isStarted ||
         isPaused ||
         isLevelUpOpen ||
+        pendingSwordReward != null ||
         isCustomLayoutOpen ||
         gameResult != GameResult.playing) {
+      gameAudio.pauseLoops();
       return;
     }
 
@@ -252,7 +282,7 @@ class RoninGame extends FlameGame {
           displaySize: 52,
           priority: VfxPriority.focus,
         );
-        _playSfx('focus_end.wav');
+        gameAudio.playFocusEnd();
         hudTick.value++;
       } else {
         player.speedMultiplier = GameConfig.focusPlayerSpeedMultiplier;
@@ -276,9 +306,25 @@ class RoninGame extends FlameGame {
     _syncViewfinder();
 
     // World entities & effects run at worldDt (30% during Focus Mode)
+    scoreManager.step(dt);
+    if (flareCooldown > 0) {
+      flareCooldown = (flareCooldown - dt).clamp(0.0, 10.0);
+    }
+    weatherController.step(
+      dt,
+      rank: level,
+      rainEnabled: rainEnabled,
+      onWarningStart: gameAudio.playLightning,
+    );
     bulletPool.stepBullets(worldDt);
     sliceArcPool.stepArcs(worldDt);
-    lanternGlowLayer.step(worldDt);
+    redFlarePool.stepFlares(worldDt);
+    lanternGlowLayer.ambientDimFactor = weatherController.lanternAmbientFactor;
+    lanternGlowLayer.step(
+      worldDt,
+      activeWraiths: zombieSpawner.activeWraithPositions,
+    );
+    rainSystem.rank = level;
     rainSystem.stepRain(
       worldDt,
       logCam,
@@ -300,6 +346,18 @@ class RoninGame extends FlameGame {
       cameraCenter: logCam,
       playerPos: player.position,
       onAttackPlayer: player.takeDamage,
+      onSpit: (origin, target, dmg) => spitPool.spawn(
+        origin: origin,
+        target: target,
+        damage: dmg,
+      ),
+      flareLureLookup: redFlarePool.nearestLureFor,
+    );
+    spitPool.stepProjectiles(
+      worldDt,
+      playerPos: player.position,
+      isBlocked: flowField.isBlockedWorld,
+      onHitPlayer: player.takeDamage,
     );
     shrineBoss.stepBoss(
       worldDt,
@@ -317,9 +375,43 @@ class RoninGame extends FlameGame {
     _resolveCombatCollisions();
 
     if (player.health <= 0 && gameResult == GameResult.playing) {
-      gameResult = GameResult.defeat;
-      m4Rifle.isFiring = false;
-      hudTick.value++;
+      if (shrineBoss.active) {
+        // Boss retry rule: respawn player before fight; boss doubles HP once, then stays doubled.
+        player.health = player.maxHealth;
+        player.moveInput.setZero();
+        m4Rifle.isFiring = false;
+        if (isLoadedReady) {
+          player.position.setFrom(shrineWorld.playerSpawn);
+          player.cameraTarget.setValues(
+            player.position.x,
+            player.position.y + GameConfig.playerTorsoOffsetY,
+          );
+          cameraController.snapToTarget(player.cameraTarget);
+          _syncViewfinder();
+          spitPool.clearAll();
+        }
+        shrineBoss.spawn(
+          isLoadedReady ? shrineWorld.bossSpawn.clone() : shrineBoss.position.clone(),
+          definition: _activeBossDef,
+          retryAfterLoss: true,
+        );
+        hudTick.value++;
+      } else {
+        gameResult = GameResult.defeat;
+        m4Rifle.isFiring = false;
+        gameAudio.pauseLoops();
+        scoreManager.recordRunResult(mode: gameMode, rank: level, kills: kills);
+        hudTick.value++;
+      }
+    } else {
+      gameAudio.update(
+        dt,
+        isGameplayActive: true,
+        rainEnabled: rainEnabled,
+        activeZombieCount: zombieSpawner.activeCount,
+        playerHealthRatio:
+            player.maxHealth > 0 ? player.health / player.maxHealth : 0.0,
+      );
     }
 
     _hudSyncTimer += dt;
@@ -365,69 +457,94 @@ class RoninGame extends FlameGame {
     xp += amount;
     if (xp >= xpToNextLevel) {
       xp -= xpToNextLevel;
-      level++;
-      xpToNextLevel = (xpToNextLevel * GameConfig.xpPerLevelScale).roundToDouble();
-      final pool = List<UpgradeOption>.from(allUpgradeOptions)..shuffle(_rng);
-      levelUpChoices = pool.take(3).toList(growable: false);
-      isLevelUpOpen = true;
-      m4Rifle.isFiring = false;
-      player.moveInput.setZero();
-      vfxSystem.spawn(
-        'pickups/level_up',
-        position: player.position,
-        displaySize: 56,
-        priority: VfxPriority.focus,
-      );
+      if (level < GameConfig.maxRank) {
+        level++;
+        if (isLoadedReady) {
+          zombieSpawner.setRank(level);
+        }
+        xpToNextLevel = (xpToNextLevel * GameConfig.xpPerLevelScale).roundToDouble();
+        vfxSystem.spawn(
+          'pickups/level_up',
+          position: player.position,
+          displaySize: 56,
+          priority: VfxPriority.focus,
+        );
+        if (gameMode == GameMode.standard && !shrineBoss.active) {
+          if (GameConfig.guaranteedBossRanks.contains(level)) {
+            spawnBoss(BossCatalog.forRank(level));
+          } else if (_rng.nextDouble() < GameConfig.bossRandomTriggerChance) {
+            final pool = BossCatalog.eligibleForRank(level);
+            if (pool.isNotEmpty) {
+              spawnBoss(pool[_rng.nextInt(pool.length)]);
+            }
+          }
+        }
+      } else if (gameMode == GameMode.standard &&
+          finaleStage == 0 &&
+          !shrineBoss.active) {
+        // After Rank 18 in Standard mode, trigger Finale Boss 1 (Boss 19).
+        finaleStage = 1;
+        spawnBoss(BossCatalog.forRank(19));
+      }
     }
     hudTick.value++;
   }
 
   void applyUpgrade(WeaponUpgrade upgrade) {
-    switch (upgrade) {
-      case WeaponUpgrade.m4Scope:
-        m4Rifle.hasScope = true;
-        m4Rifle.bulletRange += GameConfig.upgradeScopeRangeBonus;
-      case WeaponUpgrade.m4Suppressor:
-        m4Rifle.hasSuppressor = true;
-        m4Rifle.bulletSpeed += GameConfig.upgradeSuppressorSpeedBonus;
-        m4Rifle.damage += 5;
-      case WeaponUpgrade.extendedMag:
-        m4Rifle.magSize += GameConfig.upgradeExtMagBonus;
-        m4Rifle.ammoInMag += GameConfig.upgradeExtMagBonus;
-      case WeaponUpgrade.damageBoost:
-        m4Rifle.damage *= GameConfig.upgradeDamageMultiplier;
-        katana.damage *= GameConfig.upgradeDamageMultiplier;
-      case WeaponUpgrade.katanaSliceDistance:
-        katana.sliceDistanceTiles += GameConfig.upgradeKatanaDistanceBonusTiles;
-    }
+    // Weapon attachment upgrades removed in Milestone 3; kept as no-op for compatibility.
     isLevelUpOpen = false;
     levelUpChoices = const [];
-    if (level >= GameConfig.bossSpawnLevel && !bossSpawned) {
-      spawnBoss();
-    }
     hudTick.value++;
   }
 
-  void spawnBoss() {
+  void spawnBoss([BossDefinition? definition]) {
+    final def = definition ?? BossCatalog.forRank(1);
     bossSpawned = true;
-    shrineBoss.spawn(shrineWorld.bossSpawn.clone());
+    _activeBossDef = def;
+    final pos = isLoadedReady ? shrineWorld.bossSpawn.clone() : Vector2(320, 320);
+    shrineBoss.spawn(pos, definition: def);
     hudTick.value++;
   }
 
   void _onBossDefeated() {
     bossDefeated = true;
-    pickupPool.spawn(
-      pos: shrineBoss.position.clone(),
-      type: PickupType.shrineBlade,
-      amount: 1,
-    );
+    if (finaleStage == 1) {
+      finaleStage = 2;
+      spawnBoss(BossCatalog.forRank(20));
+    } else if (finaleStage == 2) {
+      hasShrineBlade = true;
+      gameResult = GameResult.victory;
+      m4Rifle.isFiring = false;
+      gameAudio.pauseLoops();
+      scoreManager.recordRunResult(mode: gameMode, rank: level, kills: kills);
+    } else if (gameMode == GameMode.standard && _activeBossDef != null) {
+      pendingSwordReward = SwordCatalog.forBoss(_activeBossDef!);
+      m4Rifle.isFiring = false;
+      player.moveInput.setZero();
+    }
     hudTick.value++;
   }
 
-  void _onZombieKilled(Vector2 pos) {
+  void keepCurrentSword() {
+    pendingSwordReward = null;
+    hudTick.value++;
+  }
+
+  void switchSwordPermanently() {
+    final reward = pendingSwordReward;
+    if (reward == null) return;
+    katana.equipSword(reward);
+    pendingSwordReward = null;
+    hudTick.value++;
+  }
+
+  void _onZombieKilled(Vector2 pos, {bool fromKatana = false}) {
     kills++;
+    scoreManager.registerKill(fromKatana: fromKatana);
+    gameAudio.playZombieKilled();
     if (!isFocusActive && focusCharge < GameConfig.focusKillsRequired) {
-      focusCharge++;
+      final gain = fromKatana ? GameConfig.bulletTimeKatanaKillCharge : 1;
+      focusCharge = (focusCharge + gain).clamp(0, GameConfig.focusKillsRequired);
     }
     // Always drop an XP orb
     pickupPool.spawn(pos: pos, type: PickupType.xp, amount: GameConfig.xpPerZombie);
@@ -456,7 +573,7 @@ class RoninGame extends FlameGame {
         final bdy = b.position.y - shrineBoss.position.y;
         if (bdx * bdx + bdy * bdy <= 28.0 * 28.0) {
           b.deactivate();
-          if (shrineBoss.takeDamage(b.damage)) {
+          if (shrineBoss.takeDamage(b.damage, hitFromPos: b.position)) {
             _onBossDefeated();
           }
           continue;
@@ -494,11 +611,16 @@ class RoninGame extends FlameGame {
         final bossHitR = arc.halfWidth + 24.0;
         if (bdx * bdx + bdy * bdy <= bossHitR * bossHitR) {
           arc.hitIds.add(-999);
-          if (shrineBoss.takeDamage(arc.damage)) {
+          if (shrineBoss.takeDamage(
+            arc.damage,
+            fromKatana: true,
+            hitFromPos: player.position,
+          )) {
             _onBossDefeated();
           }
         }
       }
+      int katanaSwingKills = 0;
       for (int zi = 0; zi < zombies.length; zi++) {
         final z = zombies[zi];
         if (!z.isAlive || arc.hitIds.contains(z.id)) continue;
@@ -513,10 +635,21 @@ class RoninGame extends FlameGame {
             angle: arc.angle,
             priority: VfxPriority.playerCombat,
           );
-          if (z.takeDamage(arc.damage)) {
-            _onZombieKilled(z.position);
+          if (z.takeDamage(
+            arc.damage,
+            fromKatana: true,
+            swordPower: katana.currentSword.power,
+          )) {
+            if (katana.currentSword.power == SwordPower.crimsonLifesteal) {
+              player.health = (player.health + 4.0).clamp(0.0, player.maxHealth);
+            }
+            katanaSwingKills++;
+            _onZombieKilled(z.position, fromKatana: true);
           }
         }
+      }
+      if (katanaSwingKills >= 2) {
+        scoreManager.registerKatanaMultiKill(katanaSwingKills);
       }
     }
   }
@@ -528,22 +661,21 @@ class RoninGame extends FlameGame {
     focusRemaining = GameConfig.focusDuration;
     player.speedMultiplier = GameConfig.focusPlayerSpeedMultiplier;
     vfxSystem.spawn(
+      'focus/bullet_time_ring',
+      position: player.position,
+      displaySize: 128,
+      priority: VfxPriority.focus,
+      usePlayerTime: true,
+    );
+    vfxSystem.spawn(
       'focus/focus_enter',
       position: player.position,
       displaySize: 64,
       priority: VfxPriority.focus,
     );
-    _playSfx('focus_start.wav');
+    gameAudio.playFocusStart();
     hudTick.value++;
     return true;
-  }
-
-  void _playSfx(String file) {
-    try {
-      FlameAudio.play(file, volume: 0.7);
-    } catch (_) {
-      // Ignore audio errors in headless unit tests
-    }
   }
 
   void setMoveInput(Vector2 input) {
@@ -574,7 +706,7 @@ class RoninGame extends FlameGame {
       final dy = z.position.y - player.position.y;
       final d2 = dx * dx + dy * dy;
       if (d2 <= range2 && (dx * dir.x + dy * dir.y) >= 0) {
-        if (z.takeDamage(GameConfig.m4MeleeDamage)) {
+        if (z.takeDamage(GameConfig.m4MeleeDamage, fromKatana: true)) {
           _onZombieKilled(z.position);
         }
       }
@@ -589,10 +721,31 @@ class RoninGame extends FlameGame {
     player.triggerDodgeTap();
   }
 
+  bool triggerRedFlare() {
+    if (!isFlareReady) return false;
+    flareCooldown = 10.0;
+    redFlarePool.dropFlare(player.position);
+    hudTick.value++;
+    return true;
+  }
+
+  void toggleBlackout() {
+    weatherController.blackoutEnabled = !weatherController.blackoutEnabled;
+    hudTick.value++;
+  }
+
+  void setBrightness(double value) {
+    weatherController.userBrightness = value.clamp(0.5, 1.5);
+    hudTick.value++;
+  }
+
   void toggleRain() {
     rainEnabled = !rainEnabled;
     if (isLoadedReady) {
       rainSystem.enabled = rainEnabled;
+    }
+    if (!rainEnabled) {
+      gameAudio.stopRainAndLightning();
     }
     hudTick.value++;
   }
@@ -634,6 +787,7 @@ class RoninGame extends FlameGame {
 
   void closeCustomLayout() {
     isCustomLayoutOpen = false;
+    selectedLayoutControl = null;
     if (_customLayoutFromMainMenu) {
       _customLayoutFromMainMenu = false;
       isStarted = false;
@@ -641,18 +795,25 @@ class RoninGame extends FlameGame {
     hudTick.value++;
   }
 
+  Offset controlOffset(String id) => controlOffsets[id] ?? Offset.zero;
+  double controlScale(String id) => controlScales[id] ?? 1.0;
+
   void resetCustomLayout() {
     joystickOffset = Offset.zero;
-    buttonsOffset = Offset.zero;
+    controlOffsets.clear();
+    controlScales.clear();
+    selectedLayoutControl = null;
     hudTick.value++;
   }
 
-  void startRun() {
+  void startRun({GameMode mode = GameMode.standard}) {
     if (!isLoadedReady) return;
+    gameMode = mode;
     restartRun();
     isStarted = true;
     isPaused = false;
     hasSavedRun = true;
+    gameAudio.updateMenuMusic(shouldPlay: false);
     hudTick.value++;
   }
 
@@ -660,6 +821,7 @@ class RoninGame extends FlameGame {
     if (!isLoadedReady || !hasSavedRun || gameResult != GameResult.playing) return;
     isStarted = true;
     isPaused = false;
+    gameAudio.updateMenuMusic(shouldPlay: false);
     hudTick.value++;
   }
 
@@ -669,6 +831,7 @@ class RoninGame extends FlameGame {
     if (isPaused) {
       m4Rifle.isFiring = false;
       player.moveInput.setZero();
+      gameAudio.pauseLoops();
     }
     hudTick.value++;
   }
@@ -678,6 +841,8 @@ class RoninGame extends FlameGame {
     isPaused = false;
     m4Rifle.isFiring = false;
     player.moveInput.setZero();
+    gameAudio.pauseLoops();
+    gameAudio.updateMenuMusic(shouldPlay: true);
     hudTick.value++;
   }
 
@@ -691,6 +856,9 @@ class RoninGame extends FlameGame {
     bossSpawned = false;
     bossDefeated = false;
     hasShrineBlade = false;
+    finaleStage = 0;
+    _activeBossDef = null;
+    pendingSwordReward = null;
     gameResult = GameResult.playing;
 
     focusCharge = 0;
@@ -720,14 +888,13 @@ class RoninGame extends FlameGame {
       ..isFiring = false
       ..cancelReload();
 
-    katana
-      ..sliceDistanceTiles = GameConfig.katanaSliceDistanceTiles
-      ..damage = GameConfig.katanaSliceDamage;
+    katana.resetToStarter();
 
     for (final z in zombieSpawner.zombies) {
       z.deactivate();
     }
-    zombieSpawner.difficulty = GameConfig.baseDifficulty;
+    zombieSpawner.setRank(1);
+    spitPool.clearAll();
     shrineBoss.deactivate();
     for (final b in bulletPool.bullets) {
       b.deactivate();
@@ -739,10 +906,21 @@ class RoninGame extends FlameGame {
       p.deactivate();
     }
     vfxSystem.clearAll();
+    redFlarePool.clearAll();
+    weatherController.reset();
+    scoreManager.resetRun();
+    flareCooldown = 0.0;
     damageFlashOpacity = 0.0;
 
     flowField.updateGoal(player.position, force: true);
+    gameAudio.resetForNewRun();
     hudTick.value++;
+  }
+
+  @override
+  void onRemove() {
+    gameAudio.dispose();
+    super.onRemove();
   }
 }
 

@@ -10,7 +10,7 @@ class GameConfig {
   static const double tileSize = 32.0;
   static const double characterSize = 32.0;
   static const double zombieSize = 30.0;
-  static const double bossSize = 72.0;
+  static const double bossSize = 96.0;
 
   // --- World (matches assets/camera_world/world_map.json: 80x50, 2560x1600) ---
   static const int worldTilesX = 80;
@@ -66,8 +66,10 @@ class GameConfig {
   static const double dodgeCooldown = 1.0;
 
   // --- Zombies & Difficulty ---
+  static const int maxRank = 18;
   static const double baseDifficulty = 1.0;
-  static const double difficultyRampPerMinute = 0.35;
+  static const double difficultyPerRank = 0.22;
+  static const double difficultyRampPerMinute = 0.35; // legacy reference; rank drives scaling
   static const double zombieBaseSpeed = 40.0;
   static const double zombieBaseHealth = 50.0;
   static const double zombieBaseDamage = 12.0;
@@ -84,15 +86,16 @@ class GameConfig {
   static const double pickupMagnetSpeed = 220.0;
   static const double xpPerZombie = 15.0;
 
-  // --- Special Power: Focus Mode ---
+  // --- Special Power: Bullet Time (Focus Mode) ---
   static const int focusKillsRequired = 25;
+  static const int bulletTimeKatanaKillCharge = 3;
   static const double focusDuration = 4.0;
   static const double focusWorldTimeScale = 0.30;
   static const double focusPlayerSpeedMultiplier = 1.50;
 
   // --- Progression & Boss ---
   static const double baseXpToLevel = 75.0;
-  static const double xpPerLevelScale = 1.35;
+  static const double xpPerLevelScale = 1.15;
   static const int upgradeExtMagBonus = 10;
   static const double upgradeScopeRangeBonus = 70.0;
   static const double upgradeSuppressorSpeedBonus = 60.0;
@@ -100,8 +103,31 @@ class GameConfig {
   static const double upgradeKatanaDistanceBonusTiles = 1.0;
   static const int bossSpawnLevel = 5;
   static const double bossBaseHealth = 1200.0;
+  static const double bossRandomTriggerChance = 0.30;
+  static const List<int> guaranteedBossRanks = [5, 10, 15];
 
   // --- Rain ---
   static const int maxRainParticles = 85;
   static const double rainRampDuration = 180.0;
+
+  // --- Audio Mix & Cooldowns ---
+  // Balanced relative to each WAV's measured RMS so ambience stays gentle
+  // and combat/weather cues remain enjoyable without distracting the player.
+  static const double audioVolumeRain = 0.38;
+  static const double audioVolumeLightning = 0.26;
+  static const double audioVolumeZombieGrowl = 0.20;
+  static const double audioVolumeZombieKilled = 0.28;
+  static const double audioVolumeBreathingCalm = 0.14;
+  static const double audioVolumeBreathingInjured = 0.26;
+  static const double audioVolumeFocusStart = 0.50;
+  static const double audioVolumeFocusEnd = 0.45;
+  static const double audioVolumeMenuMusic = 0.32;
+
+  static const double zombieGrowlMinInterval = 6.5;
+  static const double zombieGrowlMaxInterval = 12.0;
+  static const double zombieKilledCooldown = 0.25;
+  static const double lightningMinInterval = 26.0;
+  static const double lightningMaxInterval = 44.0;
+  static const double lightningInitialDelay = 12.0;
+  static const double breathingInjuredHealthRatio = 0.45;
 }

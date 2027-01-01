@@ -5,6 +5,7 @@ import 'package:flame/components.dart';
 import '../../config/game_config.dart';
 import '../effects/slice_arc.dart';
 import '../effects/vfx_system.dart';
+import 'sword_catalog.dart';
 
 /// Special Katana melee weapon: 1.5s cooldown, spawns a crescent SliceArc & VFX.
 class Katana extends Component {
@@ -15,8 +16,23 @@ class Katana extends Component {
 
   static const double swingDuration = 0.22;
 
+  SwordDefinition currentSword = SwordCatalog.startingSword;
   double sliceDistanceTiles = GameConfig.katanaSliceDistanceTiles;
   double damage = GameConfig.katanaSliceDamage;
+  double cooldownDuration = GameConfig.katanaCooldown;
+
+  void equipSword(SwordDefinition sword) {
+    currentSword = sword;
+    damage = sword.damage;
+    sliceDistanceTiles = sword.sliceDistanceTiles;
+    cooldownDuration = sword.cooldown;
+  }
+
+  void resetToStarter() {
+    equipSword(SwordCatalog.startingSword);
+    _cooldownTimer = 0;
+    _swingTimer = 0;
+  }
 
   double _cooldownTimer = 0;
   double _swingTimer = 0;
@@ -26,12 +42,12 @@ class Katana extends Component {
   bool get isSwinging => _swingTimer > 0;
 
   double get cooldownProgress =>
-      (_cooldownTimer / GameConfig.katanaCooldown).clamp(0.0, 1.0);
+      (_cooldownTimer / cooldownDuration).clamp(0.0, 1.0);
 
   bool swing(Vector2 origin, Vector2 facing) {
     if (!isReady || isSwinging) return false;
 
-    _cooldownTimer = GameConfig.katanaCooldown;
+    _cooldownTimer = cooldownDuration;
     _swingTimer = swingDuration;
     _swingDir.setFrom(facing);
     if (_swingDir.length2 == 0) {
@@ -62,7 +78,7 @@ class Katana extends Component {
 
   void updateWeapon(double dt) {
     if (_cooldownTimer > 0) {
-      _cooldownTimer = (_cooldownTimer - dt).clamp(0.0, GameConfig.katanaCooldown);
+      _cooldownTimer = (_cooldownTimer - dt).clamp(0.0, cooldownDuration);
     }
     if (_swingTimer > 0) {
       _swingTimer = (_swingTimer - dt).clamp(0.0, swingDuration);

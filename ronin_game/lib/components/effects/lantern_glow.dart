@@ -11,6 +11,8 @@ class LanternGlowLayer extends Component {
       : super(priority: 900000);
 
   final List<Vector2> lanternPositions;
+  final List<Vector2> wraithPositions = <Vector2>[];
+  double ambientDimFactor = 1.0;
   double _time = 0;
   List<Sprite>? _glowFrames;
   Sprite? _mistSprite;
@@ -48,8 +50,31 @@ class LanternGlowLayer extends Component {
     }
   }
 
-  void step(double dt) {
+  void step(double dt, {List<Vector2>? activeWraiths}) {
     _time += dt;
+    wraithPositions.clear();
+    if (activeWraiths != null) {
+      wraithPositions.addAll(activeWraiths);
+    }
+  }
+
+  /// Returns the brightness multiplier [0.15..1.0] for lantern at [pos]
+  /// when nearby Lantern Wraiths dim it.
+  double lanternBrightnessAt(Vector2 pos) {
+    double dim = ambientDimFactor;
+    const double dimRadius2 = 96.0 * 96.0;
+    for (int i = 0; i < wraithPositions.length; i++) {
+      final w = wraithPositions[i];
+      final dx = pos.x - w.x;
+      final dy = pos.y - w.y;
+      final d2 = dx * dx + dy * dy;
+      if (d2 < dimRadius2) {
+        final proximity = 1.0 - (d2 / dimRadius2);
+        final wraithFactor = (1.0 - 0.72 * proximity).clamp(0.20, 1.0);
+        if (wraithFactor < dim) dim = wraithFactor;
+      }
+    }
+    return dim.clamp(0.15, 1.0);
   }
 
   @override
@@ -57,17 +82,29 @@ class LanternGlowLayer extends Component {
     final frames = _glowFrames;
     for (int i = 0; i < lanternPositions.length; i++) {
       final pos = lanternPositions[i];
+      final brightness = lanternBrightnessAt(pos);
       if (frames != null && frames.isNotEmpty) {
         final idx = ((_time / 0.12).floor() + i) % frames.length;
-        final pulse = 52.0 + 4.0 * math.sin(_time * 3.8 + i * 1.4);
+        final pulse = (52.0 + 4.0 * math.sin(_time * 3.8 + i * 1.4)) *
+            (0.65 + 0.35 * brightness);
+        final paint = brightness >= 0.99
+            ? _glowPaint
+            : (Paint()
+              ..filterQuality = FilterQuality.none
+              ..blendMode = BlendMode.plus
+              ..color = Color.fromRGBO(255, 255, 255, brightness));
         frames[idx].render(
           canvas,
           position: Vector2(pos.x - pulse * 0.5, pos.y - pulse * 0.5),
           size: Vector2.all(pulse),
-          overridePaint: _glowPaint,
+          overridePaint: paint,
         );
       } else {
-        canvas.drawCircle(Offset(pos.x, pos.y), 20, _fallbackGlow);
+        canvas.drawCircle(
+          Offset(pos.x, pos.y),
+          20 * brightness,
+          _fallbackGlow,
+        );
       }
     }
 

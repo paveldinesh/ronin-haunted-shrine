@@ -23,6 +23,7 @@ class RainSystem extends Component {
   final math.Random _rng = math.Random(42);
 
   bool enabled = true;
+  int rank = 1;
   double elapsed = 0;
   double viewportWidth = GameConfig.viewportWidth;
   double viewportHeight = GameConfig.viewportHeight;
@@ -42,10 +43,13 @@ class RainSystem extends Component {
     }
   }
 
-  /// Active particle count ramps from 20% to 100% over [GameConfig.rainRampDuration].
+  /// Active particle count starts gently (20%) and gets heavier as [rank]
+  /// rises toward [GameConfig.maxRank] (or over [GameConfig.rainRampDuration]).
   int get activeCount {
     if (!enabled) return 0;
-    final t = (elapsed / GameConfig.rainRampDuration).clamp(0.0, 1.0);
+    final rankT = ((rank - 1) / (GameConfig.maxRank - 1)).clamp(0.0, 1.0);
+    final timeT = (elapsed / GameConfig.rainRampDuration).clamp(0.0, 1.0);
+    final t = math.max(rankT, timeT);
     return (maxParticles * (0.20 + 0.80 * t)).round();
   }
 

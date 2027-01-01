@@ -79,6 +79,10 @@ flutter:
     - assets/sprites/ronin/
     - assets/sprites/zombie/
     - assets/sprites/boss/
+    - assets/characters/
+    - assets/characters/bosses/
+    - assets/characters/enemies/
+    - assets/characters/player/
     - assets/sprites/effects/
     - assets/props/
     - assets/tiles/

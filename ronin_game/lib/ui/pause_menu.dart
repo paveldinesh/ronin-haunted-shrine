@@ -7,11 +7,15 @@ class PauseMenu extends StatelessWidget {
     super.key,
     required this.rainEnabled,
     required this.reduceFlashes,
+    required this.blackoutEnabled,
+    required this.brightness,
     required this.debugCamera,
     required this.cameraMode,
     required this.onResume,
     required this.onToggleRain,
     required this.onToggleReduceFlashes,
+    required this.onToggleBlackout,
+    required this.onBrightnessChanged,
     required this.onToggleDebugCamera,
     required this.onToggleCameraMode,
     required this.onOpenCustomLayout,
@@ -21,11 +25,15 @@ class PauseMenu extends StatelessWidget {
 
   final bool rainEnabled;
   final bool reduceFlashes;
+  final bool blackoutEnabled;
+  final double brightness;
   final bool debugCamera;
   final String cameraMode;
   final VoidCallback onResume;
   final VoidCallback onToggleRain;
   final VoidCallback onToggleReduceFlashes;
+  final VoidCallback onToggleBlackout;
+  final ValueChanged<double> onBrightnessChanged;
   final VoidCallback onToggleDebugCamera;
   final VoidCallback onToggleCameraMode;
   final VoidCallback onOpenCustomLayout;
@@ -95,6 +103,34 @@ class PauseMenu extends StatelessWidget {
                     label: reduceFlashes ? 'REDUCE FLASHES: ON' : 'REDUCE FLASHES: OFF',
                     color: const Color(0xFF143138),
                     onTap: onToggleReduceFlashes,
+                  ),
+                  const SizedBox(height: 6),
+                  _MenuBtn(
+                    label: blackoutEnabled ? 'BLACKOUT MODE: ON' : 'BLACKOUT MODE: OFF',
+                    color: const Color(0xFF143138),
+                    onTap: onToggleBlackout,
+                  ),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      const Text(
+                        'BRIGHTNESS',
+                        style: TextStyle(
+                          color: Color(0xFFB2DFDB),
+                          fontSize: 10,
+                          fontFamily: 'monospace',
+                        ),
+                      ),
+                      Expanded(
+                        child: Slider(
+                          value: brightness.clamp(0.5, 1.5),
+                          min: 0.5,
+                          max: 1.5,
+                          activeColor: const Color(0xFF4DD0E1),
+                          onChanged: onBrightnessChanged,
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 6),
                   _MenuBtn(label: 'RESTART', color: const Color(0xFF263238), onTap: onRestart),

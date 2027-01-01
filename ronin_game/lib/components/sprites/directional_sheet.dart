@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:ui' show Image;
 
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
@@ -78,5 +79,55 @@ class DirectionalSheet {
         ),
       );
     }, growable: false);
+  }
+
+  /// Loads a single-row [SpriteAnimation] from a multi-animation sprite sheet
+  /// (e.g. `characters/ronin_ghost_64px.png` or `characters/medieval_zombie_64px.png`).
+  static SpriteAnimation loadRowFromImage(
+    Image image, {
+    required int row,
+    required int frames,
+    required double fps,
+    required bool loop,
+    double frameWidth = 64.0,
+    double frameHeight = 64.0,
+  }) {
+    return SpriteAnimation.fromFrameData(
+      image,
+      SpriteAnimationData.sequenced(
+        amount: frames,
+        stepTime: 1.0 / fps,
+        textureSize: Vector2(frameWidth, frameHeight),
+        texturePosition: Vector2(0, row * frameHeight),
+        loop: loop,
+      ),
+    );
+  }
+
+  /// Loads specific column indices [cols] from a single [row] of a sprite sheet.
+  static SpriteAnimation loadColsFromImage(
+    Image image, {
+    required int row,
+    required List<int> cols,
+    required double fps,
+    required bool loop,
+    double frameWidth = 64.0,
+    double frameHeight = 64.0,
+  }) {
+    final stepTime = 1.0 / fps;
+    final srcSize = Vector2(frameWidth, frameHeight);
+    final frameData = cols
+        .map(
+          (col) => SpriteAnimationFrameData(
+            srcPosition: Vector2(col * frameWidth, row * frameHeight),
+            srcSize: srcSize,
+            stepTime: stepTime,
+          ),
+        )
+        .toList(growable: false);
+    return SpriteAnimation.fromFrameData(
+      image,
+      SpriteAnimationData(frameData, loop: loop),
+    );
   }
 }

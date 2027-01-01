@@ -1,0 +1,331 @@
+{
+  "display": {
+    "tile_size": 32,
+    "character_size": 64,
+    "target_fps": 60,
+    "rain_enabled_default": true
+  },
+  "player": {
+    "max_hp": 620,
+    "move_speed_tiles_per_sec": 4.5,
+    "m4_mag_size": 30,
+    "m4_fire_rate_per_sec": 8.0,
+    "m4_reload_sec": 1.5,
+    "m4_damage": 25,
+    "katana_damage": 65,
+    "katana_range_tiles": 3.0,
+    "katana_cooldown_sec": 1.5,
+    "dodge_1_sidestep_tiles": 1.0,
+    "dodge_1_sidestep_duration_sec": 0.25,
+    "dodge_2_roll_tiles": 2.0,
+    "dodge_2_roll_duration_sec": 0.71,
+    "dodge_2_roll_invincibility_sec": 0.35,
+    "double_tap_window_ms": 250,
+    "dodge_cooldown_sec": 1.0
+  },
+  "focus_mode": {
+    "kills_to_charge": 25,
+    "duration_sec": 4.0,
+    "world_time_scale": 0.3,
+    "player_speed_scale": 1.5
+  },
+  "enemies": {
+    "runner_zombie": {
+      "hp": 35,
+      "speed": 3.6,
+      "damage": 10
+    },
+    "shield_zombie": {
+      "hp": 90,
+      "speed": 1.6,
+      "damage": 14,
+      "shield_hp": 60
+    },
+    "spitter_zombie": {
+      "hp": 45,
+      "speed": 2.0,
+      "damage": 12,
+      "spit_range_tiles": 6.0
+    },
+    "brute_zombie": {
+      "hp": 220,
+      "speed": 1.3,
+      "damage": 28
+    },
+    "lantern_wraith": {
+      "hp": 55,
+      "speed": 2.8,
+      "damage": 15
+    }
+  },
+  "bosses": [
+    {
+      "rank": 1,
+      "name": "Cursed Knight",
+      "sheet": "characters/bosses/boss_01_cursed_knight_96px.png",
+      "cell_size": 96,
+      "signature_color": "Iron and moss",
+      "weak_point": "Helm",
+      "dropped_katana": "Cursed Iron Tachi",
+      "sword_index": 0,
+      "aura_index": 5,
+      "element": "moss_iron",
+      "vfx_arc": "vfx/f03_katana_arc_128px.png"
+    },
+    {
+      "rank": 2,
+      "name": "Hollow Shield Warden",
+      "sheet": "characters/bosses/boss_02_hollow_shield_warden_128px.png",
+      "cell_size": 128,
+      "signature_color": "Bronze",
+      "weak_point": "Lantern core",
+      "dropped_katana": "Warden Bronze Blade",
+      "sword_index": 1,
+      "aura_index": 7,
+      "element": "lantern_light",
+      "vfx_arc": "vfx/f04_fire_katana_arc_128px.png"
+    },
+    {
+      "rank": 3,
+      "name": "Bell Ghost",
+      "sheet": "characters/bosses/boss_03_bell_ghost_128px.png",
+      "cell_size": 128,
+      "signature_color": "Brass",
+      "weak_point": "Bell",
+      "dropped_katana": "Bell Resonant Katana",
+      "sword_index": 2,
+      "aura_index": 2,
+      "element": "sonic_brass",
+      "vfx_arc": "vfx/f03_katana_arc_128px.png"
+    },
+    {
+      "rank": 4,
+      "name": "Stone Lantern Oni",
+      "sheet": "characters/bosses/boss_04_stone_lantern_oni_128px.png",
+      "cell_size": 128,
+      "signature_color": "Grey stone",
+      "weak_point": "Lantern flame",
+      "dropped_katana": "Oni Magma Blade",
+      "sword_index": 3,
+      "aura_index": 0,
+      "element": "fire",
+      "vfx_arc": "vfx/f04_fire_katana_arc_128px.png"
+    },
+    {
+      "rank": 5,
+      "name": "Stilt Spider Yokai",
+      "sheet": "characters/bosses/boss_05_stilt_spider_yokai_128px.png",
+      "cell_size": 128,
+      "signature_color": "Dark purple",
+      "weak_point": "Abdomen",
+      "dropped_katana": "Arachnid Venom Fang",
+      "sword_index": 4,
+      "aura_index": 4,
+      "element": "venom",
+      "vfx_arc": "vfx/f03_katana_arc_128px.png"
+    },
+    {
+      "rank": 6,
+      "name": "Lacquer Mask Samurai",
+      "sheet": "characters/bosses/boss_06_lacquer_mask_samurai_128px.png",
+      "cell_size": 128,
+      "signature_color": "Black lacquer red",
+      "weak_point": "Mask crack",
+      "dropped_katana": "Lacquer Crimson Tachi",
+      "sword_index": 5,
+      "aura_index": 3,
+      "element": "crimson_blood",
+      "vfx_arc": "vfx/f04_fire_katana_arc_128px.png"
+    },
+    {
+      "rank": 7,
+      "name": "Bronze Gong Brute",
+      "sheet": "characters/bosses/boss_07_bronze_gong_brute_128px.png",
+      "cell_size": 128,
+      "signature_color": "Bronze",
+      "weak_point": "Gong face",
+      "dropped_katana": "Gong Thunder Odachi",
+      "sword_index": 6,
+      "aura_index": 7,
+      "element": "shockwave",
+      "vfx_arc": "vfx/f03_katana_arc_128px.png"
+    },
+    {
+      "rank": 8,
+      "name": "Fox Shrine Spirit",
+      "sheet": "characters/bosses/boss_08_fox_shrine_spirit_128px.png",
+      "cell_size": 128,
+      "signature_color": "Orange",
+      "weak_point": "Tail tips",
+      "dropped_katana": "Kitsune Foxfire Blade",
+      "sword_index": 7,
+      "aura_index": 0,
+      "element": "fire",
+      "vfx_arc": "vfx/f04_fire_katana_arc_128px.png"
+    },
+    {
+      "rank": 9,
+      "name": "Bamboo Wraith",
+      "sheet": "characters/bosses/boss_09_bamboo_wraith_128px.png",
+      "cell_size": 128,
+      "signature_color": "Green",
+      "weak_point": "Core node",
+      "dropped_katana": "Bamboo Jade Spearblade",
+      "sword_index": 8,
+      "aura_index": 4,
+      "element": "nature_wind",
+      "vfx_arc": "vfx/f03_katana_arc_128px.png"
+    },
+    {
+      "rank": 10,
+      "name": "Paper Doll Queen",
+      "sheet": "characters/bosses/boss_10_paper_doll_queen_128px.png",
+      "cell_size": 128,
+      "signature_color": "White and red",
+      "weak_point": "Crown",
+      "dropped_katana": "Shikigami Paper Blade",
+      "sword_index": 9,
+      "aura_index": 3,
+      "element": "spirit_seal",
+      "vfx_arc": "vfx/f03_katana_arc_128px.png"
+    },
+    {
+      "rank": 11,
+      "name": "Iron Monk",
+      "sheet": "characters/bosses/boss_11_iron_monk_128px.png",
+      "cell_size": 128,
+      "signature_color": "Iron grey",
+      "weak_point": "Prayer beads",
+      "dropped_katana": "Iron Monk Shakujo",
+      "sword_index": 10,
+      "aura_index": 7,
+      "element": "holy_iron",
+      "vfx_arc": "vfx/f03_katana_arc_128px.png"
+    },
+    {
+      "rank": 12,
+      "name": "Tengu Sentinel",
+      "sheet": "characters/bosses/boss_12_tengu_sentinel_128px.png",
+      "cell_size": 128,
+      "signature_color": "Black and gold",
+      "weak_point": "Wings",
+      "dropped_katana": "Tengu Gale Katana",
+      "sword_index": 11,
+      "aura_index": 7,
+      "element": "wind_feather",
+      "vfx_arc": "vfx/f03_katana_arc_128px.png"
+    },
+    {
+      "rank": 13,
+      "name": "Armour Colossus",
+      "sheet": "characters/bosses/boss_13_armour_colossus_128px.png",
+      "cell_size": 128,
+      "signature_color": "Dark steel",
+      "weak_point": "Back plate",
+      "dropped_katana": "Colossus Steel Cleaver",
+      "sword_index": 12,
+      "aura_index": 6,
+      "element": "heavy_steel",
+      "vfx_arc": "vfx/f03_katana_arc_128px.png"
+    },
+    {
+      "rank": 14,
+      "name": "Mourning Veil Spirit",
+      "sheet": "characters/bosses/boss_14_mourning_veil_spirit_128px.png",
+      "cell_size": 128,
+      "signature_color": "Pale blue",
+      "weak_point": "Veil core",
+      "dropped_katana": "Mourning Frost Katana",
+      "sword_index": 13,
+      "aura_index": 1,
+      "element": "snow_frost",
+      "vfx_arc": "vfx/f05_snow_katana_arc_128px.png"
+    },
+    {
+      "rank": 15,
+      "name": "Thunder Drum Oni",
+      "sheet": "characters/bosses/boss_15_thunder_drum_oni_128px.png",
+      "cell_size": 128,
+      "signature_color": "Yellow-white",
+      "weak_point": "Drum",
+      "dropped_katana": "Raijin Lightning Blade",
+      "sword_index": 14,
+      "aura_index": 2,
+      "element": "lightning",
+      "vfx_arc": "vfx/f03_katana_arc_128px.png"
+    },
+    {
+      "rank": 16,
+      "name": "Shrine Maiden Revenant",
+      "sheet": "characters/bosses/boss_16_shrine_maiden_revenant_128px.png",
+      "cell_size": 128,
+      "signature_color": "Vermilion",
+      "weak_point": "Scroll seal",
+      "dropped_katana": "Miko Ofuda Katana",
+      "sword_index": 15,
+      "aura_index": 3,
+      "element": "vermilion_seal",
+      "vfx_arc": "vfx/f04_fire_katana_arc_128px.png"
+    },
+    {
+      "rank": 17,
+      "name": "Blackout Wraith",
+      "sheet": "characters/bosses/boss_17_blackout_wraith_128px.png",
+      "cell_size": 128,
+      "signature_color": "Black",
+      "weak_point": "Lantern heart",
+      "dropped_katana": "Blackout Eclipse Blade",
+      "sword_index": 16,
+      "aura_index": 6,
+      "element": "shadow_void",
+      "vfx_arc": "vfx/f03_katana_arc_128px.png"
+    },
+    {
+      "rank": 18,
+      "name": "Hannya Spirit",
+      "sheet": "characters/bosses/boss_18_hannya_spirit_128px.png",
+      "cell_size": 128,
+      "signature_color": "Grey and red",
+      "weak_point": "Mask joints",
+      "dropped_katana": "Hannya Demon Katana",
+      "sword_index": 17,
+      "aura_index": 3,
+      "element": "demonic_rage",
+      "vfx_arc": "vfx/f04_fire_katana_arc_128px.png"
+    },
+    {
+      "rank": 19,
+      "name": "Shogun of Hollow Armour",
+      "sheet": "characters/bosses/boss_19_shogun_hollow_armour_128px.png",
+      "cell_size": 128,
+      "signature_color": "Gold and black",
+      "weak_point": "Helmet",
+      "dropped_katana": "Shogun Hollow Odachi",
+      "sword_index": 18,
+      "aura_index": 7,
+      "element": "hollow_gold",
+      "vfx_arc": "vfx/f04_fire_katana_arc_128px.png"
+    },
+    {
+      "rank": 20,
+      "name": "Shrine Heart",
+      "sheet": "characters/bosses/boss_20_shrine_heart_128px.png",
+      "cell_size": 128,
+      "signature_color": "Teal and gold",
+      "weak_point": "Heart core",
+      "dropped_katana": "Shrine Heart Celestial",
+      "sword_index": 19,
+      "aura_index": 5,
+      "element": "celestial_teal",
+      "vfx_arc": "vfx/f05_snow_katana_arc_128px.png"
+    }
+  ],
+  "red_flare": {
+    "starting_flares": 3,
+    "max_flares": 5,
+    "burn_duration_sec": 18.0,
+    "light_radius_tiles": 4.5,
+    "counters_blackout_wraith": true,
+    "drop_animation_sec": 0.65
+  }
+}

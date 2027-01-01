@@ -65,6 +65,7 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
   double maxHealth = GameConfig.playerMaxHealth;
   double speedMultiplier = 1.0;
   double _hitFlashTimer = 0;
+  double _hurtAnimTimer = 0;
 
   // Dodge & Roll state
   DodgeState dodgeState = DodgeState.none;
@@ -78,9 +79,9 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
   int _afterimageMask = 0;
   final Vector2 _dodgeDir = Vector2.zero();
 
-  Map<RoninAnimState, List<SpriteAnimation>>? _animBank;
+  Map<RoninAnimState, SpriteAnimation>? _animBank;
   RoninAnimState _currentState = RoninAnimState.idle;
-  int _currentDirRow = 0;
+  bool _facingLeft = false;
 
   bool get isDodging => dodgeState != DodgeState.none;
   bool get isInvincible => _invincibilityTimer > 0;
@@ -100,71 +101,81 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
   @override
   Future<void> onLoad() async {
     final rg = game as RoninGame;
-    final manifest = rg.spriteManifest;
+    final sheet = await rg.images.load('characters/ronin_ghost_64px.png');
+    final runAnim = DirectionalSheet.loadRowFromImage(
+      sheet,
+      row: 1,
+      frames: 8,
+      fps: 12,
+      loop: true,
+    );
+    final shootAnim = DirectionalSheet.loadRowFromImage(
+      sheet,
+      row: 2,
+      frames: 8,
+      fps: 16,
+      loop: true,
+    );
+    final katanaAnim = DirectionalSheet.loadColsFromImage(
+      sheet,
+      row: 4,
+      cols: const [0, 1, 2, 7],
+      fps: 14,
+      loop: false,
+    );
+    final dashAnim = DirectionalSheet.loadColsFromImage(
+      sheet,
+      row: 5,
+      cols: const [0, 1, 2],
+      fps: 16,
+      loop: false,
+    );
+    final rollAnim = DirectionalSheet.loadRowFromImage(
+      sheet,
+      row: 5,
+      frames: 8,
+      fps: 16,
+      loop: false,
+    );
     _animBank = {
-      RoninAnimState.idle: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'ronin/m4_idle',
+      RoninAnimState.idle: DirectionalSheet.loadRowFromImage(
+        sheet,
+        row: 0,
+        frames: 8,
+        fps: 8,
+        loop: true,
       ),
-      RoninAnimState.walk: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'ronin/m4_walk',
+      RoninAnimState.walk: runAnim,
+      RoninAnimState.runAim: runAnim,
+      RoninAnimState.runFire: shootAnim,
+      RoninAnimState.fire: shootAnim,
+      RoninAnimState.reload: DirectionalSheet.loadRowFromImage(
+        sheet,
+        row: 3,
+        frames: 8,
+        fps: 6,
+        loop: false,
       ),
-      RoninAnimState.runAim: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'ronin/m4_run_aim',
+      RoninAnimState.butt: katanaAnim,
+      RoninAnimState.katana: katanaAnim,
+      RoninAnimState.dash: dashAnim,
+      RoninAnimState.roll: rollAnim,
+      RoninAnimState.hit: DirectionalSheet.loadColsFromImage(
+        sheet,
+        row: 6,
+        cols: const [1, 2, 3, 4],
+        fps: 12,
+        loop: false,
       ),
-      RoninAnimState.runFire: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'ronin/m4_run_fire',
-      ),
-      RoninAnimState.fire: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'ronin/fire',
-        overrideLoop: true,
-      ),
-      RoninAnimState.reload: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'ronin/reload',
-      ),
-      RoninAnimState.butt: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'ronin/butt',
-      ),
-      RoninAnimState.katana: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'ronin/katana_swing',
-      ),
-      RoninAnimState.dash: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'ronin/dash',
-      ),
-      RoninAnimState.roll: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'ronin/roll',
-      ),
-      RoninAnimState.hit: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'ronin/hit',
-      ),
-      RoninAnimState.death: await DirectionalSheet.loadFromManifest(
-        rg,
-        manifest,
-        'ronin/death',
+      RoninAnimState.death: DirectionalSheet.loadRowFromImage(
+        sheet,
+        row: 7,
+        frames: 8,
+        fps: 10,
+        loop: false,
       ),
     };
-    animation = _animBank![RoninAnimState.idle]![0];
+    animation = _animBank![RoninAnimState.idle];
     paint = _normalPaint;
   }
 
@@ -172,6 +183,9 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
     if (isInvincible || health <= 0) return;
     health = (health - dmg).clamp(0.0, maxHealth);
     _hitFlashTimer = 0.14;
+    if (health > 0) {
+      _hurtAnimTimer = 0.25;
+    }
     vfx?.spawn(
       'combat/player_hit',
       position: Vector2(position.x, position.y - 6),
@@ -273,6 +287,9 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
     }
     if (_invincibilityTimer > 0) {
       _invincibilityTimer = (_invincibilityTimer - dt).clamp(0.0, 1.0);
+    }
+    if (_hurtAnimTimer > 0) {
+      _hurtAnimTimer = (_hurtAnimTimer - dt).clamp(0.0, 1.0);
     }
 
     if (_hitFlashTimer > 0) {
@@ -413,6 +430,8 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
       nextState = RoninAnimState.reload;
     } else if (m4.isFiring) {
       nextState = isMoving ? RoninAnimState.runFire : RoninAnimState.fire;
+    } else if (_hurtAnimTimer > 0) {
+      nextState = RoninAnimState.hit;
     } else if (isMoving) {
       nextState = aimInput.length2 > 0.04
           ? RoninAnimState.runAim
@@ -422,20 +441,26 @@ class RoninPlayer extends SpriteAnimationComponent with HasGameReference {
     }
 
     final dirVec = isDodging ? _dodgeDir : aimDir;
-    final dirRow = DirectionalSheet.directionRow(dirVec);
+    if (dirVec.x < -0.01) {
+      _facingLeft = true;
+    } else if (dirVec.x > 0.01) {
+      _facingLeft = false;
+    }
+    final desiredScaleX = _facingLeft ? -1.0 : 1.0;
+    if (scale.x != desiredScaleX) {
+      scale.x = desiredScaleX;
+    }
 
-    if (nextState != _currentState || dirRow != _currentDirRow) {
-      final prevState = _currentState;
+    if (nextState != _currentState) {
       _currentState = nextState;
-      _currentDirRow = dirRow;
-      animation = bank[nextState]![dirRow];
-      if (nextState != prevState &&
-          (nextState == RoninAnimState.reload ||
-              nextState == RoninAnimState.butt ||
-              nextState == RoninAnimState.katana ||
-              nextState == RoninAnimState.dash ||
-              nextState == RoninAnimState.roll ||
-              nextState == RoninAnimState.death)) {
+      animation = bank[nextState];
+      if (nextState == RoninAnimState.reload ||
+          nextState == RoninAnimState.butt ||
+          nextState == RoninAnimState.katana ||
+          nextState == RoninAnimState.dash ||
+          nextState == RoninAnimState.roll ||
+          nextState == RoninAnimState.hit ||
+          nextState == RoninAnimState.death) {
         animationTicker?.reset();
       }
     }

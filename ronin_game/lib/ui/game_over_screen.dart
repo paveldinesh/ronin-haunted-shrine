@@ -7,6 +7,7 @@ class GameOverScreen extends StatelessWidget {
     required this.victory,
     required this.level,
     required this.kills,
+    this.score = 0,
     required this.hasShrineBlade,
     required this.onRestart,
   });
@@ -14,6 +15,7 @@ class GameOverScreen extends StatelessWidget {
   final bool victory;
   final int level;
   final int kills;
+  final int score;
   final bool hasShrineBlade;
   final VoidCallback onRestart;
 
@@ -59,7 +61,7 @@ class GameOverScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    'LEVEL: $level   |   KILLS: $kills${hasShrineBlade ? '   |   SHRINE BLADE' : ''}',
+                    'RANK: $level  |  KILLS: $kills  |  SCORE: $score${hasShrineBlade ? '  |  SHRINE BLADE' : ''}',
                     style: const TextStyle(
                       color: Color(0xFFE0F2F1),
                       fontSize: 12,

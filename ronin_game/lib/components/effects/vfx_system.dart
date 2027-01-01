@@ -144,6 +144,38 @@ class VfxSystem extends Component {
         }
       }
     }
+
+    // Register Bullet Time gold-white ring effect (8 frames of 256x256).
+    try {
+      final ringImg = await game.images.load('vfx/f06_bullet_time_ring_256px.png');
+      final ringDef = VfxDef(
+        key: 'focus/bullet_time_ring',
+        path: 'vfx/f06_bullet_time_ring_256px.png',
+        frameWidth: 256,
+        frameHeight: 256,
+        columns: 8,
+        rows: 1,
+        frameDurationSec: 0.055,
+        loop: false,
+        anchorX: 0.5,
+        anchorY: 0.5,
+        additive: true,
+        maxActive: 2,
+        worldTime: false,
+      );
+      ringDef.frames = [
+        List<Sprite>.generate(
+          8,
+          (c) => Sprite(
+            ringImg,
+            srcPosition: Vector2(c * 256.0, 0),
+            srcSize: Vector2.all(256),
+          ),
+          growable: false,
+        ),
+      ];
+      _defs['focus/bullet_time_ring'] = ringDef;
+    } catch (_) {}
   }
 
   void triggerShake(double pixels, double durationSec) {
